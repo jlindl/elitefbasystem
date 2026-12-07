@@ -27,8 +27,10 @@ export function CountUp({
   className = "",
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [value, setValue] = useState(0);
-  const [done, setDone] = useState(false);
+  // Start at the final figure so the page HTML (what Google, link previews and anyone without
+  // JavaScript sees) shows the real number, not 0. The browser resets it and counts up on scroll.
+  const [value, setValue] = useState(to);
+  const [done, setDone] = useState(true);
   const startedRef = useRef(false);
 
   useEffect(() => {
@@ -44,6 +46,9 @@ export function CountUp({
       setDone(true);
       return;
     }
+
+    setValue(0);
+    setDone(false);
 
     const io = new IntersectionObserver(
       (entries) => {
