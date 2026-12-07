@@ -27,8 +27,10 @@ export function CountUp({
   className = "",
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const [value, setValue] = useState(0);
-  const [done, setDone] = useState(false);
+  // Start at the final figure so the page HTML (what Google, link previews and anyone without
+  // JavaScript sees) shows the real number, not 0. The browser resets it and counts up on scroll.
+  const [value, setValue] = useState(to);
+  const [done, setDone] = useState(true);
   const startedRef = useRef(false);
 
   useEffect(() => {
@@ -39,11 +41,13 @@ export function CountUp({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduced) {
-      setValue(to);
-      setDone(true);
-      return;
-    }
+    // With reduced motion the final figure is already showing, so there is nothing to animate.
+    if (reduced) return;
+
+    const reset = requestAnimationFrame(() => {
+      setValue(0);
+      setDone(false);
+    });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -69,7 +73,10 @@ export function CountUp({
     );
 
     io.observe(node);
-    return () => io.disconnect();
+    return () => {
+      cancelAnimationFrame(reset);
+      io.disconnect();
+    };
   }, [to, duration]);
 
   const body =
