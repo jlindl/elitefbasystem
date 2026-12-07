@@ -41,14 +41,13 @@ export function CountUp({
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-    if (reduced) {
-      setValue(to);
-      setDone(true);
-      return;
-    }
+    // With reduced motion the final figure is already showing, so there is nothing to animate.
+    if (reduced) return;
 
-    setValue(0);
-    setDone(false);
+    const reset = requestAnimationFrame(() => {
+      setValue(0);
+      setDone(false);
+    });
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -74,7 +73,10 @@ export function CountUp({
     );
 
     io.observe(node);
-    return () => io.disconnect();
+    return () => {
+      cancelAnimationFrame(reset);
+      io.disconnect();
+    };
   }, [to, duration]);
 
   const body =
