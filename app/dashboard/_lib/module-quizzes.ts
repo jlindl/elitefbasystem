@@ -500,13 +500,13 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
     {
       question: "Do you need a paid research tool to follow Module 3?",
       options: [
-        "No: Amazon's pages, Keepa and the Revenue Calculator cover it",
+        "No: Amazon's pages, the free Helium 10 extension and the Revenue Calculator cover it",
         "Yes: Helium 10 Platinum is required for the validation steps",
         "Yes: any paid research tool will do, as long as you have one",
         "Only for Beauty products, where the data is harder to read",
       ],
       correctIndex: 0,
-      explanation: "Every check in Module 3 works with Amazon's own pages (and Seller Central), Keepa's free price chart and the Revenue Calculator. Helium 10's free X-Ray uses are for spot checks on your shortlist; its paid plans start at $99 a month billed yearly.",
+      explanation: "Every check in Module 3 works with Amazon's own pages (and Seller Central), the free Helium 10 extension's price chart and the Revenue Calculator. Helium 10's free X-Ray uses are for spot checks on your shortlist; its paid plans start at $99 a month billed yearly.",
     },
     {
       question: "How should you treat Helium 10's sales estimates?",

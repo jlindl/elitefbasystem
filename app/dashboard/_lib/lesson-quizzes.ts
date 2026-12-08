@@ -845,7 +845,7 @@ export const LESSON_QUIZZES: Record<string, QuizQuestion[]> = {
       explanation: "Amazon now creates virtual multipacks from single items, shown as pack-size options on the single's page. A pack with your count already exists, so sell on it, change your pack or move on, rather than create a copy.",
     },
     {
-      question: "The single sells at £6.99 today, but Keepa shows it slid from £9.50 over the last six months. What does that suggest?",
+      question: "The single sells at £6.99 today, but the price-history chart shows it slid from £9.50 over the last six months. What does that suggest?",
       options: [
         "Buy now, while it's cheaper than it was",
         "Nothing: only today's price matters to you",
@@ -853,7 +853,7 @@ export const LESSON_QUIZZES: Record<string, QuizQuestion[]> = {
         "The BSR must be wrong, so check it again",
       ],
       correctIndex: 2,
-      explanation: "A steady slide means sellers are cutting prices, and your bundle would feel that squeeze too. Noting only today's price is exactly the gap the Keepa check closes.",
+      explanation: "A steady slide means sellers are cutting prices, and your bundle would feel that squeeze too. Noting only today's price is exactly the gap the price-history check closes.",
     },
     {
       question: "A product costs you £2.50 and the single sells for £6.25 on Amazon. Is 2.5 times your cost enough for a 3-pack?",
@@ -877,7 +877,7 @@ export const LESSON_QUIZZES: Record<string, QuizQuestion[]> = {
         "Stop researching until your free uses come back",
       ],
       correctIndex: 0,
-      explanation: "Free X-Ray uses are limited (10 at the time of writing), so keep them for spot checks on your final shortlist. Every check in Lesson 3 works with Amazon's pages, Keepa and the Revenue Calculator, so you don't need to pay to keep going.",
+      explanation: "Free X-Ray uses are limited (10 at the time of writing), so keep them for spot checks on your final shortlist. Every check in Lesson 3 works with Amazon's pages, the extension's free price chart and the Revenue Calculator, so you don't need to pay to keep going.",
     },
     {
       question: "X-Ray estimates a listing sells 600 a month, but its BSR is 150,000 and there's no 'bought in past month' line. What do you do?",
@@ -893,13 +893,13 @@ export const LESSON_QUIZZES: Record<string, QuizQuestion[]> = {
     {
       question: "Where can you check a listing's price history for free?",
       options: [
-        "In X-Ray's price trend view",
+        "In X-Ray's panel on the search page",
         "On Seller Central's Add Products page",
         "In Amazon's Revenue Calculator",
-        "On Keepa's free price chart",
+        "On the chart Helium 10 adds to the product page",
       ],
       correctIndex: 3,
-      explanation: "Keepa's free browser extension adds a price chart to Amazon product pages. X-Ray doesn't show price history, so looking for it there is the common mix-up.",
+      explanation: "The free Helium 10 extension adds a price chart to each Amazon product page. X-Ray, which opens over a search page, doesn't show price history, so looking for it there is the common mix-up.",
     },
     {
       question: "You want to know whether the top listings in a search are weak enough to beat. What do you do?",

@@ -1988,6 +1988,40 @@
       },
       {
         "type": "heading_2",
+        "content": "Use Our Supplier List"
+      },
+      {
+        "type": "paragraph",
+        "content": "You don't have to find every supplier from scratch. The EliteFBA portal has a list of more than 40 wholesale suppliers, under My tools, then Wholesale suppliers. It's grouped by type:"
+      },
+      {
+        "type": "bulleted_list_item",
+        "content": "UK wholesalers, sorted by category. Start here: match the category of the product you photographed."
+      },
+      {
+        "type": "bulleted_list_item",
+        "content": "B2B marketplaces and directories, for brands with low minimum orders."
+      },
+      {
+        "type": "bulleted_list_item",
+        "content": "Liquidation stock and overseas suppliers. Leave these until a bundle has proved itself."
+      },
+      {
+        "type": "paragraph",
+        "content": "Use it in your weekly distributor session, alongside the names from the backs of packs. Search a supplier's site for the brands in your log, and note any new brands it carries that could go through the Pre-Validation Gate."
+      },
+      {
+        "type": "paragraph",
+        "content": "Being on the list doesn't mean a supplier's stock can be sold on Amazon. The page sets out four checks to run before you order, and Lesson 6 covers them in full."
+      },
+      {
+        "type": "external_link",
+        "src": "/dashboard/tools/suppliers",
+        "label": "Wholesale suppliers list",
+        "description": "More than 40 suppliers by type and category, with the checks to run before you order."
+      },
+      {
+        "type": "heading_2",
         "content": "Building Your Weekly Loop"
       },
       {
@@ -2168,7 +2202,7 @@
       },
       {
         "type": "bulleted_list_item",
-        "content": "Price: Keepa's free browser extension adds a price-history chart to Amazon product pages. A price that has held steady for three to six months is a good sign. A steady slide, or a price that only holds up in November and December, is not."
+        "content": "Price: the free Helium 10 extension adds a price-history chart to Amazon product pages (the install steps are in Lesson 4, under 'Setting Up X-Ray'). A price that has held steady for three to six months is a good sign. A steady slide, or a price that only holds up in November and December, is not."
       },
       {
         "type": "bulleted_list_item",
@@ -2180,9 +2214,9 @@
       },
       {
         "type": "external_link",
-        "src": "https://keepa.com/",
-        "label": "Keepa price history",
-        "description": "Free browser extension that adds a price-history chart to Amazon product pages. Opens in a new tab."
+        "src": "https://chromewebstore.google.com/detail/njmehopjdpcckochcggncklnlmikcbnb",
+        "label": "Helium 10 on the Chrome Web Store",
+        "description": "The free extension that adds a price-history chart to Amazon product pages. Opens in a new tab."
       },
       {
         "type": "paragraph",
@@ -2297,7 +2331,7 @@
       },
       {
         "type": "to_do",
-        "content": "Install Keepa's free browser extension and check the price history on that candidate's single-unit listing."
+        "content": "Install the free Helium 10 extension (the steps are in Lesson 4) and check the price history on that candidate's single-unit listing."
       },
       {
         "type": "to_do",
@@ -2333,7 +2367,7 @@
       },
       {
         "type": "bulleted_list_item",
-        "content": "Keepa's free price chart."
+        "content": "The free Helium 10 extension, for the price-history chart on each product page."
       },
       {
         "type": "bulleted_list_item",
@@ -2341,7 +2375,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Every check in Lesson 3 works with those, plus Seller Central. Helium 10's X-Ray is a useful extra for seeing a whole search page at once."
+        "content": "Every check in Lesson 3 works with those, plus Seller Central. X-Ray is the same extension's extra feature, for seeing a whole search page at once."
       },
       {
         "type": "paragraph",
@@ -2446,7 +2480,7 @@
       },
       {
         "type": "to_do",
-        "content": "Install the Helium 10 Chrome extension, create a free account and pin it to your toolbar (skip connecting Seller Central)."
+        "content": "If you haven't already, install the Helium 10 Chrome extension, create a free account and pin it to your toolbar (skip connecting Seller Central)."
       },
       {
         "type": "to_do",

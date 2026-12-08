@@ -58,9 +58,9 @@ const STEPS: Step[] = [
     icon: "💷",
     title: "Check the price and its history",
     action:
-      "Record the current price of the single unit. If there are several offers, take the featured offer price (the Buy Box: the price next to the Add to Basket button). Then check the price history: Keepa's free browser extension adds a price chart to Amazon product pages.",
+      "Record the current price of the single unit. If there are several offers, take the featured offer price (the Buy Box: the price next to the Add to Basket button). Then check the price history: the free Helium 10 extension adds a price chart to Amazon product pages.",
     whatYouSee:
-      "A price in pounds and pence, sometimes with a crossed-out RRP. On the Keepa chart, a line showing how the price has moved over recent months.",
+      "A price in pounds and pence, sometimes with a crossed-out RRP. On the Helium 10 chart, a line showing how the price has moved over recent months.",
     greenLight:
       "The price has held steady for three to six months, and the single sells for well over three times what one unit costs you. That's a quick screen: Step 6 does the full sum.",
     redLight:
