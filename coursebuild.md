@@ -1,4 +1,4 @@
-﻿# Claude Code Build Prompt: PoundMart FBA - Course Content UI
+﻿# Claude Code Build Prompt: Elite FBA - Course Content UI
 
 > **Read this entire file before writing code.** This builds on the existing dashboard project. Don't start a new repo - extend the one already there.
 
@@ -6,7 +6,7 @@
 
 ## What you're building
 
-Three new screens, layered onto the **existing PoundMart dashboard**, that turn the 9 module `.md` files in `content/modules/` into a full, navigable course experience:
+Three new screens, layered onto the **existing Elite FBA dashboard**, that turn the 9 module `.md` files in `content/modules/` into a full, navigable course experience:
 
 1. **Modules Index (`/modules`)** - a list of all 9 modules with progress, locking, and Phase 1 / Phase 2 separation.
 2. **Module Overview (`/modules/[slug]`)** - the landing page for a single module with its lesson list, summary, and tool callouts.
@@ -35,7 +35,7 @@ If any of these are missing, stop and ask before proceeding.
 Add the following files to the existing project. Do not modify any dashboard component unless explicitly noted.
 
 ```
-poundmart-dashboard/
+elitefba-dashboard/
 ├── content/
 │   └── modules/                  # the 9 .md files + README live here
 ├── app/
@@ -244,7 +244,7 @@ Build `app/modules/page.tsx` - the screen that lists all 9 modules.
 ### Header section
 
 - Page title: `Modules` (heading font, weight 500, 1.875rem desktop / 1.5rem mobile).
-- One-line subtitle in `--color-ink-muted`: `The full PoundMart FBA build, in order.`
+- One-line subtitle in `--color-ink-muted`: `The full Elite FBA build, in order.`
 - Below the title block, a slim progress overview (same style as the dashboard's Welcome card progress):
   - `<ProgressBar percent={X} />` (240px wide) with mono caps label next to it: `4 / 9 MODULES · 44% COMPLETE`
   - Calculate the percentage from `lessonProgress` - total complete lessons ÷ total lessons across all modules.

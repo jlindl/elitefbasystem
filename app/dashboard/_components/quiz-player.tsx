@@ -204,17 +204,19 @@ export function QuizPlayer({
 
       <main key={`${ex.id}-${pos}`} className="animate-in mx-auto w-full max-w-[640px] flex-1 px-5 pb-48 pt-6">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-ink-subtle">
-            {mission.badge.emoji} {mission.title}
+          <span className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-subtle">
+            <span aria-hidden>{mission.badge.emoji} </span>
+            {mission.title}
           </span>
           {isRetry && (
-            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] font-bold text-amber-800">
-              🔁 Second chance
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] font-bold text-amber-800">
+              <span aria-hidden>🔁 </span>Second chance
             </span>
           )}
           {combo >= 3 && (
-            <span className="xp-bump rounded-full bg-accent px-2.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] font-bold text-white">
-              🔥 {combo} in a row
+            <span className="xp-bump rounded-full bg-orange-700 px-2.5 py-0.5 font-mono text-[0.75rem] uppercase tracking-[0.12em] font-bold text-white">
+              <span aria-hidden>🔥 </span>
+              {combo} in a row
             </span>
           )}
         </div>
@@ -316,7 +318,7 @@ function Options({
             )}
             <QuizCard card={card} compact={ex.kind === "spot"} />
             {showRight && (
-              <span aria-hidden className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500 text-[0.85rem] font-bold text-white">
+              <span aria-hidden className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-700 text-[0.85rem] font-bold text-white">
                 ✓
               </span>
             )}
@@ -419,7 +421,7 @@ function FeedbackSheet({
             onClick={onNext}
             disabled={pending}
             className={`mt-4 h-14 w-full rounded-2xl text-[1.05rem] font-semibold uppercase tracking-[0.04em] text-white transition-transform active:translate-y-[3px] disabled:opacity-60 ${
-              right ? "bg-emerald-500 shadow-[0_5px_0_0_#15803d]" : "bg-rose-500 shadow-[0_5px_0_0_#be123c]"
+              right ? "bg-emerald-700 shadow-[0_5px_0_0_#064e3b]" : "bg-rose-700 shadow-[0_5px_0_0_#881337]"
             }`}
           >
             {pending ? "Saving…" : "Continue"}

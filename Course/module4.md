@@ -79,7 +79,7 @@ When someone lands on your product page, they read in this order:
 
 [CONTENT FROM NOTION: paste your full title section. Cover what the title needs to do for the algorithm and for the human.]
 
-### The PoundMart title formula
+### The Elite FBA title formula
 
 ```
 [Brand] - [Main keyword] - [Variant / size / quantity] - [Top benefit or use case]
@@ -131,7 +131,7 @@ Bullets are the second thing a buyer reads. They make or break the conversion.
 
 [CONTENT FROM NOTION: paste your full bullet point section.]
 
-### The PoundMart bullet template
+### The Elite FBA bullet template
 
 Each bullet follows the same shape:
 
@@ -240,7 +240,7 @@ Most buyers don't read it. The Amazon algorithm does.
 
 Before you move to Module 5, you should have:
 
-- [ ] A complete title that follows the PoundMart formula
+- [ ] A complete title that follows the Elite FBA formula
 - [ ] 5 bullets, each one starting with a benefit in caps
 - [ ] A description that flows and includes your keywords naturally
 - [ ] A main image on white background

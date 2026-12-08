@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, Library, Lock, Package, Sparkles, Truck } from "@/app/components/icons";
+import { ArrowRight, BookOpen, Clock, Library, Lock, Package, Sparkles, TrendingUp, Truck } from "@/app/components/icons";
 import type { Course, ModuleInfo } from "../_lib/course";
 import type { Student } from "../_lib/get-student";
 import dictionary from "../_lib/dictionary.json";
 import suppliers from "../_lib/suppliers.json";
 import usefulLinks from "../_lib/useful-links.json";
 import { SUPPLIES } from "../_lib/supplies";
+import { MISSIONS_OPEN } from "../_lib/features";
 import { MISSIONS, missionState, nextMission, type Progress } from "../_lib/missions";
 import { MissionCard } from "./mission-map";
 import { TermOfDay } from "./term-of-day";
@@ -63,8 +64,10 @@ export function DashHero({ student, course, game }: { student: Student; course: 
             {course.lessonsDone === 0
               ? "Your first lesson takes about ten minutes. Let's get the foundations in."
               : left === 0
-                ? "Every open lesson is done. Time to put it into action with your missions."
-                : `You're ${course.lessonsDone} lessons in, with ${left} to go. Keep the streak alive today.`}
+                ? MISSIONS_OPEN
+                  ? "Every open lesson is done. Time to put it into action with your missions."
+                  : "Every open lesson is done. Great work."
+                : `You're ${course.lessonsDone} lessons in, with ${left} to go. ${MISSIONS_OPEN ? "Keep the streak alive today." : "Keep it going today."}`}
           </p>
 
           <ul className="mt-6 flex flex-wrap gap-2">
@@ -73,7 +76,10 @@ export function DashHero({ student, course, game }: { student: Student; course: 
               { k: "xp", label: `${game.xp} XP · ${game.level.name}`, emoji: game.level.emoji },
               { k: "badges", label: `${badges}/${MISSIONS.length} badges`, emoji: "🏅" },
               { k: "exams", label: `${course.modulesPassed} exam${course.modulesPassed === 1 ? "" : "s"} passed`, emoji: "🎓" },
-            ].map((c) => (
+            ]
+              // Streak, XP and badges all come from missions.
+              .filter((c) => MISSIONS_OPEN || c.k === "exams")
+              .map((c) => (
               <li
                 key={c.k}
                 className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/80 px-3.5 py-2 text-[0.85rem] font-medium text-ink backdrop-blur"
@@ -132,10 +138,21 @@ export function ContinueCard({ course }: { course: Course }) {
         </p>
         <div>
           <h2 className="font-display text-[1.75rem] font-semibold tracking-[-0.03em]">Every open lesson done.</h2>
-          <p className="mt-2 text-white/65">Head to your missions and put it into practice.</p>
-          <Link href="/dashboard/missions" className="btn btn-primary mt-5">
-            Go to missions <ArrowRight size={16} className="btn-arrow" />
-          </Link>
+          {MISSIONS_OPEN ? (
+            <>
+              <p className="mt-2 text-white/65">Head to your missions and put it into practice.</p>
+              <Link href="/dashboard/missions" className="btn btn-primary mt-5">
+                Go to missions <ArrowRight size={16} className="btn-arrow" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 text-white/65">See what you&rsquo;ve earned so far.</p>
+              <Link href="/dashboard/certificates" className="btn btn-primary mt-5">
+                See your certificates <ArrowRight size={16} className="btn-arrow" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
     );
@@ -315,7 +332,7 @@ export function JourneyStrip({ course }: { course: Course }) {
                 <div className="flex items-center justify-between">
                   <span
                     className={`inline-flex h-9 w-9 items-center justify-center rounded-xl font-display text-[0.95rem] font-semibold tabular-nums ${
-                      m.passed ? "bg-emerald-500 text-white" : isCurrent ? "bg-[#c2410c] text-white" : m.locked ? "bg-surface text-ink-subtle" : "bg-surface-alt text-ink"
+                      m.passed ? "bg-emerald-700 text-white" : isCurrent ? "bg-[#c2410c] text-white" : m.locked ? "bg-surface text-ink-subtle" : "bg-surface-alt text-ink"
                     }`}
                   >
                     {m.passed ? "✓" : m.locked ? <Lock size={15} /> : m.number}
@@ -423,6 +440,14 @@ export function DailyTerm() {
 
 const TOOLS = [
   {
+    href: "/dashboard/tools/calculator",
+    title: "Profit Calculator",
+    body: "Your bundle's size tier, every Amazon fee and what one sale leaves you.",
+    stat: "Your numbers",
+    Icon: TrendingUp,
+    tint: "from-rose-100 to-rose-50 text-rose-700",
+  },
+  {
     href: "/dashboard/tools/dictionary",
     title: "Jargon Dictionary",
     body: "Every term and acronym from the course, in plain English.",
@@ -472,7 +497,7 @@ export function ToolsGrid({ heading = true }: { heading?: boolean }) {
           </Link>
         </div>
       )}
-      <div className={`grid gap-3 sm:grid-cols-2 xl:grid-cols-4 ${heading ? "mt-4" : ""}`}>
+      <div className={`grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 ${heading ? "mt-4" : ""}`}>
         {TOOLS.map(({ href, title, body, stat, Icon, tint }) => (
           <Link key={href} href={href} className="spot lift group flex flex-col rounded-3xl border border-line bg-surface p-5">
             <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${tint} transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110`}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Certificate } from "@/app/dashboard/_components/certificate";
+import { CertificateShare } from "@/app/dashboard/_components/certificate-share";
 import { artContent } from "@/app/dashboard/_components/certificate-art";
 import { ISSUER, formatIssued } from "@/app/dashboard/_lib/certificate-defs";
 import { qrPath, readCertificateToken, verificationEnabled } from "@/app/dashboard/_lib/certificate-token";
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   // Certificates carry a member's name, so keep them out of search engines.
   const robots = { index: false, follow: false };
   if (!cert) return { title: "Certificate not verified - EliteFBA", robots };
-  const focus = cert.def.kind === "programme" ? cert.def.focus : `Module ${cert.number} · ${cert.def.title}`;
+  const focus = cert.def.kind === "module" ? `Module ${cert.number} · ${cert.def.title}` : cert.def.focus;
   const title = `${cert.recipient} - ${focus} - EliteFBA certificate`;
   const description = `Verified Elite FBA certificate awarded to ${cert.recipient} on ${formatIssued(cert.day)}.`;
   return { title, description, robots, openGraph: { title, description, type: "website", siteName: "EliteFBA" }, twitter: { card: "summary_large_image", title, description } };
@@ -62,13 +63,26 @@ export default async function VerifyPage({ params }: { params: Params }) {
                   <strong className="font-semibold text-ink">
                     <bdi>{cert.recipient}</bdi>
                   </strong>{" "}
-                  on {formatIssued(cert.day)} for {cert.def.kind === "programme" ? "completing the Elite FBA Core Programme" : `passing the ${content!.focus} final exam`}.
+                  on {formatIssued(cert.day)} for {cert.def.kind === "milestone" ? "making their first sale on Amazon" : cert.def.kind === "programme" ? "completing the Elite FBA Core Programme" : `passing the ${content!.focus} final exam`}.
                 </p>
               </div>
             </section>
 
             <div className="mt-8 overflow-hidden rounded-[18px] shadow-[0_30px_80px_-30px_rgba(10,10,10,0.45)] ring-1 ring-black/10">
               <Certificate content={content!} />
+            </div>
+
+            <div className="mt-6">
+              <CertificateShare
+                url={`${origin}/verify/${token}`}
+                imageUrl={`${origin}/verify/${token}/image`}
+                fileName={`EliteFBA-${cert.def.code}-certificate.png`}
+                shareText={
+                  cert.def.kind === "milestone"
+                    ? "I made my first sale on Amazon! 🎉 Proud to share my Elite FBA First Sale certificate."
+                    : `I've earned my Elite FBA certificate: ${content!.focus}.`
+                }
+              />
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">

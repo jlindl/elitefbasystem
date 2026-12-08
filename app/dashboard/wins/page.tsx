@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppShell } from "../_components/app-shell";
 import type { WinCardData } from "../_components/win-card";
 import { ComposerFold, WinsFeed } from "../_components/wins-feed";
 import { WinsComposer, type WinSuggestion } from "../_components/wins-composer";
@@ -37,7 +36,7 @@ export default async function WinsPage() {
   const suggestions = ideas.filter((s) => !myHeadlines.has(s.headline.toLowerCase())).slice(0, 3);
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <header className="dash-rise relative overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:p-8 lg:p-10" style={{ ["--i" as string]: 0 }}>
           <div aria-hidden className="dash-grid-dark absolute inset-0 opacity-60" />
@@ -106,6 +105,6 @@ export default async function WinsPage() {
           </div>
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

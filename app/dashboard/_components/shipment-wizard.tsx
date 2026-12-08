@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Step = {
   num: number;
@@ -11,159 +11,163 @@ type Step = {
   watchOut?: string;
 };
 
+// The current Send to Amazon flow (checked November 2026). Screen and button names change from
+// time to time, so each step says what the screen asks for rather than which pixel to click.
 const STEPS: Step[] = [
   {
     num: 1,
     icon: "🧭",
-    title: "Open the Send to Amazon flow",
-    summary: "Inventory → Manage FBA Inventory → Send / Replenish Inventory.",
+    title: "Open Send to Amazon",
+    summary: "From the Shipping Queue in the Inventory menu, or the direct link.",
     detail:
-      "From the Seller Central home screen, hover the Inventory menu, click Manage FBA Inventory, find your SKU in the list, click the dropdown next to it, and select Send/Replenish Inventory. Amazon takes you into the multi-page shipment wizard from there. Bookmark this page; you will use it every time you reorder.",
+      "In Seller Central, open the Inventory menu, go to the Shipping Queue and start a new shipment in Send to Amazon. Or go straight to sellercentral.amazon.co.uk/fba/sendtoamazon and bookmark it: you will use it every time you restock. Check the ship-from address is the address your box will leave from. If you stop half-way, your unfinished shipment is saved in the Shipping Queue, so you can pick it up later.",
   },
   {
     num: 2,
     icon: "🧮",
-    title: "Confirm units and case-pack",
-    summary: "How many units, and how they are grouped inside the box.",
+    title: "Choose inventory to send",
+    summary: "Your SKU, how many units, the prep category, and who preps and labels.",
     detail:
-      "Enter the total number of units you are sending. For a v1 bundle shipment, choose 'Individual products' (not case-packed) because every polybagged unit is identical and Amazon receives them one by one. Case-pack mode is only useful once you ship 50+ identical units in a single inner carton, which is a later optimisation.",
+      "This is the first screen of Send to Amazon (Amazon calls it step 1). Find your bundle's SKU and enter how many units you are sending: your 10 to 12 finished bundles. Choose individual units, not case packs. Case packs are sealed boxes from a manufacturer with the same number of the same item in each, which is not how bundles are packed. Set the prep category that matches your bundle. For who preps and who labels, choose 'By seller': that is you. Amazon stopped offering its prep and labelling service in the UK on 1 July 2026, so every unit must arrive bagged and labelled. Not printed your FNSKU labels yet? You can print them on this screen.",
     watchOut:
-      "Double-check the unit count matches what you physically have in the box. A mismatch between your declared count and what arrives at the warehouse is the most common cause of a missing-inventory case.",
+      "Double-check the unit count matches what is physically in the box. A wrong count is a common reason for missing-inventory cases.",
   },
   {
     num: 3,
-    icon: "🏷️",
-    title: "Print the FNSKU labels",
-    summary: "Amazon offers to print the FNSKU labels at this stage.",
+    icon: "📏",
+    title: "Pack individual units",
+    summary: "How many boxes, what is in each, and each box's weight and size.",
     detail:
-      "The wizard offers two options: 'Amazon labels' (Amazon applies them for you at the warehouse, for a small per-unit fee) and 'Merchant labels' (you print and apply them yourself). Always pick Merchant labels for v1. It is cheaper, faster, and you control which face of the bag the label sits on. Print the PDF Amazon generates, peel and stick each label to a polybag, done. Covered in detail in Lesson 5.",
+      "Tell Amazon how many boxes you are sending and what is in each one. With one SKU in one box, choose the option that says everything fits in one box. Then enter each box's weight and size: weigh the sealed box and round up to the next 0.1 kg, and measure each side and round up to the next whole centimetre. These figures set your carrier charge. Your FBA fee tier is set separately, by Amazon measuring each unit, which is why Module 4 had you measure the bagged bundle.",
     watchOut:
-      "Use adhesive label paper, not regular paper with sticky tape. The FNSKU has to survive the warehouse handling and the carrier's sorting belts without peeling.",
+      "Always give the box contents. Skip them and Amazon processes your boxes by hand at the warehouse, charges £0.15 a unit (UK rate card, checked November 2026) and receives them more slowly. A box over 23 kg, or over 63.5 cm on any side, won't be accepted: split the units into two boxes in the same shipment (Lesson 3).",
   },
   {
     num: 4,
-    icon: "📏",
-    title: "Confirm box dimensions and weight",
-    summary: "Enter the packed outer-box L, W, H and total weight.",
+    icon: "🚚",
+    title: "Confirm shipping",
+    summary: "Amazon picks the destination; you set the date, small parcel and the carrier.",
     detail:
-      "Once your box is packed, measure all three dimensions with a tape measure and weigh the closed box on your scale. Enter the figures into the wizard. Round up by 2mm on dimensions and to the nearest 100g on weight. Amazon uses these numbers to calculate the shipping fee, and the warehouse re-measures everything on arrival; under-declaring gets bumped to a higher tier with a non-compliance fee.",
+      "Amazon decides which fulfilment centre (Amazon warehouse) receives your stock. With more than one box, the boxes can go to different fulfilment centres, each with its own label. Set your ship date. Choose small parcel delivery (SPD: individual boxes), not pallets (LTL, less than truckload: for much bigger shipments). Then pick an Amazon partnered carrier: UPS or DPD at the time of writing, and the screen shows which you can use and what it costs. Partnered rates are discounted, tracking flows into Seller Central automatically, and Amazon handles boxes lost or damaged in transit under its standard FBA policy.",
     watchOut:
-      "Stay under the limits from Lesson 3: 63.5 cm longest side, 23 kg total. If you go over either, split into two boxes; Amazon will not accept a box that breaks the limits.",
+      "DPD's partnered option is collection only (no shop drop-off) and can't take dangerous goods. Use your own courier only if you have checked it is cheaper: you then have to add the tracking numbers yourself.",
   },
   {
     num: 5,
-    icon: "🚚",
-    title: "Choose the carrier",
-    summary: "Pick Amazon's Partnered Carrier (UPS or DPD) for discounted rates.",
+    icon: "💷",
+    title: "Accept the charges",
+    summary: "Check every entry, then accept the shipping charge.",
     detail:
-      "The wizard lets you choose between Amazon Partnered Carrier (UPS or DPD in the UK, discounted rate negotiated by Amazon) and Other Carrier (you arrange shipping yourself). Pick Partnered Carrier on every v1 shipment. The label is generated automatically, the rate is materially cheaper than buying retail postage, and the tracking is wired directly into Seller Central so you do not have to manually update anything.",
+      "Before you accept, pause and check: the unit count matches the box, each box's weight and size are right, the ship-from address is right and the ship date is set. Then accept the charge. Amazon charges the partnered-carrier cost to your seller account.",
     watchOut:
-      "Only switch to Other Carrier if you have a pre-existing courier account that beats Amazon's rate, which is rare for shipments under 50 kg.",
+      "Made a mistake after accepting? You can void (cancel) a partnered small-parcel charge within 24 hours, fix your entries and accept again. After 24 hours, the charge stands.",
   },
   {
     num: 6,
-    icon: "💷",
-    title: "Confirm and pay the shipping fee",
-    summary: "The wizard shows the rate; click confirm to charge it.",
+    icon: "📄",
+    title: "Print box labels",
+    summary: "One FBA box ID label for every box, plus the carrier label.",
     detail:
-      "Amazon calculates the partnered-carrier rate based on the dimensions and weight you entered, applies the discount, and shows you the total. Confirm. The charge is debited from your seller account balance (or your linked card if the balance is low). Amazon then generates the shipping label as a PDF.",
+      "Every box gets its own FBA box ID label with its own number (for example 'Box 1 of 2'). With an Amazon partnered carrier, the carrier label prints on the same sheet: cut them apart and stick both on the box. With your own courier you only get Amazon's box label, and the carrier label comes from your courier. Never photocopy or reuse a box label, and stick each one on the box whose contents you entered for it. Lesson 5 shows where each label goes.",
+    watchOut:
+      "Print at 100% scale, never 'Fit to page'. Best: print on self-adhesive A4 label sheets so you need no tape. On plain paper, tape around the edges only and keep tape off every barcode.",
   },
   {
     num: 7,
-    icon: "📄",
-    title: "Download and print the shipping label",
-    summary: "One label per outer box, applied to the largest flat face.",
+    icon: "📍",
+    title: "Hand over and track",
+    summary: "Drop the box off or book a collection, then follow the status.",
     detail:
-      "The PDF contains the carrier shipping label (with destination FC address and tracking barcode) and Amazon's own shipment box ID label, both on a single sheet. Print on standard A4 paper, cut along the line if there are two labels, and tape each to the outside of its corresponding box. Use clear tape, never tape over the barcode itself; the scanner needs to read it cleanly.",
-    watchOut:
-      "Print at 100% scale, not 'Fit to page', which shrinks the barcode below the scanner's tolerance. If you have a thermal label printer, use the thermal-label format option in the wizard instead.",
+      "Hand the box to the carrier (Lesson 6 covers drop-off and collection). With a partnered carrier, tracking appears in Seller Central by itself. With your own courier, add each box's tracking number to the shipment. You can follow the shipment's status from the Shipping Queue.",
   },
 ];
 
 export function ShipmentWizard() {
   const [activeNum, setActiveNum] = useState<number>(1);
+  const baseId = useId();
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-purple-50/30 p-5 md:p-6">
-      <div className="flex items-center justify-between mb-1">
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          🖥️ Create the Shipment in Seller Central
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle">
+          <span aria-hidden="true">🖥️ </span>Create the Shipment in Seller Central
         </p>
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          {STEPS.length} steps · about 15 minutes
+        <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle">
+          {STEPS.length} steps, about 15 minutes
         </p>
       </div>
-      <p className="text-[0.85rem] text-ink-muted mb-5">
-        The Send to Amazon flow walks you through the whole shipment in a
-        wizard. Tap each step below to see what to click, what to enter, and
-        the gotcha to avoid. End to end, with your box already packed, this is
-        a 15-minute job.
+      <p className="text-[length:calc(0.85rem*var(--lesson-scale,1))] text-ink-muted mb-5">
+        Send to Amazon walks you through the whole shipment, screen by screen.
+        Tap each step to see what the screen asks for, what to enter and the
+        mistake to avoid. With your box already packed, this is about a
+        15-minute job.
       </p>
 
       <div className="space-y-3">
         {STEPS.map((s, idx) => {
           const isActive = activeNum === s.num;
           const isLast = idx === STEPS.length - 1;
+          const panelId = `${baseId}-step-${s.num}`;
+          const buttonId = `${panelId}-button`;
           return (
             <div key={s.num} className="relative">
-              <button
-                type="button"
-                onClick={() => setActiveNum(isActive ? 0 : s.num)}
-                aria-expanded={isActive}
-                className={`w-full text-left rounded-2xl border-2 transition-all duration-200 ${
-                  isActive
-                    ? "border-purple-400 bg-purple-50 ring-2 ring-purple-200"
-                    : "border-line bg-surface hover:border-ink/30"
-                }`}
-              >
-                <div className="flex items-start gap-4 p-4 md:p-5">
-                  <div
-                    className={`flex-shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full font-display font-bold border-2 ${
-                      isActive
-                        ? "bg-purple-500 border-purple-500 text-white"
-                        : "bg-surface border-ink/20 text-ink-muted"
-                    }`}
-                  >
-                    {s.num}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4
-                      className={`font-display text-lg font-bold leading-tight ${
-                        isActive ? "text-purple-900" : "text-ink"
+              {/* Accordion: the button sits inside the heading, never the other way round. */}
+              <h4 className="m-0">
+                <button
+                  id={buttonId}
+                  type="button"
+                  onClick={() => setActiveNum(isActive ? 0 : s.num)}
+                  aria-expanded={isActive}
+                  aria-controls={panelId}
+                  className={`w-full text-left rounded-2xl border-2 transition-all duration-200 ${
+                    isActive ? "border-purple-400 bg-purple-50 ring-2 ring-purple-200" : "border-line bg-surface hover:border-ink/30"
+                  }`}
+                >
+                  <span className="flex items-start gap-4 p-4 md:p-5">
+                    <span
+                      className={`flex-shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full font-display font-bold border-2 ${
+                        isActive ? "bg-purple-700 border-purple-700 text-white" : "bg-surface border-ink/20 text-ink-muted"
                       }`}
                     >
-                      {s.icon} {s.title}
-                    </h4>
-                    <p className="text-[0.85rem] text-ink-muted leading-snug mt-1">
-                      {s.summary}
-                    </p>
-                  </div>
-                </div>
-              </button>
+                      <span className="sr-only">Step </span>
+                      {s.num}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span
+                        className={`block font-display text-lg font-bold leading-tight ${isActive ? "text-purple-900" : "text-ink"}`}
+                      >
+                        <span aria-hidden="true">{s.icon} </span>
+                        {s.title}
+                      </span>
+                      <span className="mt-1 block text-[length:calc(0.85rem*var(--lesson-scale,1))] font-normal text-ink-muted leading-snug">
+                        {s.summary}
+                      </span>
+                    </span>
+                  </span>
+                </button>
+              </h4>
 
-              {isActive && (
-                <div className="mt-2 rounded-2xl border-2 border-purple-200 bg-white p-5">
-                  <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-purple-700 mb-1.5">
-                    What to do
-                  </p>
-                  <p className="text-[0.9rem] text-ink leading-relaxed">
-                    {s.detail}
-                  </p>
-                  {s.watchOut && (
-                    <div className="mt-4 rounded-lg border-l-4 border-rose-500 bg-rose-50 px-4 py-3">
-                      <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700 mb-1">
-                        ⚠️ Watch out
-                      </p>
-                      <p className="text-[0.85rem] text-rose-900 leading-relaxed">
-                        {s.watchOut}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              )}
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                hidden={!isActive}
+                className="mt-2 rounded-2xl border-2 border-purple-200 bg-white p-5"
+              >
+                <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-purple-700 mb-1.5">What to do</p>
+                <p className="text-[length:calc(0.9rem*var(--lesson-scale,1))] text-ink leading-relaxed">{s.detail}</p>
+                {s.watchOut && (
+                  <div className="mt-4 rounded-lg border-l-4 border-rose-500 bg-rose-50 px-4 py-3">
+                    <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-rose-700 mb-1">
+                      <span aria-hidden="true">⚠️ </span>Watch out
+                    </p>
+                    <p className="text-[length:calc(0.85rem*var(--lesson-scale,1))] text-rose-900 leading-relaxed">{s.watchOut}</p>
+                  </div>
+                )}
+              </div>
 
               {!isLast && (
-                <div className="flex justify-center py-1">
+                <div aria-hidden="true" className="flex justify-center py-1">
                   <div className="w-0.5 h-4 bg-line"></div>
                 </div>
               )}
@@ -171,6 +175,12 @@ export function ShipmentWizard() {
           );
         })}
       </div>
+
+      <p className="mt-5 text-[length:calc(0.8rem*var(--lesson-scale,1))] text-ink-muted leading-relaxed">
+        Checked November 2026. Amazon renames screens and buttons from time to
+        time: if a label on your screen differs, go by what the step asks for,
+        or use the Seller Central search box.
+      </p>
     </div>
   );
 }

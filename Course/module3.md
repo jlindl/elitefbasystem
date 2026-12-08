@@ -54,7 +54,7 @@ That's the goal of this module. Not 30. Not 300. Three.
 
 [CONTENT FROM NOTION: paste your full intro here. Why three, why not more, why specific.]
 
-### The PoundMart product criteria
+### The Elite FBA product criteria
 
 A good first product, by our standards, is:
 
@@ -88,7 +88,7 @@ A good first product, by our standards, is:
 
 **12 min · Lesson 2 of 5**
 
-### The PoundMart sourcing philosophy
+### The Elite FBA sourcing philosophy
 
 Most FBA gurus point you straight at Alibaba. We don't. Not yet.
 

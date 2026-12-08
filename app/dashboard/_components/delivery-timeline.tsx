@@ -3,6 +3,8 @@ type Stage = {
   icon: string;
   title: string;
   what: string;
+  /** What the member does at this stage (often: nothing yet). */
+  youDo: string;
   status: "you" | "carrier" | "amazon" | "live";
 };
 
@@ -10,64 +12,75 @@ const STAGES: Stage[] = [
   {
     range: "Day 0",
     icon: "🖨️",
-    title: "Print labels, hand box to the carrier",
-    what: "You finish polybagging, pack the outer box, apply all labels, and either drop the box at a UPS or DPD pickup point or book a doorstep collection through the carrier's website. The shipment is now out of your hands.",
+    title: "Labels on, box handed over",
+    what: "Your units are bagged, the box is packed and labelled, and the shipment shows Ready to ship. With UPS you can drop the box at a UPS Access Point (check its weight limit on the UPS locator first) or book a collection. Amazon's DPD option is collection only.",
+    youDo: "Hand the box over and keep the drop-off receipt or collection confirmation.",
     status: "you",
   },
   {
     range: "Day 1 to 3",
     icon: "🚚",
     title: "In transit with the carrier",
-    what: "UPS or DPD route the box to the Amazon fulfilment centre printed on the shipping label. Tracking updates flow into Seller Central automatically (one of the benefits of using the Partnered Carrier route). Most UK-to-UK FC shipments arrive in 1 to 3 working days.",
+    what: "The carrier takes the box to the fulfilment centre (Amazon warehouse) printed on its label, and the status shows Shipped or In transit. With a partnered carrier, tracking appears in Seller Central automatically. Most boxes arrive within 1 to 3 working days.",
+    youDo: "Nothing: the tracking updates by itself.",
     status: "carrier",
   },
   {
     range: "Day 3 to 5",
     icon: "🏬",
-    title: "Box received at the fulfilment centre",
-    what: "The shipment status in Seller Central moves to 'Delivered' the moment the carrier hands it over. The box then sits in a receiving queue at the FC. Status updates again to 'Receiving' when the warehouse team starts processing it.",
+    title: "Delivered, then checked in",
+    what: "The status moves to Delivered when the carrier hands the box over, then to Checked-in when it is at the warehouse dock, waiting to be unloaded. This can take a few days.",
+    youDo: "Nothing yet. Only open a case if nothing has changed 10 days after Delivered.",
     status: "amazon",
   },
   {
     range: "Day 5 to 10",
     icon: "📥",
-    title: "Units checked in to your inventory",
-    what: "The warehouse team scans each polybag, confirms the FNSKU, increments your sellable inventory count, and shelves the units. This step has the longest variance: quiet weeks are 1 to 2 days; peak weeks (mid-November, mid-December, Prime Day week) can take 5 to 7 days on top of transit.",
+    title: "Receiving: units scanned into stock",
+    what: "Warehouse staff scan each bagged unit and shelve it. Units become available to buy as they are scanned, so your listing can go live before receiving finishes. Boxes can go to more than one fulfilment centre, and full receiving can take up to about 18 days, longer at peak.",
+    youDo: "Check your listing: it can go live during this stage. Open a case only if Receiving runs past 18 days.",
     status: "amazon",
   },
   {
     range: "Day 7 to 12",
     icon: "✅",
-    title: "Listing buy box goes live, Prime-eligible",
-    what: "As soon as the FC marks units as sellable, your buy box flips from 'Currently unavailable' to active with a price and the Prime badge. Your listing is now real. First sale typically happens within 24 to 72 hours of going live if your title, images, and price are competitive.",
+    title: "Live on Amazon",
+    what: "Once units are available, your listing shows your price and an Add to Basket button instead of 'Currently unavailable'. FBA stock can qualify for the Prime badge once it has been received, with no application.",
+    youDo: "Check the listing shows your price, 'In stock' and the Prime badge.",
     status: "live",
+  },
+  {
+    range: "When it closes",
+    icon: "🧮",
+    title: "Closed: Amazon has finished counting",
+    what: "The shipment closes when Amazon has finished counting what arrived, or once it has been open for 45 to 75 days. Closed doesn't always mean every unit arrived.",
+    youDo: "Compare the units you sent with the units received, and reconcile any gap straight away.",
+    status: "you",
   },
 ];
 
 const STATUS_META = {
-  you: { color: "bg-blue-500", text: "text-blue-700", bg: "bg-blue-50", label: "You" },
-  carrier: { color: "bg-amber-500", text: "text-amber-700", bg: "bg-amber-50", label: "Carrier" },
-  amazon: { color: "bg-violet-500", text: "text-violet-700", bg: "bg-violet-50", label: "Amazon FC" },
-  live: { color: "bg-emerald-500", text: "text-emerald-700", bg: "bg-emerald-50", label: "Live" },
+  you: { color: "bg-blue-500", text: "text-blue-800", bg: "bg-blue-50", label: "You", srPrefix: "Who: " },
+  carrier: { color: "bg-amber-500", text: "text-amber-800", bg: "bg-amber-50", label: "Carrier", srPrefix: "Who: " },
+  amazon: { color: "bg-violet-500", text: "text-violet-800", bg: "bg-violet-50", label: "Amazon", srPrefix: "Who: " },
+  // "Who: Live" would make no sense read aloud, so this pill is announced as a stage.
+  live: { color: "bg-emerald-500", text: "text-emerald-800", bg: "bg-emerald-50", label: "Live", srPrefix: "Stage: " },
 } as const;
 
 export function DeliveryTimeline() {
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-cyan-50/30 p-5 md:p-6">
-      <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle mb-1">
-        🚚 From Dispatch to Sellable
+      <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle mb-1">
+        <span aria-hidden="true">🚚 </span>From Dispatch to Sellable
       </p>
-      <p className="text-[0.85rem] text-ink-muted mb-5">
-        From the moment you hand the box to UPS or DPD, the typical timeline
-        to the listing going live for customers is 7 to 12 working days.
-        Quiet periods are faster, Q4 weeks are slower.
+      <p className="text-[length:calc(0.85rem*var(--lesson-scale,1))] text-ink-muted mb-5">
+        In a quiet (non-peak) week, it usually takes about 7 to 12 working days
+        from handing the box over to your listing going live. Peak periods
+        (October to December, and Prime Day week) are slower.
       </p>
 
       <div className="relative">
-        <div
-          className="absolute left-[19px] top-3 bottom-3 w-0.5 bg-line"
-          aria-hidden="true"
-        />
+        <div className="absolute left-[19px] top-3 bottom-3 w-0.5 bg-line" aria-hidden="true" />
         <ol className="space-y-4 relative">
           {STAGES.map((s) => {
             const meta = STATUS_META[s.status];
@@ -79,55 +92,27 @@ export function DeliveryTimeline() {
                 >
                   {s.icon}
                 </div>
-                <div
-                  className={`flex-1 min-w-0 rounded-2xl border-2 border-line bg-white p-4`}
-                >
+                <div className="flex-1 min-w-0 rounded-2xl border-2 border-line bg-white p-4">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                    <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-                      {s.range}
-                    </p>
+                    <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle">{s.range}</p>
                     <span
-                      className={`inline-flex h-5 px-2 items-center rounded-full font-mono text-[0.55rem] font-semibold tracking-[0.1em] uppercase ${meta.bg} ${meta.text}`}
+                      className={`inline-flex min-h-5 px-2 items-center rounded-full font-mono text-[0.75rem] font-semibold tracking-[0.06em] uppercase ${meta.bg} ${meta.text}`}
                     >
+                      <span className="sr-only">{meta.srPrefix}</span>
                       {meta.label}
                     </span>
                   </div>
-                  <h4 className="font-display text-base font-bold text-ink leading-tight">
-                    {s.title}
-                  </h4>
-                  <p className="text-[0.88rem] text-ink-muted leading-relaxed mt-1.5">
-                    {s.what}
+                  <h4 className="font-display text-base font-bold text-ink leading-tight">{s.title}</h4>
+                  <p className="text-[length:calc(0.88rem*var(--lesson-scale,1))] text-ink-muted leading-relaxed mt-1.5">{s.what}</p>
+                  <p className="text-[length:calc(0.88rem*var(--lesson-scale,1))] text-ink leading-relaxed mt-2">
+                    <span className="font-semibold">What you do: </span>
+                    {s.youDo}
                   </p>
                 </div>
               </li>
             );
           })}
         </ol>
-      </div>
-
-      <div className="mt-5 rounded-2xl border-2 border-cyan-300 bg-cyan-50/60 p-5">
-        <div className="flex items-start gap-3">
-          <span className="text-3xl leading-none flex-shrink-0">🤝</span>
-          <div>
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-cyan-800 mb-1">
-              Amazon Partner Carriers in the UK
-            </p>
-            <h4 className="font-display text-base font-bold text-cyan-900 leading-tight">
-              Use UPS or DPD via the Partnered Carrier flow
-            </h4>
-            <p className="text-[0.88rem] text-cyan-900 leading-relaxed mt-2">
-              Amazon's UK partner carriers are UPS and DPD. Inside the Send to
-              Amazon wizard, both appear under 'Partnered Carrier' and both
-              ship at a rate Amazon has negotiated, materially cheaper than
-              what you would pay buying the same service at retail. Tracking
-              also feeds back into Seller Central automatically so you do not
-              need to manually update inbound status. Use Partnered Carrier
-              for every v1 shipment unless you have a personal courier account
-              that beats Amazon's rate, which is rare for shipments under 50
-              kg.
-            </p>
-          </div>
-        </div>
       </div>
     </div>
   );

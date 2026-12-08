@@ -70,7 +70,7 @@ You can expand in three directions:
 | Amazon US | High | High | Massive but competitive |
 | Amazon EU | Medium | Medium | Multi-language, VAT complex |
 
-### The PoundMart expansion order
+### The Elite FBA expansion order
 
 For most students, in this order:
 

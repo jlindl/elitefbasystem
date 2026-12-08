@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { kindInfo, type WinKind } from "./win-kinds";
+import { getAuthClaims } from "@/lib/supabase/auth-user";
 
 export type Win = {
   id: string;
@@ -48,9 +49,7 @@ type FeedRow = {
  */
 export const getWinsFeed = cache(async (limit = 60): Promise<WinsFeed> => {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return { status: "error" };
 
   const { data, error } = await supabase.rpc("wins_feed", { p_limit: limit });
@@ -86,9 +85,7 @@ export const getWinsTotal = cache(async (): Promise<number | null> => {
 /** How many wins the signed-in member has posted. Null if the wall isn't set up. */
 export const getMyWinCount = cache(async (): Promise<number | null> => {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return null;
   const { count, error } = await supabase.from("member_wins").select("id", { count: "exact", head: true }).eq("user_id", user.id);
   if (error) return null;

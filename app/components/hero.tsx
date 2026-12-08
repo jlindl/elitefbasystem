@@ -83,9 +83,9 @@ export function Hero() {
             id="video"
             className="relative z-10 hover:z-30 scroll-mt-24 md:scroll-mt-28 mt-10 lg:mt-0 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"
           >
-            <Reveal delay={300} variant="scale">
-              <VideoCard thumbRef={thumbRef} onOpen={openVideo} />
-            </Reveal>
+            {/* Not behind a scroll reveal: this is the page's largest element, so it must paint
+                straight away rather than after the JavaScript loads (Largest Contentful Paint). */}
+            <VideoCard thumbRef={thumbRef} onOpen={openVideo} />
           </div>
 
           <div className="text-center lg:text-left lg:col-span-6 lg:row-start-2 lg:self-start">

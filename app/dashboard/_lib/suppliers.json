@@ -2,31 +2,25 @@
   {
     "name": "Faire",
     "url": "https://www.faire.com",
-    "description": "Large B2B wholesale marketplace of independent brands with low minimum orders, 60-day terms, and returnable opening orders.",
+    "description": "Large B2B wholesale marketplace of independent brands with low minimum orders, 60-day terms and returnable opening orders. Each brand sets its own resale rules and some don't allow Amazon, so check before you order.",
     "category": "B2B Marketplaces"
   },
   {
     "name": "Ankorstore",
     "url": "https://www.ankorstore.com",
-    "description": "European wholesale marketplace with thousands of independent brands, low minimums, and deferred payment terms.",
-    "category": "B2B Marketplaces"
-  },
-  {
-    "name": "Creoate",
-    "url": "https://www.creoate.com",
-    "description": "UK-founded B2B wholesale marketplace for independent retailers, with buy-now-pay-later terms and free first-order returns.",
+    "description": "European wholesale marketplace with thousands of independent brands, low minimums and deferred payment terms. Each brand sets its own resale rules and some don't allow Amazon, so check before you order.",
     "category": "B2B Marketplaces"
   },
   {
     "name": "Qogita",
     "url": "https://www.qogita.com",
-    "description": "B2B platform aggregating verified distributors, strong for branded health, beauty, and grocery lines.",
+    "description": "B2B platform aggregating verified distributors, strong for branded health, beauty and grocery lines. For registered businesses: have your company and VAT details ready. Before buying any brand here, search for it in Seller Central (Add a Product): a message that you need approval, or an Apply to sell button, means you can't sell it yet.",
     "category": "B2B Marketplaces"
   },
   {
     "name": "eSources",
     "url": "https://www.esources.co.uk",
-    "description": "The UK's largest wholesale supplier and dropshipper directory, with hundreds of thousands of verified sources.",
+    "description": "Paid UK directory of 140,000+ verified wholesalers, distributors and dropshippers, searchable by product.",
     "category": "Wholesale Directories"
   },
   {
@@ -37,26 +31,32 @@
   },
   {
     "name": "Bestway Wholesale",
-    "url": "https://www.bestway.co.uk",
-    "description": "One of the UK's largest cash-and-carry operators: grocery, household, and confectionery across 60+ depots.",
+    "url": "https://www.bestwaywholesale.co.uk",
+    "description": "One of the UK's largest cash-and-carry operators: grocery, household and confectionery across 70 depots.",
     "category": "General & Discount Wholesalers"
   },
   {
     "name": "Booker",
     "url": "https://www.booker.co.uk",
-    "description": "Major UK cash-and-carry wholesaler offering trade accounts for everyday products in case quantities.",
+    "description": "Major UK cash-and-carry wholesaler offering trade accounts for everyday products in case quantities. Trade accounts need proof that you run a business, so check what it asks for before you visit.",
     "category": "General & Discount Wholesalers"
   },
   {
     "name": "Stax Trade Centres",
     "url": "https://www.staxtradecentres.co.uk",
-    "description": "The UK's biggest non-food cash-and-carry, stocking 40,000+ lines across home, garden, toys, DIY, and seasonal.",
+    "description": "The UK's biggest non-food cash-and-carry, stocking 40,000+ lines across home, garden, toys, DIY and seasonal. A trade account needs proof of trading, such as a supplier invoice in your business name, and a recent utility bill.",
     "category": "General & Discount Wholesalers"
   },
   {
     "name": "Pound Wholesale",
     "url": "https://www.poundwholesale.co.uk",
     "description": "Huge multi-category discount wholesaler (toys, DIY, cleaning, stationery, garden, beauty) aimed at discount shops.",
+    "category": "General & Discount Wholesalers"
+  },
+  {
+    "name": "Apollo Wholesale",
+    "url": "https://www.eapollowholesale.co.uk",
+    "description": "General UK trade wholesaler (toiletries, gifts, souvenirs, baby and pet lines); £75 plus VAT minimum spend.",
     "category": "General & Discount Wholesalers"
   },
   {
@@ -85,7 +85,7 @@
   },
   {
     "name": "Something Different Wholesale",
-    "url": "https://www.somethingdifferentwholesale.co.uk",
+    "url": "https://www.somethingdifferentwholesale.com/uk/",
     "description": "Wholesale candles, home fragrance, and gifts with no minimum order quantity.",
     "category": "Gifts, Candles & Fragrance"
   },
@@ -96,15 +96,9 @@
     "category": "Garden & Outdoor"
   },
   {
-    "name": "Dejex Supplies",
-    "url": "https://www.dejex.co.uk",
-    "description": "Long-established garden-centre wholesaler distributing 3,500+ garden products on behalf of major brands.",
-    "category": "Garden & Outdoor"
-  },
-  {
     "name": "Vital Pet Group",
     "url": "https://vitalpetproducts.co.uk",
-    "description": "Leading UK pet trade wholesaler/distributor across dog, cat, small animal, bird, aquatic, and equine.",
+    "description": "Leading UK pet trade wholesaler and distributor across dog, cat, small animal, bird, aquatic and equine.",
     "category": "Pet Supplies"
   },
   {
@@ -122,37 +116,31 @@
   {
     "name": "NDA Toys",
     "url": "https://www.nda-toys.com",
-    "description": "One of the UK's largest toy wholesalers, serving 50,000+ registered trade customers.",
+    "description": "One of the UK's largest toy wholesalers, serving 50,000+ registered trade customers. Ask the supplier for the safety paperwork (UKCA or CE marking, test reports) before you buy.",
     "category": "Toys & Games"
   },
   {
     "name": "One For Fun",
     "url": "https://oneforfun.com",
-    "description": "Long-running wholesaler/distributor of toys, games, and gadgets carrying top brands.",
+    "description": "Long-running wholesaler and distributor of toys, games and gadgets carrying top brands. Ask the supplier for the safety paperwork (UKCA or CE marking, test reports) before you buy.",
     "category": "Toys & Games"
   },
   {
     "name": "Novanex",
     "url": "https://www.novanex.co.uk",
-    "description": "Health and beauty wholesaler/distributor: skincare, haircare, cosmetics, fragrance, and wellness.",
+    "description": "Health and beauty wholesaler and distributor: skincare, haircare, cosmetics, fragrance and wellness. Before buying any brand here, search for it in Seller Central (Add a Product): a message that you need approval, or an Apply to sell button, means you can't sell it yet.",
     "category": "Health & Beauty"
   },
   {
     "name": "Wholesale-Cosmetics",
     "url": "https://www.wholesale-cosmetics.co.uk",
-    "description": "Stockport-based wholesaler of branded cosmetics and skincare for traders and retailers.",
+    "description": "Stockport-based wholesaler of branded cosmetics and skincare for traders and retailers. Before buying any brand here, search for it in Seller Central (Add a Product): a message that you need approval, or an Apply to sell button, means you can't sell it yet.",
     "category": "Health & Beauty"
   },
   {
     "name": "Baby Brands Direct",
     "url": "https://www.babybrandsdirect.co.uk",
-    "description": "Multi-award-winning baby, nursery, and toy wholesaler with 60+ brands and 2,000+ lines.",
-    "category": "Baby & Nursery"
-  },
-  {
-    "name": "Apollo Wholesale",
-    "url": "https://www.eapollowholesale.co.uk",
-    "description": "UK wholesaler of baby clothing, feeding, and accessories at trade prices for 30+ years.",
+    "description": "Multi-award-winning baby, nursery and toy wholesaler with 60+ brands and 2,000+ lines. Ask the supplier for the safety paperwork (UKCA or CE marking, test reports) before you buy.",
     "category": "Baby & Nursery"
   },
   {
@@ -164,37 +152,37 @@
   {
     "name": "Wholesale Stationery Direct",
     "url": "https://wholesalestationerydirect.co.uk",
-    "description": "Bulk stationery wholesaler: pens, pencils, envelopes, postal accessories, and art/craft supplies.",
+    "description": "Bulk stationery wholesaler: pens, pencils, envelopes, postal accessories, and art and craft supplies.",
     "category": "Stationery & Cards"
   },
   {
     "name": "The Cleaning Collective",
     "url": "https://thecleaningcollective.co.uk",
-    "description": "Wholesaler of branded hygiene and cleaning products for businesses and resellers.",
+    "description": "Wholesaler of branded hygiene and cleaning products for businesses and resellers. Many cleaning chemicals are dangerous goods on Amazon, which means extra fees and checks.",
     "category": "Cleaning & Household"
   },
   {
     "name": "UK Cleaning Supplies",
     "url": "https://ukcleaningsupplies.co.uk",
-    "description": "Established commercial cleaning-products wholesaler with trade counter and distribution since 1979.",
+    "description": "Established commercial cleaning-products wholesaler with a trade counter and distribution since 1979. Many cleaning chemicals are dangerous goods on Amazon, which means extra fees and checks.",
     "category": "Cleaning & Household"
   },
   {
     "name": "Markup Online",
     "url": "https://www.markuponline.com",
-    "description": "Manchester wholesaler/distributor of tools, DIY, sealants, and hardware.",
+    "description": "Manchester wholesaler and distributor of tools, DIY, sealants and hardware.",
     "category": "DIY, Tools & Hardware"
   },
   {
     "name": "Astro Imports",
     "url": "https://astroimports.co.uk",
-    "description": "UK wholesale supplier of tools, DIY supplies, and electrical/phone accessories.",
+    "description": "UK pound-shop wholesaler: household, toiletries, tools and DIY, batteries and electricals, toys.",
     "category": "DIY, Tools & Hardware"
   },
   {
     "name": "A2Z Jewellery",
     "url": "https://www.a2zjewellery.co.uk",
-    "description": "One of the UK/Europe's largest fashion jewellery and accessory wholesalers, with UK manufacturing.",
+    "description": "One of the UK's and Europe's largest fashion jewellery and accessory wholesalers, with UK manufacturing.",
     "category": "Jewellery & Accessories"
   },
   {
@@ -205,26 +193,14 @@
   },
   {
     "name": "Reydon Sports",
-    "url": "https://reydonsports.com",
+    "url": "https://reydon.com",
     "description": "One of Europe's largest sports wholesalers: football, fitness, golf, and sports accessories.",
-    "category": "Sports & Fitness"
-  },
-  {
-    "name": "Gymkituk",
-    "url": "https://gymkituk.com",
-    "description": "One of Europe's largest independent wholesale commercial gym-equipment suppliers.",
     "category": "Sports & Fitness"
   },
   {
     "name": "Ameego",
     "url": "https://ameego.co.uk",
-    "description": "Manchester-based wholesaler of mobile phone, gaming, and electronic accessories.",
-    "category": "Electronics & Phone Accessories"
-  },
-  {
-    "name": "Mr Mobile UK",
-    "url": "https://mrmobileuk.com",
-    "description": "Wholesale supplier of mobile phones, iPads, and accessories in the UK.",
+    "description": "Manchester-based wholesaler of mobile phone, gaming and electronic accessories. Products with lithium batteries are dangerous goods on Amazon, which means extra fees and checks.",
     "category": "Electronics & Phone Accessories"
   },
   {
@@ -236,7 +212,7 @@
   {
     "name": "Shatchi",
     "url": "https://shatchi.co.uk",
-    "description": "Importer/distributor of seasonal and Christmas products at wholesale prices.",
+    "description": "Importer and distributor of seasonal and Christmas products at wholesale prices.",
     "category": "Party & Seasonal"
   },
   {
@@ -254,7 +230,7 @@
   {
     "name": "Hancocks",
     "url": "https://www.hancocks.co.uk",
-    "description": "One of the UK's largest confectionery and sweets wholesalers, useful for food/treats bundles.",
+    "description": "One of the UK's largest confectionery and sweets wholesalers. Register as a food business with your council before selling food, and check Amazon's expiry-date rules: sweets need at least 540 days of shelf life left when they reach Amazon. Amazon UK also has strict rules on bundles of food, so read its Product bundling policy first.",
     "category": "Food & Confectionery"
   },
   {

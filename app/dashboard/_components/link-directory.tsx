@@ -13,7 +13,7 @@ function hostOf(url: string) {
   }
 }
 
-const AVATAR = ["bg-sky-100 text-sky-700", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700", "bg-violet-100 text-violet-700", "bg-rose-100 text-rose-700", "bg-accent-soft text-accent"];
+const AVATAR = ["bg-sky-100 text-sky-700", "bg-amber-100 text-amber-700", "bg-emerald-100 text-emerald-700", "bg-violet-100 text-violet-700", "bg-rose-100 text-rose-700", "bg-accent-soft text-orange-700"];
 
 export function LinkDirectory({ items, noun = "resource", placeholder = "Searchâ€¦" }: { items: DirectoryItem[]; noun?: string; placeholder?: string }) {
   const [query, setQuery] = useState("");
@@ -58,11 +58,16 @@ export function LinkDirectory({ items, noun = "resource", placeholder = "Searchâ
             </button>
           )}
         </div>
-        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {[null, ...order].map((c) => (
             <button
               key={c ?? "all"}
               type="button"
+              aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium transition-all duration-200 ${
                 category === c ? "bg-ink text-white" : "border border-line bg-surface text-ink-muted hover:border-ink/25 hover:text-ink"
@@ -74,7 +79,7 @@ export function LinkDirectory({ items, noun = "resource", placeholder = "Searchâ
         </div>
       </div>
 
-      <p className="mt-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-subtle">
+      <p className="mt-3 font-mono text-[0.75rem] font-bold uppercase tracking-[0.12em] text-ink-subtle">
         {filtered.length} {filtered.length === 1 ? noun : `${noun}s`}
       </p>
 
@@ -94,7 +99,10 @@ export function LinkDirectory({ items, noun = "resource", placeholder = "Searchâ
               <div className="flex items-center gap-3">
                 <h2 className="font-display text-[1.25rem] font-semibold text-ink">{cat}</h2>
                 <span className="h-px flex-1 bg-line" />
-                <span className="font-mono text-[0.62rem] text-ink-subtle">{list.length}</span>
+                <span className="font-mono text-[0.75rem] text-ink-subtle">
+                  {list.length}
+                  <span className="sr-only"> {list.length === 1 ? noun : `${noun}s`}</span>
+                </span>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {list.map((l) => (
@@ -115,10 +123,13 @@ export function LinkDirectory({ items, noun = "resource", placeholder = "Searchâ
                         {l.name.charAt(0)}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-display text-[1rem] font-semibold leading-snug text-ink transition-colors group-hover:text-accent">{l.name}</h3>
-                        <p className="truncate font-mono text-[0.66rem] text-ink-subtle">{hostOf(l.url)}</p>
+                        <h3 className="font-display text-[1rem] font-semibold leading-snug text-ink transition-colors group-hover:text-orange-700">
+                          {l.name}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </h3>
+                        <p className="truncate font-mono text-[0.75rem] text-ink-subtle">{hostOf(l.url)}</p>
                       </div>
-                      <span aria-hidden className="nudge shrink-0 text-ink-subtle group-hover:text-accent">
+                      <span aria-hidden className="nudge shrink-0 text-ink-subtle group-hover:text-orange-700">
                         â†—
                       </span>
                     </div>

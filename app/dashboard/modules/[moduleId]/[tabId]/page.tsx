@@ -283,17 +283,23 @@ export default async function LessonPage({ params }: { params: Params }) {
                 <ReadingOptions />
                 <AskJakubButton />
               </div>
-              <ol className="hidden items-center gap-1 sm:flex" aria-label={`Module ${mod.number}: lesson ${lesson.number} of ${mod.total}`}>
+              <ol className="hidden items-center sm:flex" aria-label={`Module ${mod.number}: lesson ${lesson.number} of ${mod.total}`}>
                 {mod.lessons.map((l) => (
                   <li key={l.id}>
+                    {/* 24px tap target (WCAG 2.5.8) around the small visual dot */}
                     <Link
                       href={l.href}
                       aria-label={`Lesson ${l.number}: ${l.label}${l.done ? " (completed)" : ""}`}
                       aria-current={l.id === tabId ? "page" : undefined}
-                      className={`block h-2 rounded-full transition-all duration-300 hover:opacity-80 ${
-                        l.id === tabId ? "w-6 bg-accent" : l.done ? "w-2 bg-emerald-500" : "w-2 bg-surface-deep"
-                      }`}
-                    />
+                      className="group inline-flex h-6 min-w-6 items-center justify-center rounded-full"
+                    >
+                      <span
+                        aria-hidden
+                        className={`block h-2 rounded-full transition-all duration-300 group-hover:opacity-80 ${
+                          l.id === tabId ? "w-6 bg-accent" : l.done ? "w-2 bg-emerald-600" : "w-2 bg-surface-deep"
+                        }`}
+                      />
+                    </Link>
                   </li>
                 ))}
               </ol>

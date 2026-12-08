@@ -1,370 +1,3036 @@
 import type { QuizQuestion } from "../_components/lesson-quiz";
 
 const MODULE_1_ID = "29b20c1c-884d-8077-b9c5-e7e5d68384e8";
+const MODULE_2_ID = "29b20c1c-884d-8066-a004-d51fa41bb93d";
+const MODULE_3_ID = "29b20c1c-884d-80fe-9004-dc3735899118";
+const MODULE_4_ID = "29b20c1c-884d-8020-901c-e9c36fb64c9c";
+const MODULE_5_ID = "29b20c1c-884d-8036-b117-fb46fa089178";
+const MODULE_6_ID = "29b20c1c-884d-800a-aa57-fa9e013b0da9";
+const MODULE_7_ID = "29b20c1c-884d-803e-9042-e3e931f99b0b";
+const MODULE_8_ID = "29b20c1c-884d-80b1-aae2-c5ce97cd2fec";
+const MODULE_9_ID = "29b20c1c-884d-8021-9cc4-c50dc9b44a01";
 
+/** Knowledge check at the end of each lesson (5 questions), keyed by "<module id>::<lesson id>". */
 export const LESSON_QUIZZES: Record<string, QuizQuestion[]> = {
   [`${MODULE_1_ID}::basics`]: [
     {
-      question: "What does FBA stand for?",
+      question: "A friend asks what FBA actually means for their new Amazon shop. Which description is right?",
       options: [
-        "Fast Brand Authority",
-        "Fulfilment by Amazon",
-        "Featured Brand Account",
-        "Fixed-Buy Arbitrage",
+        "Amazon stores, packs and delivers; you find and list the products",
+        "Amazon finds products for you and lists them under its name",
+        "You post every order yourself and Amazon writes your listings",
+        "Amazon buys your stock outright and resells it at its own price",
+      ],
+      correctIndex: 0,
+      explanation: "FBA stands for Fulfilment by Amazon: you handle the products and the selling, and Amazon stores, picks, packs and delivers your orders. Posting every order yourself is FBM (Fulfilment by Merchant).",
+    },
+    {
+      question: "You opened your seller account on the Individual plan (no monthly fee) and you've just finished Module 4. What should you do before creating your first shipment?",
+      options: [
+        "Stay on Individual until you reach 100 sales a month",
+        "Switch to Professional only if your test batch sells out",
+        "Switch to Professional, so you can advertise and claim new-seller credits",
+        "Close the account and open a new one on the Professional plan",
+      ],
+      correctIndex: 2,
+      explanation: "Only Professional sellers can advertise, apply to sell in restricted categories and claim Amazon's new-seller credits, such as £80 towards shipping your first stock in. Switching before your first shipment gives any Amazon review time to finish. You upgrade the account you already have; never open a second one.",
+    },
+    {
+      question: "Why can skipping FBA make your listing harder to find?",
+      options: [
+        "Amazon removes FBM listings from all search results",
+        "Many shoppers use the Prime filter, which hides non-Prime offers",
+        "FBM listings aren't allowed to show any product photos",
+        "FBM listings cost more to create, so fewer get made",
       ],
       correctIndex: 1,
-      explanation:
-        "FBA is Fulfilment by Amazon: you rent a tiny corner of Amazon's warehouse network and they handle storage, picking, packing, shipping, and returns.",
+      explanation: "Lots of shoppers, especially Prime members, filter for Prime-only results, so an offer without the badge disappears from their view. FBM listings can still appear in normal search and have photos; they just miss those Prime-filtered results.",
     },
     {
-      question: "In the FBA partnership, which side does Amazon handle?",
+      question: "A bundle sells for £20. Which sum gives its real net profit?",
       options: [
-        "Finding profitable products to source",
-        "Creating your product listings",
-        "Storage, picking, packing, shipping, and returns",
-        "Choosing which supplier you buy from",
+        "£20 minus the product cost only",
+        "£20 minus the product cost and the referral fee",
+        "£20 minus Amazon's fees, plus any VAT you can claim back",
+        "£20 minus product cost, Amazon's fees, VAT on fees and prep",
       ],
-      correctIndex: 2,
-      explanation:
-        "Amazon owns the physical side: warehouse storage, picking, packing, shipping to the customer, and front-line returns. You own the digital side: research, listings, and shipping a single box to Amazon.",
+      correctIndex: 3,
+      explanation: "Net profit is what's left after the product cost, Amazon's referral and fulfilment fees (plus 20% VAT on them if you're not VAT-registered), your selling plan and the cost of prepping and shipping stock in. Leaving out VAT and prep makes every product look better than it really is, so run the full sum before you buy anything.",
     },
     {
-      question:
-        "Roughly what share of buyers may never see your listing if you skip FBA and miss the Prime badge?",
-      options: ["Around 20%", "Around 50%", "Around 80%", "Almost nobody"],
-      correctIndex: 2,
-      explanation:
-        "Most regular shoppers leave the Prime-only filter on. Choosing FBM over FBA removes you from roughly 80% of buyers' search results entirely.",
-    },
-    {
-      question:
-        "Which calculation gives your net profit on an FBA sale?",
+      question: "You're about to buy stock to test a new 3-pack bundle. How much should you buy?",
       options: [
-        "Customer payment - product cost",
-        "Customer payment - FBA fees",
-        "Customer payment - product cost - FBA fees",
-        "Customer payment + FBA fees - product cost",
+        "Enough for 10 to 12 finished bundles: 30 to 36 items",
+        "Enough for 1 to 3 finished bundles, to keep it tiny",
+        "Enough for about 100 bundles, for a clear result",
+        "Enough for 500 bundles, to get a better unit price",
       ],
-      correctIndex: 2,
-      explanation:
-        "Net profit = customer payment minus product cost minus FBA fees. You run this math BEFORE buying any stock. If it does not work, you walk away.",
-    },
-    {
-      question: "In the Lean Model, how many units do we test with first?",
-      options: ["1 to 3 units", "10 to 12 units", "Around 100 units", "500 units or more"],
-      correctIndex: 1,
-      explanation:
-        "We test with 10 to 12 units sourced from local retail. If they sell out fast, we reinvest. If they do not, we have only risked pocket change.",
+      correctIndex: 0,
+      explanation: "The Lean Model tests with 10 to 12 finished bundles, so a 3-pack needs 30 to 36 single items. That's enough to read real demand while only risking a small, known amount; a couple of bundles tells you very little, and hundreds of units is how beginners lose their savings.",
     },
   ],
-
   [`${MODULE_1_ID}::infrastructure`]: [
     {
-      question:
-        "What barcode system does Amazon use inside its fulfilment centres to tie a unit of stock to your seller account?",
-      options: ["UPC", "EAN", "FNSKU", "GTIN"],
-      correctIndex: 2,
-      explanation:
-        "Amazon uses an FNSKU (Fulfilment Network Stock Keeping Unit). You print it and apply it directly over any retail barcode so Amazon knows the unit is yours.",
-    },
-    {
-      question:
-        "Why does Amazon's Stow algorithm split your inventory across multiple regional warehouses?",
+      question: "You've bagged a 3-pack and each item inside still shows its own barcode. Where does your FNSKU label go?",
       options: [
-        "To slow down customer delivery",
-        "To increase your storage fees",
-        "To maximise delivery speed by keeping stock close to every customer",
-        "For tax compliance reasons",
-      ],
-      correctIndex: 2,
-      explanation:
-        "Stow distributes your stock across regional hubs so that no matter where a customer orders from, the product is physically close to a picker. That is what keeps Prime delivery fast.",
-    },
-    {
-      question:
-        "After how many days in an Amazon warehouse does long-term storage start to bite?",
-      options: ["30 days", "90 days", "180 days", "365 days"],
-      correctIndex: 2,
-      explanation:
-        "Anything sitting in an Amazon warehouse beyond 180 days starts attracting Long-Term Storage Fees. The Lean Model (10 to 12 unit test batches) exists to avoid this entirely.",
-    },
-    {
-      question:
-        "Who handles the customer support message when a Prime buyer asks where their FBA parcel is?",
-      options: [
-        "You, the seller",
-        "Amazon's support team using live tracking data",
-        "A third-party customer service contractor",
-        "The shipping carrier directly",
+        "Inside the bag, on top of the three items",
+        "Outside the bag, with every other barcode covered or turned in",
+        "On the cardboard shipping box only, not on the units",
+        "Next to the item barcodes, so all of them can be scanned",
       ],
       correctIndex: 1,
-      explanation:
-        "Amazon intercepts the buyer's Contact Seller message and answers it themselves with live carrier tracking data. You receive zero messages.",
+      explanation: "The FNSKU ties each unit to your account, so it must be the only barcode a scanner can read: stick it on the outside of the bag and cover or turn inwards the items' own barcodes. Never cover safety warnings or ingredient lists while you do it.",
     },
     {
-      question: "In the Seller Central inventory dashboard, what does Reserved mean?",
+      question: "You create a shipment of 12 bundles and Amazon splits it between two fulfilment centres. What's going on?",
       options: [
-        "Stock that is on its way to Amazon",
-        "Stock that is live and available to buy",
-        "Stock that is either being moved between warehouses or tied to a pending order",
-        "Stock that has been damaged and pulled from sale",
+        "You packed the boxes wrongly, so Amazon rejected one",
+        "Splitting your stock lowers your monthly storage fees",
+        "Amazon splits every shipment from new sellers as a check",
+        "Amazon decides where stock goes, to keep it near customers",
+      ],
+      correctIndex: 3,
+      explanation: "When you create a shipment, Amazon decides which fulfilment centre or centres should receive it, and it may move units later to keep stock close to customers. It isn't a penalty or a check on new sellers.",
+    },
+    {
+      question: "Some of your bundles have been in Amazon's warehouse for 200 days. What does our old-stock rule say?",
+      options: [
+        "Decide now whether to sell them off, remove or dispose of them",
+        "Nothing yet: extra storage charges only start after two years",
+        "Nothing: aged stock charges only apply to Individual sellers",
+        "Pay the long-term storage penalty that started at 180 days",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon's aged inventory surcharge starts after 240 days and gets much steeper after a year, so our rule is to decide what to do with anything older than about 180 days. Nothing extra is charged at 180 days; that's simply our early-warning point.",
+    },
+    {
+      question: "A buyer messages you about an FBA order: 'Will this fit a 30 cm pan?' What should you do?",
+      options: [
+        "Ignore it: Amazon answers every message on FBA orders",
+        "Forward it to Amazon and wait for them to reply",
+        "Reply yourself within 24 hours, weekends included",
+        "Reply next time you restock, as it isn't urgent",
       ],
       correctIndex: 2,
-      explanation:
-        "Reserved is the in-between bucket: Amazon is either shuffling those units between regional warehouses or has already attached them to a customer order that has not shipped yet.",
+      explanation: "Amazon's customer service handles delivery, refund and return questions on FBA orders, but product questions still come to you in Buyer-Seller Messages. Amazon expects a reply within 24 hours, so check your messages every day.",
+    },
+    {
+      question: "Two of your units show as 'Reserved' in Seller Central. Which of these explains it?",
+      options: [
+        "They're damaged and can't be sold again",
+        "They're held for an order, moving between sites or being checked",
+        "They're on a lorry heading to Amazon's warehouse",
+        "They've been set aside because your account is suspended",
+      ],
+      correctIndex: 1,
+      explanation: "Reserved covers units held for a customer order, being moved between Amazon sites, or being checked by Amazon (for example re-measured), and it usually needs nothing from you. Damaged or returned units that can't be sold show as Unfulfillable instead.",
     },
   ],
-
   [`${MODULE_1_ID}::prime`]: [
     {
-      question:
-        "Roughly what share of UK households hold a Prime membership today?",
-      options: ["About 1 in 10", "About 1 in 4", "More than 1 in 2", "Almost every household"],
-      correctIndex: 2,
-      explanation:
-        "More than half of UK households now hold a Prime membership. The badge is the default expectation for the majority of British shoppers, not a niche feature.",
-    },
-    {
-      question:
-        "Roughly how much more do Prime members spend on Amazon per year compared to non-members?",
+      question: "A friend thinks hardly anyone in the UK uses Prime. Which figure would you quote back?",
       options: [
-        "About the same",
-        "Two to three times more",
-        "Around ten times more",
-        "A hundred times more",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Industry analyses consistently estimate Prime members spend two to three times more per year than non-members, driven by higher repeat-purchase rates and larger basket sizes.",
-    },
-    {
-      question:
-        "Which is the practical, recommended route for a third-party seller to get the Prime badge?",
-      options: [
-        "Pay a monthly fee to Amazon",
-        "Use Fulfilment by Amazon (FBA)",
-        "Sign a contract with Amazon corporate",
-        "It is automatic on every listing",
-      ],
-      correctIndex: 1,
-      explanation:
-        "FBA gives you the Prime badge automatically the moment your stock is scanned into a fulfilment centre. No application form, no performance criteria, no upkeep.",
-    },
-    {
-      question: "What is Seller-Fulfilled Prime (SFP)?",
-      options: [
-        "The default Prime programme for all FBA sellers",
-        "An alternative route requiring strict on-time delivery performance from your own warehouse",
-        "Free shipping for sellers who fulfil their own orders",
-        "A pilot programme reserved for Amazon employees",
-      ],
-      correctIndex: 1,
-      explanation:
-        "SFP technically lets you keep stock at home and still display the Prime badge, but it requires near-perfect on-time delivery, a packaging audit, and ongoing performance checks. Most sellers fail the metrics within months.",
-    },
-    {
-      question:
-        "What is the single signal the Prime badge sends to a buyer most directly?",
-      options: [
-        "This product has the highest reviews",
-        "This product is the cheapest version",
-        "This item ships fast, ships free, and is backed by Amazon",
-        "This product is on sale today",
+        "Over 80% of buyers always use the Prime filter",
+        "More than half of UK homes have a Prime membership",
+        "Close to half of UK homes have Prime Video",
+        "Around 1 in 10 UK homes have a Prime membership",
       ],
       correctIndex: 2,
-      explanation:
-        "The badge bundles three guarantees into one symbol: speed, free shipping, and Amazon-backed support if anything goes wrong. That trust transfer is what closes the sale.",
+      explanation: "Barb's Q2 2026 figures put Prime Video, which comes with Prime, in about 46% of UK homes: close to half. 'More than half' overstates it, and no reliable figure exists for how many shoppers use the Prime filter.",
+    },
+    {
+      question: "What does Amazon say about delivery speed for FBA orders?",
+      options: [
+        "About 3 in 4 arrive in one day or less",
+        "Every order arrives within 24 hours",
+        "About 1 in 4 arrive within a week",
+        "Each seller sets their own delivery speed",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon says 3 out of 4 FBA orders in its main European stores, including the UK, arrive in one day or less (2024 figures). That's most orders, not every order; sellers only set their own delivery speed on FBM.",
+    },
+    {
+      question: "You want the Prime badge on your first bundle without running your own warehouse. What's the practical route?",
+      options: [
+        "Pay Amazon a monthly Prime listing fee",
+        "Apply for Seller Fulfilled Prime from home",
+        "Ask Amazon's support team to add the badge",
+        "Send your stock to Amazon through FBA",
+      ],
+      correctIndex: 3,
+      explanation: "With FBA there's no application: once your units are received and available, your offer normally shows the Prime badge. You still have to follow Amazon's prep, labelling and storage rules; Seller Fulfilled Prime needs same-day dispatch and over 99% of orders shipped on time from your own premises.",
+    },
+    {
+      question: "A seller wants to keep stock in their spare room and still show the Prime badge. What would Seller Fulfilled Prime ask of them?",
+      options: [
+        "Nothing extra, as long as they use Royal Mail",
+        "A same-day dispatch trial, then over 99% of orders on time",
+        "A one-off fee and a photo of their storage space",
+        "Only that they sell more than 34 items a month",
+      ],
+      correctIndex: 1,
+      explanation: "Seller Fulfilled Prime is open in the UK, but you must pass a trial with same-day dispatch, then ship over 99% of orders on time with Amazon's approved carriers. That's very hard from a spare room, which is why we use FBA.",
+    },
+    {
+      question: "A shopper sees the Prime badge on your bundle. What does it actually tell them?",
+      options: [
+        "Amazon has checked and approved the product's quality",
+        "The item is the cheapest version on Amazon",
+        "It ships fast and Amazon handles delivery and returns",
+        "The product has more five-star reviews than others",
+      ],
+      correctIndex: 2,
+      explanation: "The badge means the offer qualifies for fast Prime delivery, with Amazon looking after delivery problems and returns. It doesn't mean Amazon has checked or approved the product, so your bundle still has to meet every rule itself.",
     },
   ],
-
   [`${MODULE_1_ID}::fees`]: [
     {
-      question:
-        "Which three fee types does Amazon deduct from every FBA sale before the cash hits your account?",
+      question: "Your bundle sold 40 units this month. How does Amazon charge for the shelf space your stock used?",
       options: [
-        "VAT, listing fee, and currency conversion",
-        "Referral fee, FBA fulfilment fee, and monthly storage fee",
-        "Subscription fee, advertising fee, and refund fee",
-        "Payment processing, packaging, and insurance",
+        "Once a month, based on the space your stock took up",
+        "On every sale, as part of the referral fee",
+        "Once a year, at the end of the tax year",
+        "Only when you send a new shipment in",
+      ],
+      correctIndex: 0,
+      explanation: "Storage is billed once a month on the space your stock takes up; only the referral fee and the FBA fulfilment fee (with its surcharges) come off each sale. Treating storage as a per-sale fee is a common mix-up.",
+    },
+    {
+      question: "Your Home Products multipack is priced at £20.49. What happens to the referral fee if you drop the price to £19.99?",
+      options: [
+        "Nothing: it's a flat 15% in every category",
+        "It falls from 15% to 8%, about £1.47 less",
+        "It rises, because cheaper items pay a higher rate",
+        "It disappears, because items under £20 pay no fee",
       ],
       correctIndex: 1,
-      explanation:
-        "Every FBA sale is hit with the same three layers: a 15% referral fee on the retail price, a flat FBA fulfilment fee based on size and weight, and a monthly storage fee charged per cubic foot.",
+      explanation: "Home Products pays 8% up to £20 and 15% above, so £19.99 pays about £1.60 instead of about £3.07. There's no flat 15%: rates differ by category and price, so always check yours.",
     },
     {
-      question:
-        "Roughly what percentage referral fee does Amazon take in the everyday categories the Elite FBA framework targets?",
-      options: ["5%", "10%", "15%", "25%"],
-      correctIndex: 2,
-      explanation:
-        "In Grocery, Beauty, Home, Personal Care, and Toys, the referral fee is a flat 15% of the total retail price the customer pays at checkout.",
-    },
-    {
-      question: "What is the FBA fulfilment fee actually based on?",
+      question: "A light, flat Toys and Games bundle ships as a standard envelope. Which price could get the cheaper Low-Price FBA rate?",
       options: [
-        "The retail price you charge",
-        "The category of the product",
-        "The weight and outer dimensions of the packaged bundle",
-        "How many units you send in at once",
+        "£20.49, because it's close enough to £20",
+        "£24.99, because higher prices get discounts",
+        "£19.99, because it's £20 or less",
+        "Any price: Low-Price FBA depends only on size",
       ],
       correctIndex: 2,
-      explanation:
-        "The fulfilment fee is purely a logistics charge. Amazon prices it on the weight and outer dimensions of the finished bundle, so tighter packaging directly lowers the fee.",
+      explanation: "Small items priced at £20 or less (£10 or less in some categories, such as Beauty, Grocery and Kitchen) can get cheaper Low-Price FBA rates if they ship as an envelope or a small parcel up to 400 g. Price matters as well as size, which is why £19.99 can be a much smarter price than £20.49.",
     },
     {
-      question:
-        "What happens to monthly storage fees during the Q4 holiday rush (October to December)?",
+      question: "It's November and you have 20 small bundles in Amazon's warehouse. What's happened to your storage rate since September?",
       options: [
-        "They stay the same",
-        "They are waived for active sellers",
-        "They roughly triple",
-        "They are paid by the buyer instead",
+        "It has roughly tripled, to cover the holiday rush",
+        "It has roughly doubled, from 76p to £1.51 per cubic foot",
+        "It has stayed the same all year round",
+        "It has dropped, because Amazon wants more stock",
       ],
-      correctIndex: 2,
-      explanation:
-        "From October to December, Amazon triples monthly storage fees to push slow-moving inventory out of the warehouse and free up space for high-velocity stock.",
+      correctIndex: 1,
+      explanation: "UK storage for standard-size items is 76p per cubic foot a month from January to September and £1.51 from October to December: roughly double. On a small bundle the rise is only about 5p a unit.",
     },
     {
-      question:
-        "Why does crossing a size tier boundary by even 1mm matter so much?",
+      question: "Your bagged bundle measures 30 × 20 × 2.8 cm and weighs 400 g. What happens to its fulfilment fee?",
       options: [
-        "Amazon rejects the shipment outright",
-        "Your referral fee doubles",
-        "Your fulfilment fee per unit can jump by £0.50 to £1.50, wiping out projected profit",
-        "You lose the Prime badge for that listing",
+        "Nothing: Amazon rounds anything under 3 cm down",
+        "It's charged as an oversize item, several pounds more",
+        "The shipment is rejected until you repack it",
+        "It's charged as a large envelope, about 56p more per sale",
       ],
-      correctIndex: 2,
-      explanation:
-        "A single millimetre past the boundary bumps the unit into the next tier and adds £0.50 to £1.50 per sale. Across a few hundred units, that one millimetre can erase the entire profit on the bundle.",
+      correctIndex: 3,
+      explanation: "A standard envelope can be at most 2.5 cm thick, so at 2.8 cm the bundle becomes a large envelope (£2.72 instead of £2.16 for a 400 g pack): about 56p more in fulfilment fee on every sale (about 70p with surcharges and VAT). Amazon doesn't round down, so pack tight and aim for at least 5 mm under each limit.",
     },
   ],
-
   [`${MODULE_1_ID}::case_study`]: [
     {
-      question: "What does ASIN stand for?",
+      question: "You create a new 3-pack listing. Which code does Amazon give the product, and which code is yours?",
       options: [
-        "Amazon Sales Indicator Number",
-        "Authorised Stock Item Number",
-        "Amazon Standard Identification Number",
-        "Automated Shipping Inventory Number",
+        "Amazon gives it an ASIN; the SKU is your own stock code",
+        "Amazon gives it a SKU; the ASIN is your own stock code",
+        "Amazon gives it an FNSKU; the ASIN is your supplier's code",
+        "Both codes are the same number with different names",
+      ],
+      correctIndex: 0,
+      explanation: "An ASIN (Amazon Standard Identification Number) is Amazon's code for the product in its catalogue; a SKU is your own stock code. They're easy to mix up, but they're different things.",
+    },
+    {
+      question: "Thirty sellers offer the same single product on one listing. How does Amazon choose whose offer the Add to Basket button buys from?",
+      options: [
+        "It always picks the cheapest offer at that moment",
+        "It rotates fairly so every seller gets an equal share",
+        "It ranks offers on price, delivery speed and seller performance",
+        "It picks whoever created the listing first",
       ],
       correctIndex: 2,
-      explanation:
-        "ASIN stands for Amazon Standard Identification Number. It is the unique 10-character code Amazon assigns to every product in its catalogue. Every sale, review, and Buy Box decision is attached to it.",
+      explanation: "Amazon shows one featured offer (the Buy Box) at a time, chosen on price, delivery speed and seller performance, not simply whoever is cheapest. When lots of sellers share a listing they keep cutting prices to win it, so everyone's margin shrinks.",
     },
     {
-      question:
-        "What happens when you list against an existing ASIN that 30+ other sellers are already on?",
+      question: "Your new bundle, listed under the brand of its main item, has been live for two months and sells well. Another seller builds the identical bundle. What can they do?",
       options: [
-        "You are guaranteed an equal share of sales",
-        "Amazon rotates the Buy Box between sellers, and prices race to the floor as competitors undercut each other",
-        "Amazon hides your listing from buyers",
-        "You automatically inherit the highest-rated seller's reviews",
+        "Nothing: the seller who creates a listing owns it",
+        "Nothing, once you've joined Brand Registry",
+        "Only sell it if you give them written permission",
+        "Add their offer to the listing and compete with you",
       ],
-      correctIndex: 1,
-      explanation:
-        "On a shared ASIN, Amazon rotates the Buy Box roughly toward whoever is cheapest at that moment. Sellers undercut each other by pennies, margins compress, and your listing earns nothing on most days.",
+      correctIndex: 3,
+      explanation: "On a listing with a real brand, any seller who has the identical product can add an offer, and Brand Registry doesn't stop genuine resellers. Your protection is moving first, staying in stock, earning reviews and, later, building your own brand.",
     },
     {
-      question:
-        "Why does bundling two or more standalone products together let you own your own listing?",
+      question: "In the case study's validation phase, what did the test batch look like?",
       options: [
-        "Amazon gives a special discount for bundled listings",
-        "The combination registers as a brand-new product in Amazon's catalogue, earning its own brand-new ASIN that only you sell on from day one",
-        "Bundles bypass the referral fee",
-        "Amazon promotes bundles above all other listings",
+        "12 single items, one of each component",
+        "12 finished bundles, about £60 to £100 of stock",
+        "100 bundles, to get a wholesale discount",
+        "500 units ordered from a factory overseas",
       ],
       correctIndex: 1,
-      explanation:
-        "A unique combination of products is treated as a new SKU. Amazon assigns it a brand-new ASIN, you are the seller who created the listing, and from day one there is no Buy Box rotation because there are no other sellers on it.",
+      explanation: "We bought enough from shop shelves to make 12 finished bundles (about £60 to £100 of stock), then bagged, labelled and shipped them. A unit always means one finished bundle, so a 3-pack test of 10 to 12 bundles needs 30 to 36 single items.",
     },
     {
-      question:
-        "In Phase 2 of the blueprint (The Validation Bundle), how many units do we typically test the bundle with?",
+      question: "You plan a bundle of two different branded kitchen items from the shops. How should it be branded on Amazon?",
       options: [
-        "A single unit",
-        "12 units",
-        "100 units",
-        "500 units or more",
+        "As 'Generic', to avoid trade mark costs while you test",
+        "Under your own new brand name from day one",
+        "Under the brand of the most expensive item in it",
+        "Under whichever brand has the most reviews",
       ],
-      correctIndex: 1,
-      explanation:
-        "We buy 12 units of each component from retail shelves and send them to an Amazon fulfilment centre. The batch is small enough to risk pocket change, large enough to read demand clearly.",
-    },
-    {
-      question:
-        "Why do we list the bundle under the Generic brand name during the validation phase?",
-      options: [
-        "Generic listings rank higher in Amazon search",
-        "It bypasses trademark and branding costs while we are still proving whether the product will sell",
-        "Amazon requires all new sellers to start under Generic",
-        "Generic listings are exempt from the 15% referral fee",
-      ],
-      correctIndex: 1,
-      explanation:
-        "Using the Generic brand keeps upfront costs at zero. There is no point paying for a trademark, logos, or packaging artwork before the bundle has proven it actually sells. Brand registration comes later in Phase 3, once demand is confirmed.",
+      correctIndex: 2,
+      explanation: "Amazon's bundling policy says a bundle of different brands carries the brand of its most expensive item, and 'Generic' is only for products with no brand on them at all. Never put your own trade mark on someone else's products, and read the live Product bundling policy before you list.",
     },
   ],
-
   [`${MODULE_1_ID}::unit_economics`]: [
     {
-      question: "What does unit economics measure?",
+      question: "A friend says their bundle 'sold £2,000 last month'. What's the first thing you'd ask them?",
       options: [
-        "Total revenue across all listings in a year",
-        "The per-sale profit and loss of a single product after all fees and costs",
-        "The number of units sitting in Amazon's warehouse",
-        "The total amount you have invested in inventory",
+        "How many pounds were left per unit after every cost",
+        "How many people viewed the listing",
+        "How many reviews the bundle has",
+        "How much stock they're holding in Amazon's warehouse",
+      ],
+      correctIndex: 0,
+      explanation: "Revenue is a vanity figure: £2,000 of sales can still lose money. Unit economics asks what's left in your pocket per unit after the product cost, Amazon's fees, VAT on those fees, prep and the rest.",
+    },
+    {
+      question: "In the lesson's worked example, what happens to profit per sale when the single car sponge becomes a bundle?",
+      options: [
+        "It stays about the same, as fees rise too",
+        "It goes from a 15p loss to about £4.26 profit",
+        "It doubles, from £2.13 to about £4.26",
+        "It falls, because the bundle pays more fees",
       ],
       correctIndex: 1,
-      explanation:
-        "Unit economics is the per-sale profit and loss of one product. Operators care about this number because everything downstream (cash flow, scaling, Q4 survival) is a consequence of how healthy each individual unit's economics are.",
+      explanation: "Amazon's fees on the bundle are only £1.91 higher, but the price is £10 higher, so a 15p loss on the single sponge becomes about £4.26 profit. Bundling makes Amazon's per-item fees a smaller share of each sale: 35% instead of 62%.",
     },
     {
-      question:
-        "Roughly how much more net profit per unit does the bundle in the comparison make versus the single-item listing?",
+      question: "Your bundle makes £4.26 a unit at £15.99. Which change uses the procurement lever to lift it over the £5 floor?",
       options: [
-        "About the same",
-        "Roughly twice as much",
-        "Around five and a half times more",
-        "Around fifty times more",
+        "Raising the price to £17.49",
+        "Packing it into a smaller size tier",
+        "Buying the components wholesale, cutting cost to £3.60",
+        "Running more adverts to sell more units",
       ],
       correctIndex: 2,
-      explanation:
-        "Single item nets £0.99 per unit. The bundle nets £5.49 per unit. That is roughly 5.5x more profit per sale from a listing with zero direct competition.",
+      explanation: "Procurement is what each component costs you, so buying wholesale is the procurement lever; in the lesson's example it lifts profit to about £5.16 (32%), before the selling plan and storage are counted. Raising the price is the price lever and a smaller pack is the packaging lever.",
     },
     {
-      question:
-        "Which of these is one of the Three Levers of Healthy Bundle Economics?",
+      question: "A bundle projects £5.40 net profit per unit, but only a 22% margin. Does it pass the floor rule?",
       options: [
-        "Advertising spend",
-        "Procurement",
-        "Customer reviews",
-        "Brand registry status",
+        "Yes, because it clears £5 net profit",
+        "Yes, as long as it sells 60 a month",
+        "No, because the floor is £8 net per unit",
+        "No: it must clear £5 and 30% at the same time",
+      ],
+      correctIndex: 3,
+      explanation: "The floor rule needs at least £5 net profit and at least a 30% margin, plus the sales and sell-through targets, all at the same time. Anything thinner can be wiped out by returns, fee rises or price competition.",
+    },
+    {
+      question: "It's March and your bundle runs on a thin 25% margin. What's the real risk by November?",
+      options: [
+        "Storage triples and wipes out the whole margin",
+        "Doubled storage, peak fees and dearer ads squeeze it",
+        "Nothing changes, because fees are fixed all year",
+        "Amazon delists low-margin products during Q4",
       ],
       correctIndex: 1,
-      explanation:
-        "The three levers are Price, Procurement, and Packaging. Procurement is the cost per component, and it is usually the lever that moves the most as you scale from retail sourcing into wholesale.",
+      explanation: "From October, storage roughly doubles (76p to £1.51 per cubic foot a month), large envelopes and parcels pay a small peak fee, and advertising usually costs more, so a thin margin can end up near break-even. On a small bundle storage alone adds only pennies, which is why we keep margins comfortably above 30%.",
     },
+  ],
+  [`${MODULE_2_ID}::preflight`]: [
     {
-      question:
-        "What is the minimum net profit per unit the floor rule allows on a bundle?",
-      options: ["£0.50", "£2", "£5", "£20"],
-      correctIndex: 2,
-      explanation:
-        "We do not source a bundle unless it projects at £5 or more net profit per unit on conservative assumptions. Anything thinner will be wiped out by Q4 storage, fee revisions, or normal return rates.",
-    },
-    {
-      question:
-        "Why does the Q4 Crusher failure mode kill bundles with margins close to the 30% floor?",
+      question: "Your passport says Daniel James Carter. Your bank account is in the name Dan Carter. What should you do before you register?",
       options: [
-        "Amazon stops displaying low-margin listings during Q4",
-        "Referral fees increase during the holiday season",
-        "Monthly storage fees roughly triple from October to December, which compresses thin margins toward zero",
-        "Customers demand bigger discounts in Q4",
+        "Register as Dan Carter, so it matches the bank",
+        "Ask your bank to change the account to your full name",
+        "Register anyway, as Amazon ignores small differences",
+        "Use a partner's account that shows a full name",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon checks that the names on your ID, bank account and card match exactly, and your ID is the one that counts. Registering as 'Dan Carter' just moves the mismatch onto your ID, and someone else's account is a separate reason checks fail.",
+    },
+    {
+      question: "Amazon asks you for a bank statement as proof of address. Which one should you upload?",
+      options: [
+        "Last year's statement, as long as the name is right",
+        "Any statement that shows your sort code",
+        "One dated within the last 180 days, showing your address",
+        "A screenshot of your banking app's home screen",
       ],
       correctIndex: 2,
-      explanation:
-        "From October to December, Amazon roughly triples monthly storage fees to push slow stock out of the warehouse. A bundle running at a 25% margin in March can drop to 5% in November, which is why we want margins comfortably above the floor before peak season hits.",
+      explanation: "Amazon asks for a statement dated within the last 180 days (or a utility bill) in your name, showing the address you registered. Last year's statement may have the right name, but it's outside Amazon's 180-day window.",
+    },
+    {
+      question: "In your first tax year your Amazon sales come to £1,600, but after stock and fees your profit is only £200. What does HMRC expect?",
+      options: [
+        "Register for Self Assessment by 5 October after the tax year",
+        "Nothing, because your profit is under the £1,000 allowance",
+        "Register for VAT, because you've started trading",
+        "Nothing, because Amazon reports your sales and pays the tax",
+      ],
+      correctIndex: 0,
+      explanation: "The £1,000 trading allowance is based on your sales before costs, not your profit, so £1,600 of sales means registering for Self Assessment by 5 October after the tax year ends. VAT only becomes compulsory over £90,000 of sales in a rolling 12 months.",
+    },
+    {
+      question: "You're about to add a card to your seller account. Which one should you use?",
+      options: [
+        "A prepaid travel card you top up each month",
+        "Your partner's credit card, which has a higher limit",
+        "Your PayPal account, linked to your bank",
+        "A Visa debit card in your own name",
+      ],
+      correctIndex: 3,
+      explanation: "Amazon accepts Visa, Mastercard or American Express credit or debit cards in your own name. It doesn't accept prepaid cards or PayPal, and a card in someone else's name doesn't match the person registering.",
+    },
+    {
+      question: "Which phone number should you give Amazon when you register?",
+      options: [
+        "A number you'll keep long-term, that can get texts or calls",
+        "A spare SIM you'll stop using once you're verified",
+        "A friend's mobile, if yours has poor signal at home",
+        "Any number at all, because Amazon only uses it once",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon texts or calls you with codes when you register and whenever you sign in on a new device, so you need a number you'll keep. A spare or borrowed number can lock you out later.",
+    },
+  ],
+  [`${MODULE_2_ID}::plans`]: [
+    {
+      question: "You're not VAT-registered and sell 20 units in a month. Leaving referral and FBA fees aside, what does each plan cost you that month?",
+      options: [
+        "Individual £18, Professional about £30",
+        "Individual £15, Professional £25",
+        "Individual £0, Professional about £30",
+        "Individual £18, Professional £18",
+      ],
+      correctIndex: 0,
+      explanation: "On Individual you pay £0.75 plus VAT (90p) per item, so 20 sales cost £18. Professional is £25 a month plus VAT, about £30 if you're not VAT-registered. The £15 and £25 figures leave out the VAT you can't reclaim.",
+    },
+    {
+      question: "It's the end of Module 4 and you're about to create your first shipment. You're still on the Individual plan. What do we do?",
+      options: [
+        "Wait until the units are checked in, then upgrade",
+        "Stay on Individual until sales pass 34 a month",
+        "Upgrade to Professional now, before the shipment",
+        "Open a second account on the Professional plan",
+      ],
+      correctIndex: 2,
+      explanation: "We upgrade at the end of Module 4, before the first shipment, so any review of the upgrade can finish and the shipment can use the £80 new-seller Partnered Carrier credit, which is Professional-only. Waiting until the units check in is the old timing, and that first shipment would miss the credit.",
+    },
+    {
+      question: "Why don't we open the account on the Professional plan from day one?",
+      options: [
+        "Amazon doesn't let new sellers choose Professional",
+        "We'd pay about £30 a month before we need what it unlocks",
+        "Professional accounts take much longer to verify",
+        "The Individual plan has lower referral and FBA fees",
+      ],
+      correctIndex: 1,
+      explanation: "You can start on Professional, but you'd pay about £30 a month through Modules 3 and 4 before you need advertising or the new-seller credits. Referral and FBA fees are the same on both plans, so we open on Individual and upgrade at the end of Module 4.",
+    },
+    {
+      question: "You plan to upgrade to Professional the day before your first shipment is collected. What's the risk?",
+      options: [
+        "Amazon charges a one-off upgrade fee",
+        "Your account is verified again from scratch",
+        "You lose your listings and must recreate them",
+        "A review could pause your listings for days",
+      ],
+      correctIndex: 3,
+      explanation: "Upgrading can be quick, but Amazon has said it may review an upgrade, ask for documents and pause your listings for up to three working days. That's why we upgrade at the end of Module 4, not at the last minute.",
+    },
+    {
+      question: "You upgrade to Professional on the 28th of the month. When does your Professional subscription start?",
+      options: [
+        "On the 1st of the following month",
+        "On the day you upgrade",
+        "When you make your first sale",
+        "After one full calendar month",
+      ],
+      correctIndex: 1,
+      explanation: "Your Professional subscription starts on the day you upgrade, so there's no special date to aim for. Waiting for the 1st of the month gains you nothing and can hold up your first shipment.",
+    },
+  ],
+  [`${MODULE_2_ID}::registration`]: [
+    {
+      question: "You're applying in your own name, with no limited company. Which business type do you choose on the Business information screen?",
+      options: [
+        "Privately-owned business, to look more established",
+        "The individual option: 'None, I am an individual'",
+        "Publicly-listed business, as you plan to grow",
+        "Whichever matches the selling plan you chose",
+      ],
+      correctIndex: 1,
+      explanation: "Choose the individual option, which reads 'None, I am an individual' or 'Individual (I don't have a registered business)' depending on the screen: that makes you a sole trader. It's separate from the Individual selling plan, so you're still an individual after you upgrade to Professional.",
+    },
+    {
+      question: "You open the sign-up page and the address bar says sell.amazon.com. What do you do?",
+      options: [
+        "Carry on, because it has more buyers",
+        "Carry on and switch to the UK in Settings later",
+        "Close it and start again on sell.amazon.co.uk",
+        "Register on both sites so you're covered",
+      ],
+      correctIndex: 2,
+      explanation: "Start on sell.amazon.co.uk: the marketplace you start in becomes your home marketplace, and moving it later is painful. Registering twice 'to be covered' creates a worse problem, because Amazon looks for linked accounts.",
+    },
+    {
+      question: "The store step asks whether you're the manufacturer or brand owner. You plan to sell products made by other companies. What do you answer?",
+      options: [
+        "Yes, because you'll put the bundles together",
+        "No, because you don't own those brands",
+        "Yes, because it makes approval faster",
+        "Skip it, because it doesn't matter yet",
+      ],
+      correctIndex: 1,
+      explanation: "Answer honestly. If the products carry other companies' brands, you're not the manufacturer or brand owner, even if you put the bundles together yourself.",
+    },
+    {
+      question: "A week after you register, an email that looks like it's from Amazon says your account is at risk and gives a link to log in. What's the safest move?",
+      options: [
+        "Click the link quickly, before the deadline passes",
+        "Reply to the email and ask if it's genuine",
+        "Forward it to a friend who sells on Amazon",
+        "Type sellercentral.amazon.co.uk yourself and check there",
+      ],
+      correctIndex: 3,
+      explanation: "Never log in through a link in an email. Type sellercentral.amazon.co.uk yourself (or use your bookmark): if there's a real problem, Seller Central will show it. Replying to the email or forwarding it won't tell you whether it's real.",
+    },
+    {
+      question: "It's been four working days since you submitted your registration, and you've heard nothing. What do you do?",
+      options: [
+        "Sign in and look for a banner asking for information",
+        "Start a new registration with a different email",
+        "Wait another month before doing anything",
+        "Ask your bank whether Amazon has been in touch",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon says most checks finish within 48 hours, and usually within three working days. If you've heard nothing after three working days, sign in to Seller Central and look for a banner asking for information. Never start a second registration.",
+    },
+  ],
+  [`${MODULE_2_ID}::approval`]: [
+    {
+      question: "What is Amazon's standard identity check for new UK sellers?",
+      options: [
+        "A 30-minute video interview with a verifier",
+        "A selfie compared with the photo on your ID",
+        "A credit check run through your bank",
+        "A visit from Amazon to your home address",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon's standard check is a selfie and photos of your ID, compared automatically. Some sellers are also asked for a short video call, which takes about 10 to 20 minutes, not 30.",
+    },
+    {
+      question: "Amazon asks you for a video call. Which set-up is right?",
+      options: [
+        "Chrome on your laptop, with your original ID and a recent statement",
+        "Your phone's camera app, with a photocopy of your passport",
+        "Any video app you like, as long as the agent can see you",
+        "Safari on an Android phone, with a photo of your ID",
+      ],
+      correctIndex: 0,
+      explanation: "Join using the link in Amazon's email, in your web browser: Safari on an iPhone or iPad, Chrome on anything else. Have your original ID (not a copy or a photo) and a bank statement from the last 180 days, showing your bank's name and logo.",
+    },
+    {
+      question: "Amazon says it couldn't verify you because your bank statement is unreadable. What do you do?",
+      options: [
+        "Write a Plan of Action explaining what went wrong",
+        "Open a new account using a different bank",
+        "Wait a week, then send the same statement again",
+        "Upload a clear statement from the last 180 days",
+      ],
+      correctIndex: 3,
+      explanation: "During registration, Amazon's message tells you what it needs, usually a clearer or different document. Fix that exact thing and upload it through the link. A Plan of Action is for an active account deactivated for a policy reason, not for a failed check.",
+    },
+    {
+      question: "Your partner already sells on Amazon from your home. How do you avoid a linked-account problem?",
+      options: [
+        "Register on their laptop so Amazon sees one household",
+        "Use your partner's card so your details match theirs",
+        "Use your own device, card and bank, and explain if asked",
+        "Register the account in your partner's name instead",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon looks for connections between seller accounts, such as the same device, internet connection, card or bank account. Use your own device, card and bank account, and if Amazon asks, explain the connection honestly.",
+    },
+    {
+      question: "During a video call the agent asks for the date on your bank statement, and you can't remember it. What do you do?",
+      options: [
+        "Give your best guess so the call keeps moving",
+        "Say you don't know and ask to check the paperwork",
+        "End the call and book another one later",
+        "Change the subject to your business plans",
+      ],
+      correctIndex: 1,
+      explanation: "If you don't know an answer, just say so: asking 'can I check that?' and picking up the paperwork is fine. Guessing is the real mistake, because a wrong answer creates a mismatch.",
+    },
+  ],
+  [`${MODULE_2_ID}::tour`]: [
+    {
+      question: "Amazon has received your 12 units, but your listing was closed by mistake, so the bundle can't sell. What is that stock called?",
+      options: [
+        "Reserved stock",
+        "Inbound stock",
+        "Stranded stock",
+        "Unfulfillable stock",
+      ],
+      correctIndex: 2,
+      explanation: "Stranded stock is at Amazon with no active listing (for example, the listing was closed, suppressed or deleted). It can't sell but still costs storage, so check for it every week. Inbound stock is still on its way in.",
+    },
+    {
+      question: "You want to see when your next payout will land. Where do you go?",
+      options: [
+        "Payments",
+        "Orders",
+        "Reports",
+        "Performance",
+      ],
+      correctIndex: 0,
+      explanation: "Payments shows your balance, your next payout and your statements. Orders shows individual sales, not the money Amazon is about to pay you.",
+    },
+    {
+      question: "A customer leaves a 1-star product review on your bundle. What happens to your Order Defect Rate?",
+      options: [
+        "It rises, because reviews count towards it",
+        "Nothing, because product reviews don't count",
+        "It resets to zero for that month",
+        "It rises only if you reply to the review",
+      ],
+      correctIndex: 1,
+      explanation: "Order Defect Rate counts negative seller feedback, A-to-z Guarantee claims and chargebacks, not product reviews. Read the review and fix the cause, but never contact the buyer to change it.",
+    },
+    {
+      question: "Your Seller Central menus look different from the tour and you can't find Account Health. What's the quickest fix?",
+      options: [
+        "Wait for Amazon to change the layout back",
+        "Open a Seller Support case to ask where it is",
+        "Check every menu, one by one",
+        "Type 'Account Health' into the search box",
+      ],
+      correctIndex: 3,
+      explanation: "Amazon moves things around, so learn the jobs, not the menu names. The search box at the top of Seller Central finds any page in seconds.",
+    },
+    {
+      question: "Once you're selling, how often does our routine check Account Health?",
+      options: [
+        "Once a quarter, with your accounts",
+        "Weekly, in a 30 to 45 minute check",
+        "Only when Amazon sends you an email",
+        "Every hour during the working day",
+      ],
+      correctIndex: 1,
+      explanation: "Daily, you glance at the Seller app for warnings and buyer messages; weekly, in about 30 to 45 minutes, you check Account Health and your stock, including stranded stock. Waiting for an email means you might spot a problem too late.",
+    },
+  ],
+  [`${MODULE_2_ID}::hygiene`]: [
+    {
+      question: "A customer returns a bundle with the bag torn, so Amazon marks it unfulfillable. You never turned on automated unfulfillable settings. What happens?",
+      options: [
+        "It's sent back to your home address automatically",
+        "Amazon gives 23 days' notice, then disposes of or donates it",
+        "Amazon repackages it and puts it back on sale",
+        "It stays in storage, free, until you decide",
+      ],
+      correctIndex: 1,
+      explanation: "Without automated unfulfillable settings, Amazon UK gives 23 days' notice, then disposes of or donates unsellable units, and the disposal can't be cancelled once it's created. Turn the settings on and choose Return or Liquidate.",
+    },
+    {
+      question: "Your account already sends a code to your phone when you sign in. What's the day-one security task?",
+      options: [
+        "Turn two-step verification off, as the codes are annoying",
+        "Share your login with a helper who can approve codes",
+        "Nothing, because two-step verification is already done",
+        "Add an authenticator app and a backup method",
+      ],
+      correctIndex: 3,
+      explanation: "Two-step verification is already compulsory, so the task is to switch it to an authenticator app and add a backup method. 'Already done' is the tempting answer, but texts are less secure and a lost phone could lock you out.",
+    },
+    {
+      question: "You're a sole trader. Which UK detail does Amazon need for the report of your sales it sends to HMRC?",
+      options: [
+        "Your National Insurance number",
+        "Your Unique Taxpayer Reference (UTR)",
+        "Your driving licence number",
+        "A VAT number, even if you aren't registered",
+      ],
+      correctIndex: 0,
+      explanation: "For a sole trader, Amazon uses your National Insurance number (a limited company gives its company registration number), plus a VAT number only if you have one. Amazon doesn't normally ask individuals for a UTR.",
+    },
+    {
+      question: "Your first sale is delivered on 1 March. Roughly when might that money reach your bank?",
+      options: [
+        "The same day it's delivered",
+        "Within 24 hours of the sale",
+        "About three weeks later, sometimes longer",
+        "Only once your sales pass £500",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon holds each sale's money until 7 days after delivery, then pays out your available balance about every 14 days, and new sellers often have all funds held at first. So the first payout can come about three weeks after the first sale, sometimes longer.",
+    },
+    {
+      question: "You've just bought the stock for your first test batch. Which records should you start keeping now?",
+      options: [
+        "Only Amazon's statements, as Amazon reports to HMRC",
+        "Receipts, supplier invoices and Amazon's statements",
+        "Nothing until your sales pass £1,000",
+        "Only invoices for stock costing over £100",
+      ],
+      correctIndex: 1,
+      explanation: "Keep receipts, supplier invoices and Amazon's statements from day one, for at least 5 years after the 31 January deadline. Amazon's report to HMRC doesn't replace your own records, and your records are how you know when you've passed £1,000.",
+    },
+  ],
+  [`${MODULE_3_ID}::mindset`]: [
+    {
+      question: "You pick up a shampoo you've seen advertised on TV, and its Amazon page says 'Sold by Amazon'. What do you do?",
+      options: [
+        "Carry on: a famous brand means the bundle will sell",
+        "Run the full validation first, then decide",
+        "Walk away: it fails Gate 3, the Big Brand Trap",
+        "Pair it with another product so Amazon can't compete",
+      ],
+      correctIndex: 2,
+      explanation: "A TV-advertised brand that Amazon sells itself fails Gate 3, so you stop there and spend nothing. The tempting mistake is thinking a famous brand means easy sales: the brand and Amazon own the search page, and Amazon can undercut your price.",
+    },
+    {
+      question: "A brand has a Brand Store and A+ content on every listing, but Amazon itself isn't a seller. Does it clear Gate 3?",
+      options: [
+        "No: two of the other signals are enough to walk away",
+        "Yes: only 'Sold by Amazon' can fail Gate 3",
+        "Yes, as long as the brand doesn't run TV adverts",
+        "Only if its listings have fewer than 500 reviews",
+      ],
+      correctIndex: 0,
+      explanation: "Gate 3 fails if Amazon sells the product, or if you see two or more of the other signals: a Brand Store, A+ content everywhere, Sponsored Brands ads, or the brand selling on its own listings. Thinking only 'Sold by Amazon' counts is the common slip.",
+    },
+    {
+      question: "Which of these is a multipack rather than a complementary pair?",
+      options: [
+        "A shampoo and its matching conditioner",
+        "A car sponge and a drying cloth",
+        "A phone case and a screen protector",
+        "Three of the same scrub sponge sold together",
+      ],
+      correctIndex: 3,
+      explanation: "A multipack is two or more of the same item, most often a 3-pack. The other three combine different products that solve one problem together, which makes them complementary pairs.",
+    },
+    {
+      question: "You find the exact 3-pack you planned already on Amazon, with weak photos and 20 reviews. What's the right move?",
+      options: [
+        "Create your own listing for the same 3-pack with better photos",
+        "Join that listing at a profit, or change your pack",
+        "List your 3-pack under Generic so it gets its own page",
+        "Wait a month to see whether the weak listing disappears",
+      ],
+      correctIndex: 1,
+      explanation: "If an identical pack exists, even a weak one, Amazon expects you to sell on that listing rather than create a copy; a different pack size or pairing is a new product. Listing branded products as Generic breaks Amazon's rules.",
+    },
+    {
+      question: "You validated 10 products on Amazon this week and 6 passed every step. What does that tell you?",
+      options: [
+        "You've found a great niche, so source all six",
+        "Pass rates don't matter as long as each one passed",
+        "Your filter is too loose: expect 1 or 2 to pass",
+        "Validation is too strict, so skip a step next time",
+      ],
+      correctIndex: 2,
+      explanation: "Out of 8 to 12 products validated, roughly 1 or 2 should pass, and a 50% pass rate at any stage means your filter is too loose. Buying all six is the expensive mistake.",
+    },
+  ],
+  [`${MODULE_3_ID}::hunting`]: [
+    {
+      question: "The back of a cosmetics pack names a UK company that turns out to be a compliance firm acting as the 'responsible person'. What do you do?",
+      options: [
+        "Email it and ask for a wholesale price list",
+        "Skip it and find the distributor another way",
+        "Assume the brand has no UK supplier and move on",
+        "Buy the stock in the shop and resell it instead",
+      ],
+      correctIndex: 1,
+      explanation: "For cosmetics, the name on the pack can be a compliance company that sells no stock. Skip it and use the brand's website or a 'BRAND wholesale UK' search instead. Asking it for prices is the common wasted email.",
+    },
+    {
+      question: "You see the same unfamiliar snack brand in three different corner shops. What does that usually tell you?",
+      options: [
+        "It's a short-lived promotion, so you should skip it",
+        "Any cash-and-carry will sell it to you with no questions",
+        "Amazon already sells it, so it fails Gate 3",
+        "It has steady UK wholesale supply, often via a cash-and-carry",
+      ],
+      correctIndex: 3,
+      explanation: "Repeat presence across independent shops usually signals steady supply, often through cash-and-carries like Booker and Bestway. You'll still need a trade account, and some ask for a registered company, so check their requirements first.",
+    },
+    {
+      question: "Mini shampoos at Poundland have 14 months left before their best-before date. Amazon's UK guide asks for 900 days on personal care and beauty. What do you do?",
+      options: [
+        "Skip them: there isn't enough shelf life left",
+        "Buy them and send them in before Christmas",
+        "Buy them and cover the date with your own label",
+        "Buy them: 14 months is plenty for a test batch",
+      ],
+      correctIndex: 0,
+      explanation: "Fourteen months is about 425 days, well short of the 900 days Amazon's UK guide asks for on personal care and beauty products when they arrive. Never cover dates or other required pack information with a label.",
+    },
+    {
+      question: "A cash-and-carry offers your product with '£1.25' printed on the pack. Can it go into FBA?",
+      options: [
+        "Yes, if you put the Amazon barcode over the price",
+        "Yes: customers like seeing the recommended price",
+        "No: you need the version without a printed price",
+        "Only if your Amazon price is higher than £1.25",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon's FBA packaging rules don't accept price tags or pre-priced labels, so price-marked packs are out and you'd need the version without a printed price. Thinking the printed price is harmless is the trap.",
+    },
+    {
+      question: "A forum post lists 'mid-sized brands to target'. What's the safer way to use it?",
+      options: [
+        "Use it as it is: those brands have been checked already",
+        "Only use the brands on it that you've seen on TV",
+        "Avoid branded products and only sell unbranded items",
+        "Check who owns each brand now and run it through Gate 3",
+      ],
+      correctIndex: 3,
+      explanation: "Brands get bought by big groups and change how they sell on Amazon, so lists go stale fast. Check who owns each brand and run it through Gate 3 every time, rather than trusting a list.",
+    },
+  ],
+  [`${MODULE_3_ID}::validation`]: [
+    {
+      question: "You search a product on Seller Central's Add Products page and see an 'Apply to sell' button. You only have shop receipts. What now?",
+      options: [
+        "Apply anyway, using your shop receipts as proof",
+        "Buy the stock first, then apply once it arrives",
+        "List it under a different brand name instead",
+        "Stop here: shop receipts won't get you approved",
+      ],
+      correctIndex: 3,
+      explanation: "An 'Apply to sell' button means Amazon must approve you for that brand or category first, which usually needs supplier invoices and the Professional plan. Shop receipts won't get you approved, so applying with them, or buying first, is the costly mistake.",
+    },
+    {
+      question: "A single-unit listing shows '#46,000 in Health & Personal Care' and '300+ bought in past month'. What's your read at Step 4?",
+      options: [
+        "A slower seller: let the other signals decide",
+        "Too slow: anything over 20,000 is a red light",
+        "Green light: it sells about 300 units a day",
+        "It's the 46,000th best seller on all of Amazon",
+      ],
+      correctIndex: 0,
+      explanation: "Under 20,000 in the main category is worth a closer look and over 100,000 is too slow. In between, it's a slower seller, so let the 'bought in past month' line and the other steps decide. Treating it as an automatic fail, or turning the rank into units a day, are the common slips: BSR is a rank, not a sales count.",
+    },
+    {
+      question: "On the single's Amazon page you spot a 'Pack of 3' option, and you were planning a 3-pack. What does Step 5 say?",
+      options: [
+        "Green light: it proves people buy 3-packs",
+        "Red light: join it, change your count or move on",
+        "Ignore it: only packs with their own search result count",
+        "Create your 3-pack anyway, with better photos",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon now creates virtual multipacks from single items, shown as pack-size options on the single's page. A pack with your count already exists, so sell on it, change your pack or move on, rather than create a copy.",
+    },
+    {
+      question: "The single sells at £6.99 today, but Keepa shows it slid from £9.50 over the last six months. What does that suggest?",
+      options: [
+        "Buy now, while it's cheaper than it was",
+        "Nothing: only today's price matters to you",
+        "Margins are being squeezed: it's a red flag",
+        "The BSR must be wrong, so check it again",
+      ],
+      correctIndex: 2,
+      explanation: "A steady slide means sellers are cutting prices, and your bundle would feel that squeeze too. Noting only today's price is exactly the gap the Keepa check closes.",
+    },
+    {
+      question: "A product costs you £2.50 and the single sells for £6.25 on Amazon. Is 2.5 times your cost enough for a 3-pack?",
+      options: [
+        "Yes: anything over twice your cost clears the floor",
+        "No: after fees and VAT, it leaves about £2.11 a pack",
+        "Yes, as long as you sell it during the Christmas peak",
+        "Only if you're on the Individual plan",
+      ],
+      correctIndex: 1,
+      explanation: "In the lesson's worked example (Beauty category, small parcel, not VAT-registered), that 3-pack leaves about £2.11 before prep and shipping, far below £5 and 30%, and peak fees make it worse, not better. A cheap item usually needs to sell for well over three times your cost.",
+    },
+  ],
+  [`${MODULE_3_ID}::helium`]: [
+    {
+      question: "You've used 8 of your free X-Ray uses in your first week. What's the smart move?",
+      options: [
+        "Save the rest for your shortlist; use free checks",
+        "Open a second free account to get more uses",
+        "Upgrade to Platinum so you can keep researching",
+        "Stop researching until your free uses come back",
+      ],
+      correctIndex: 0,
+      explanation: "Free X-Ray uses are limited (10 at the time of writing), so keep them for spot checks on your final shortlist. Every check in Lesson 3 works with Amazon's pages, Keepa and the Revenue Calculator, so you don't need to pay to keep going.",
+    },
+    {
+      question: "X-Ray estimates a listing sells 600 a month, but its BSR is 150,000 and there's no 'bought in past month' line. What do you do?",
+      options: [
+        "Average the two numbers and carry on",
+        "Trust X-Ray: it uses Amazon's own sales data",
+        "Treat the estimate as doubtful and dig further",
+        "Ignore the BSR, because X-Ray is more accurate",
+      ],
+      correctIndex: 2,
+      explanation: "Helium 10's sales figures are its own estimates, not Amazon data. When the BSR and Amazon's own signals disagree with the estimate, never base a buying decision on that one number.",
+    },
+    {
+      question: "Where can you check a listing's price history for free?",
+      options: [
+        "In X-Ray's price trend view",
+        "On Seller Central's Add Products page",
+        "In Amazon's Revenue Calculator",
+        "On Keepa's free price chart",
+      ],
+      correctIndex: 3,
+      explanation: "Keepa's free browser extension adds a price chart to Amazon product pages. X-Ray doesn't show price history, so looking for it there is the common mix-up.",
+    },
+    {
+      question: "You want to know whether the top listings in a search are weak enough to beat. What do you do?",
+      options: [
+        "Open the top three and check images, A+ and titles",
+        "Check each listing's Listing Quality Score in X-Ray",
+        "Pick the search where the prices are cheapest",
+        "Count how many sellers each of the listings has",
+      ],
+      correctIndex: 0,
+      explanation: "X-Ray has no Listing Quality Score. Open the top three yourself: fewer than six images, no A+ content or a messy title all mean a better listing can beat them.",
+    },
+    {
+      question: "Helium 10 asks you to connect your Seller Central account during setup. What should you do in Module 3?",
+      options: [
+        "Connect it: X-Ray won't work without it",
+        "Skip it for now: nothing in Module 3 needs it",
+        "Connect it and share your login with Helium 10 support",
+        "Connect it so Helium 10 can create your listings",
+      ],
+      correctIndex: 1,
+      explanation: "Connecting is optional and gives the tool permission to read your sales data. Only connect tools you trust, and remember you can remove access at any time in Seller Central's app settings.",
+    },
+  ],
+  [`${MODULE_3_ID}::bundles`]: [
+    {
+      question: "Your bundle passes four criteria, but the Revenue Calculator shows £3.80 net profit a bundle. What's the verdict?",
+      options: [
+        "Conditional Go: fix the margin after launch",
+        "Go: four strong passes outweigh one fail",
+        "Rework: raise the price once it's selling",
+        "Skip it: margin is a knock-out",
+      ],
+      correctIndex: 3,
+      explanation: "'Margin clears the floor' and 'Can I sell it?' are knock-outs: if the bundle loses money or can't be listed, skip it whatever the score. Treating four out of five as a Conditional Go here is the trap.",
+    },
+    {
+      question: "Your test batch is 12 bundles of a 3-pack, and each item costs you £2.10. How much stock are you buying?",
+      options: [
+        "12 items, costing £25.20",
+        "36 items, costing £75.60",
+        "30 items, costing £63.00",
+        "12 items, costing £75.60",
+      ],
+      correctIndex: 1,
+      explanation: "The test batch is 10 to 12 finished bundles, not items, so 12 bundles of a 3-pack is 36 single items: £75.60 at £2.10 each, plus bags and labels. Budgeting for 12 items is the common shock.",
+    },
+    {
+      question: "You want to bundle two different brands of dog treats into one pack. What do Amazon's published UK rules say?",
+      options: [
+        "Not allowed: it mixes brands in a consumables bundle",
+        "Fine, as long as you list it under the Generic brand",
+        "Fine, as long as the title includes the word 'Bundle'",
+        "Allowed once you've enrolled in Brand Registry",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon's UK forum post says bundles of consumables (anything eaten, put on skin, or used by children or pets) must be packed by the original brand, contain only that brand and carry its name, unless the brand owner gives a Letter of Authorisation. Listing branded products as Generic breaks Amazon's rules.",
+    },
+    {
+      question: "You're designing a pack of a cheap, everyday item. Which is the best starting point?",
+      options: [
+        "A 2-pack of the rarest variant, so nobody else has it",
+        "A 5-pack in a large box, so it looks more generous",
+        "A 3-pack of the best-selling variant, packed flat and tight",
+        "Mixed variants, so customers get to try them all",
+      ],
+      correctIndex: 2,
+      explanation: "3-packs often work well for cheap everyday items because the saving is easy to see, the best-selling variant carries the demand, and a flat, tight pack keeps the fee down. A big box can push you into a dearer size tier.",
+    },
+    {
+      question: "It's your first bundle, it scores four out of five, and sourcing is the one that fails. What do you do?",
+      options: [
+        "Buy anyway: four out of five is a Go",
+        "Fix the sourcing gap before you buy anything",
+        "Skip it: any fail means the bundle is dead",
+        "Lower the price to make up for it",
+      ],
+      correctIndex: 1,
+      explanation: "With both knock-outs passed, four out of five is a Conditional Go: one specific gap to fix before committing capital, and on a first bundle you should aim for five. 'Any fail means dead' is too strict: only a knock-out, or three or more fails, kills it.",
+    },
+  ],
+  [`${MODULE_3_ID}::wholesale`]: [
+    {
+      question: "You're not VAT-registered. A distributor quotes £2.00 per item, excluding VAT, for a standard-rated product. What does each item really cost you?",
+      options: [
+        "£2.00",
+        "£2.40",
+        "£2.35",
+        "£1.60",
+      ],
+      correctIndex: 1,
+      explanation: "Wholesale prices are usually quoted without VAT, and if you're not VAT-registered you can't claim the 20% back, so £2.00 becomes £2.40. Comparing the ex-VAT price with a shop price (which includes VAT) overstates your saving.",
+    },
+    {
+      question: "You trade as a sole trader and have no limited company. Can you open a wholesale account?",
+      options: [
+        "No: only limited companies can buy wholesale",
+        "Only by buying through someone else's company",
+        "Only once you're VAT-registered with HMRC",
+        "Often, yes: you're a business, so ask each supplier",
+      ],
+      correctIndex: 3,
+      explanation: "A sole trader is a business that suppliers can invoice. Some wholesalers, like Bestway, ask for a registered company, so check each supplier's requirements rather than assuming you have to incorporate.",
+    },
+    {
+      question: "A new supplier emails a proforma invoice and asks you to pay today to 'lock in the price'. What do you do first?",
+      options: [
+        "Check the company, VAT number and bank details",
+        "Pay now, so you don't lose the price",
+        "Ask for a bigger discount for paying today",
+        "Pay half now and half when the stock arrives",
+      ],
+      correctIndex: 0,
+      explanation: "Pressure to pay today is a warning sign. Check the company is active on Companies House and its VAT number matches, and confirm the bank details on a number from its own website before any transfer.",
+    },
+    {
+      question: "Your bundle has just passed the Scorecard. When should you email suppliers, and when should you place a big order?",
+      options: [
+        "Wait until the test batch has sold, then email",
+        "Email now; order big once your test batch has sold",
+        "Email and place a big order straight away",
+        "Place a big order now, then build the listing",
+      ],
+      correctIndex: 1,
+      explanation: "Suppliers are slow, so start the conversations now. Build your listing (Module 4) and send your small test batch (Module 5) first: by the time prices arrive, you'll have real sales to decide with.",
+    },
+    {
+      question: "After you pay a supplier, which document should you ask for and keep for years?",
+      options: [
+        "The proforma invoice you paid the supplier against",
+        "A screenshot of your bank transfer to the supplier",
+        "A final VAT invoice in your Amazon name and address",
+        "The courier's delivery note that came with the order",
+      ],
+      correctIndex: 2,
+      explanation: "A proforma is only a request for payment. Amazon can ask for supplier invoices in authenticity and approval checks, so ask for a final VAT invoice in the exact name and address on your Amazon account, listing each product and quantity.",
+    },
+  ],
+  [`${MODULE_4_ID}::foundations`]: [
+    {
+      question: "Your listing shows up in plenty of searches, but very few shoppers tap into it. Which job is it failing?",
+      options: [
+        "Get found: add more keywords to the title",
+        "Get clicked: check the main image and the price",
+        "Get bought: rewrite the bullet points",
+        "Get found: fill in the backend search terms",
+      ],
+      correctIndex: 1,
+      explanation: "Appearing in searches means the 'get found' job is working. When shoppers see you but don't tap, the click job is failing, and the main image and price drive the click. Rewriting the bullets won't help yet: shoppers haven't reached them.",
+    },
+    {
+      question: "A friend says: 'Get your BSR down and Amazon will show you in more searches, so tweak it in the form.' What's wrong with that advice?",
+      options: [
+        "BSR is a result of your sales, not something you write",
+        "BSR only matters to sellers with Brand Registry",
+        "A higher BSR number is better, so you want it to rise",
+        "BSR is set by your price, so you'd have to discount",
+      ],
+      correctIndex: 0,
+      explanation: "Best Seller Rank measures how well a product sells in its category, so it follows your sales (and a lower number is better). The words in your title, Item Highlights, bullets and search terms decide which searches you can appear for.",
+    },
+    {
+      question: "You publish your first listing under Generic. Three months later you create your own brand. What can you still change on that listing?",
+      options: [
+        "The brand, as long as it has fewer than 10 reviews",
+        "Nothing: a published listing is locked",
+        "Your copy, photos and price, but not the brand",
+        "The brand, once your trade mark is registered",
+      ],
+      correctIndex: 2,
+      explanation: "You can improve copy, photos and price whenever you like, but Amazon won't let you change a listing's brand, and Generic can never become your own brand. A new brand means a new listing that starts with no reviews.",
+    },
+    {
+      question: "Shoppers find your listing and tap in, but most leave without buying. Which parts of the listing should you look at first?",
+      options: [
+        "The title and the backend search terms",
+        "The Best Seller Rank and the category",
+        "The search terms and the Item Highlights",
+        "The bullets, description and reviews",
+      ],
+      correctIndex: 3,
+      explanation: "Tapping in means the found and clicked jobs worked. Leaving without buying points to the 'get bought' job: the bullets, description, A+ Content and reviews. The title and search terms only affect whether you're found.",
+    },
+    {
+      question: "What's the standard your first published version of a listing has to meet?",
+      options: [
+        "Every field filled, every image within the rules, every declaration true",
+        "Perfect copy and a full set of polished images, however long it takes",
+        "A title and main image now, with everything else added after a sale",
+        "Copy that matches the top competitor's listing as closely as possible",
+      ],
+      correctIndex: 0,
+      explanation: "Publish a clean first version that meets every rule, then improve it from how real customers behave. Waiting for perfection wastes time you could spend learning, and a half-finished listing breaks the 'every field filled' standard.",
+    },
+  ],
+  [`${MODULE_4_ID}::gtin`]: [
+    {
+      question: "Your 3-pack is made of a well-known brand's shampoo. What goes in the brand field?",
+      options: [
+        "Generic, because you made the 3-pack yourself",
+        "Your own shop name, because you packed it",
+        "The shampoo's brand, never Generic",
+        "Leave it blank and tick 'no brand name'",
+      ],
+      correctIndex: 2,
+      explanation: "If anything in the pack carries another company's brand, the brand field is that brand: listing a branded product as Generic breaks Amazon's policies. For a consumable like shampoo, Amazon UK also expects manufacturer packing or the brand's written permission, so check the route before you buy stock.",
+    },
+    {
+      question: "Your product has no brand name or logo anywhere. You'd like to add a peel-off sticker with your shop name so it looks more professional. What should you do?",
+      options: [
+        "Leave it off and tick 'This product does not have a brand name'",
+        "Seal the sticker inside the polybag so it can't peel off",
+        "Add the sticker and type your shop name as the brand",
+        "Stick it on the outside of the bag, beside the FNSKU",
+      ],
+      correctIndex: 0,
+      explanation: "A genuinely unbranded product is listed as Generic with the no-brand box ticked, and no brand or shop sticker goes on the units. A removable sticker, inside or outside the bag, doesn't count as permanent branding either.",
+    },
+    {
+      question: "You're applying for a GTIN exemption. Which photos does Amazon want?",
+      options: [
+        "One edited studio shot of the front on a white background",
+        "Two to nine real, unedited photos showing every side",
+        "Three photos, with any barcodes cropped out of the frame",
+        "Product images saved from the brand's own website",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon asks for two to nine real photos showing all sides of the product, with nothing edited, cropped or covered, including barcodes. An edited studio shot or a copied image doesn't show the real product in front of you.",
+    },
+    {
+      question: "Amazon approved your exemption five minutes ago, but the form still asks you for a barcode. What's the most likely fix?",
+      options: [
+        "Apply again, because the approval hasn't worked",
+        "Buy a cheap barcode online to get past the field",
+        "Pick a different category that doesn't need barcodes",
+        "Wait 30 minutes, then use the same category and exact brand",
+      ],
+      correctIndex: 3,
+      explanation: "After approval, wait 30 minutes, choose the same category and type the brand exactly as approved, including capitals and spaces, then tick 'I don't have a Product ID'. Reapplying or switching category won't help, and barcodes from resellers can be rejected as invalid.",
+    },
+    {
+      question: "You plan to sell a set of hand creams in packaging printed with your own brand. What does that change, legally?",
+      options: [
+        "Nothing, as long as someone else made the creams",
+        "It can make you responsible for its safety, like a maker",
+        "Only your packaging has to be safe, not the creams",
+        "You can't sell it until your trade mark is registered",
+      ],
+      correctIndex: 1,
+      explanation: "Putting your own brand on a product can make you legally responsible for its safety, as if you were the manufacturer, even if someone else made the contents. That's why the lesson says to talk to me before you brand a bundle, especially cosmetics, toys or anything electrical.",
+    },
+  ],
+  [`${MODULE_4_ID}::copywriting`]: [
+    {
+      question: "Your AI assistant gives you a 92-character title. What do you do?",
+      options: [
+        "Use it: Amazon allows up to 200 characters",
+        "Use it: Amazon will shorten it for you",
+        "Cut it to 75 characters or fewer, including spaces",
+        "Keep it, but move the brand name to the end",
+      ],
+      correctIndex: 2,
+      explanation: "Since 27 July 2026, Amazon UK titles must be 75 characters or fewer, including spaces, in every category except media. Amazon rewrites longer titles itself, so you lose control of your most important words; extra detail goes in Item Highlights.",
+    },
+    {
+      question: "The AI's draft bullets say the product is 'eco-friendly' and 'clinically proven'. The packaging says neither. What do you do?",
+      options: [
+        "Keep them: the AI found them on similar products",
+        "Delete both claims before you do anything else",
+        "Keep them, but move them into the description",
+        "Soften them to 'may be eco-friendly' instead",
+      ],
+      correctIndex: 1,
+      explanation: "The claims check is pass one: if the pack doesn't say it, delete it. A false claim can get the listing removed and break UK consumer law, and moving it to the description or softening it doesn't make it true.",
+    },
+    {
+      question: "Your supplier offers a 30-day money-back promise. Where should it go in your bullets?",
+      options: [
+        "In the first bullet, so shoppers see it straight away",
+        "In the last bullet, after the product details",
+        "Nowhere: bullets can't contain refund or guarantee promises",
+        "In the bullets, written in capitals so it stands out",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon UK restricts refund and guarantee wording, emojis and decorative symbols in bullets, and removes bullets that break the rules. Where the promise sits in the list makes no difference.",
+    },
+    {
+      question: "You've found 25 good customer phrases for your cutlery set. How should you use them?",
+      options: [
+        "Use 5 to 10 in your copy and save the rest for search terms",
+        "Pack as many as fit into the title, repeating the best",
+        "Put all of them in the description, where space is free",
+        "Use only the single most popular one, everywhere",
+      ],
+      correctIndex: 0,
+      explanation: "Pick 5 to 10 main phrases for the title, Item Highlights and bullets, and keep the next ones for the backend search terms field. Stuffing doesn't help: titles can't repeat a word more than twice, and stuffed copy reads badly.",
+    },
+    {
+      question: "You want to see every search phrase behind a competitor's listing. Which tool does that?",
+      options: [
+        "Helium 10's X-Ray overlay, free on any listing you open",
+        "The competitor's product page, under 'About this item'",
+        "The AI Keyword Research Prompt from the prompt library",
+        "Helium 10's Cerebro, which the free plan allows twice a day",
+      ],
+      correctIndex: 3,
+      explanation: "Seeing the phrases behind a competitor's listing (a reverse-ASIN lookup) is Helium 10's Cerebro tool, which the free plan allows twice a day at the time of writing. The AI prompt gives you ideas, but it can't tell you what customers actually search or how often.",
+    },
+  ],
+  [`${MODULE_4_ID}::html`]: [
+    {
+      question: "An old guide tells you to wrap your description in HTML tags so it formats nicely. What do you do?",
+      options: [
+        "Use the tags, but only for bold and paragraph breaks",
+        "Use a free converter tool to add the tags for you",
+        "Write plain text with a label at the start of each idea",
+        "Put the HTML in the bullets instead, where it works",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon stopped supporting HTML in descriptions in 2021 and can delete a line that contains a tag. Plain text with labels such as 'What's inside:' reads well even if Amazon runs the lines together; a converter just adds the same unsupported code.",
+    },
+    {
+      question: "Your Item Highlights line is 138 characters long. What's the fix?",
+      options: [
+        "Leave it: Amazon only counts letters, not spaces",
+        "Trim it to 125 characters, counting spaces and commas",
+        "Move the extra words to the end of your title",
+        "Split it across two Item Highlights lines",
+      ],
+      correctIndex: 1,
+      explanation: "Item Highlights holds up to 125 characters, and spaces and commas count. Moving words into the title doesn't work either, because the title has its own 75-character limit.",
+    },
+    {
+      question: "Amazon shows your description as one long block with no line breaks. Which version still reads well?",
+      options: [
+        "Sections that each start with a label, like 'How to use:'",
+        "Three short paragraphs separated by blank lines",
+        "One long paragraph with the key words in capitals",
+        "A list of features, each marked with an emoji bullet",
+      ],
+      correctIndex: 0,
+      explanation: "Labels show the reader where each idea starts even when the line breaks disappear, which blank lines can't do. Emojis and decorative symbols don't belong in listing copy at all.",
+    },
+    {
+      question: "You're writing the 'What's inside:' section for a 3-pack. What must it include?",
+      options: [
+        "A comparison with the leading brand's version",
+        "A promise that customers can return it for free",
+        "Your phone number in case anything is missing",
+        "Every item in the pack, with its size or quantity",
+      ],
+      correctIndex: 3,
+      explanation: "Say exactly what's in the pack and the size of each item, so shoppers know what they're buying. Comparisons with other brands, guarantees and contact details don't belong in a description.",
+    },
+    {
+      question: "You find a well-written description of the same product on the brand's website. Can you use it?",
+      options: [
+        "Yes, as long as you sell the same product",
+        "Yes, if you change a few words so it isn't identical",
+        "No: write your own from the packaging in front of you",
+        "Yes, but only in the description, not the bullets",
+      ],
+      correctIndex: 2,
+      explanation: "It isn't your copy to use, and it may describe a different size or version from the one you sell. Write your own from the real pack, and make only the claims it makes.",
+    },
+  ],
+  [`${MODULE_4_ID}::images`]: [
+    {
+      question: "Your main image shows one tube from your 3-pack, close up, because it looks cleaner. What's the problem?",
+      options: [
+        "It's fine: one unit is clearer in a small thumbnail",
+        "It must show all three units the customer receives",
+        "It needs a 'pack of 3' badge added in the corner",
+        "It should be a lifestyle shot in a bathroom instead",
+      ],
+      correctIndex: 1,
+      explanation: "The main image shows exactly what's included, so a 3-pack shows all three real units on pure white. Adding a text badge breaks the main-image rules, and lifestyle shots belong in your other images.",
+    },
+    {
+      question: "Your stock hasn't arrived, so you ask an AI tool to draw the bundle for your main image. Why is that a problem?",
+      options: [
+        "AI images are always too low in resolution",
+        "Amazon only accepts photos from a camera, not a phone",
+        "It's fine, as long as the background is pure white",
+        "It invents the packaging, so it isn't the real product",
+      ],
+      correctIndex: 3,
+      explanation: "The main image must be a real photo of exactly what the customer gets. A text-to-image tool invents labels and logos, so it shows shoppers something different from what arrives; use AI only to edit or place your own photo.",
+    },
+    {
+      question: "Your exported image is 900 × 900 px. What happens?",
+      options: [
+        "It can be used, but shoppers won't be able to zoom",
+        "Amazon rejects it: the minimum is 2,000 px",
+        "It's ideal: smaller files load faster on phones",
+        "Amazon enlarges it to 1,600 px automatically",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon's minimum is 500 px on the longest side, but zoom only works from 1,000 px. Aim for 2,000 × 2,000 px so images stay sharp and leave room to crop.",
+    },
+    {
+      question: "You're adding 'Dishwasher safe' to an infographic on a 2,000 × 2,000 px canvas. How do you make sure the text is big enough?",
+      options: [
+        "Make it 12 px, the same as normal website text",
+        "Ask the AI tool to generate the text inside the image",
+        "At least 60 px tall, checked at thumbnail size on a phone",
+        "Make it bold and check it at full size on a computer",
+      ],
+      correctIndex: 2,
+      explanation: "On a 2,000 px image keep text at least about 60 px tall, then check it at thumbnail size on your phone. AI often garbles small text, so add the words in Canva instead.",
+    },
+    {
+      question: "A competitor's lifestyle photo would suit your listing perfectly. Can you use it?",
+      options: [
+        "Yes, if you crop it so it looks different",
+        "Yes, if you credit them in the description",
+        "No: use only photos you took yourself",
+        "Yes, but only for images after the main one",
+      ],
+      correctIndex: 2,
+      explanation: "Images from other listings or the brand's website belong to someone else and can be taken down after a complaint. Shoot your own, then use AI or Canva to edit them.",
+    },
+  ],
+  [`${MODULE_4_ID}::form`]: [
+    {
+      question: "Your sealed bundle's shortest side is 11.6 cm, and the size tier you want allows up to 12 cm. Is that safe?",
+      options: [
+        "Yes: type 11.5 cm in the form to give yourself room",
+        "Yes: anything under 12 cm always stays in that tier",
+        "It's tight: aim for at least 5 mm under each limit",
+        "No: Amazon adds 2 mm to every measurement you enter",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon measures your units itself and its measurement sets your fee, so 4 mm of headroom can disappear. Pack so the bundle sits at least 5 mm under each limit; typing a smaller number than you measured doesn't protect you.",
+    },
+    {
+      question: "You're listing a nail varnish set. How do you answer the dangerous goods questions?",
+      options: [
+        "Answer 'No': small bottles don't count",
+        "Ask your supplier for the SDS and answer from that",
+        "Answer 'Yes' to everything to be on the safe side",
+        "Skip them and let Amazon decide when stock arrives",
+      ],
+      correctIndex: 1,
+      explanation: "Nail varnish is one of the everyday products that count as dangerous goods, even in small bottles. Answer from the supplier's Safety Data Sheet (SDS), not from memory or guesswork: a wrong answer is an account health problem.",
+    },
+    {
+      question: "A friend suggests putting misspellings like 'cutlary' in your search terms. What do you do?",
+      options: [
+        "Skip them: Amazon already corrects common misspellings",
+        "Add them: misspellings are where the easy traffic is",
+        "Add them, but separate each one with a comma",
+        "Add them to the title instead, where they count most",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon's systems already handle common misspellings, so they just waste your 250 bytes. Use other words for the same thing, British and American spellings and related phrases instead, separated by spaces, not commas.",
+    },
+    {
+      question: "Your listing was created yesterday, but you haven't sent any stock in yet. What should you expect?",
+      options: [
+        "It's live in search and customers can order it now",
+        "Something has gone wrong and you should relist it",
+        "Amazon has deleted it for having no stock",
+        "It can't be bought yet and may show as out of stock",
+      ],
+      correctIndex: 3,
+      explanation: "Until your units are received, the listing can't be bought and Seller Central may show it as inactive or out of stock. That's normal, so don't relist: Module 5 gets your stock in.",
+    },
+    {
+      question: "The pricing rule gives £17.82 for your 3-pack. The profit calculator shows £3.90 profit a unit after all fees and the VAT on them. What do you do?",
+      options: [
+        "Publish it: any profit is fine for a first test",
+        "Turn on Automate Pricing to find a better price",
+        "Change the bundle, because it misses the £5 floor",
+        "Publish it and make up the gap with ads later",
+      ],
+      correctIndex: 2,
+      explanation: "The floor rule is at least £5 profit and a 30% margin a unit, so £3.90 fails. Change the bundle (its cost, size tier or contents), not just the price; ads would only cut the profit further.",
+    },
+  ],
+  [`${MODULE_5_ID}::prep`]: [
+    {
+      question: "How many finished bundles go into your first shipment, your test batch?",
+      options: [
+        "5 to 10",
+        "10 to 12",
+        "25 to 50",
+        "As many as fit in one box",
+      ],
+      correctIndex: 1,
+      explanation: "The test batch is 10 to 12 finished bundles, and one unit always means one finished bundle as the customer receives it. Filling a whole box is tempting, but the point of a test batch is to risk as little money as possible while you prove the bundle sells.",
+    },
+    {
+      question: "You only own an inkjet printer. What should you do about your FNSKU labels?",
+      options: [
+        "Print them on glossy labels so the ink stays sharp",
+        "Print them at 'Fit to page' so the barcode is clearer",
+        "Use a laser or thermal printer instead, at 300 dpi or more",
+        "Print them on the inkjet and put clear tape over each barcode",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon advises against inkjet because the ink can smudge and stop the barcode scanning, so use a laser or thermal printer. Glossy labels and tape over the barcode both cause glare: labels should be white and matte.",
+    },
+    {
+      question: "One bagged bundle weighs 0.9 kg and you are sending 12. Roughly what will the packed box weigh?",
+      options: [
+        "About 11.3 kg",
+        "About 10.8 kg",
+        "About 9.0 kg",
+        "About 15.5 kg",
+      ],
+      correctIndex: 0,
+      explanation: "12 bundles at 0.9 kg each is 10.8 kg, plus about 0.5 kg for the box makes about 11.3 kg: one box, under 15 kg. The tempting 10.8 kg forgets to add the box itself.",
+    },
+    {
+      question: "Which of these items would need a dangerous-goods check before you could ship it?",
+      options: [
+        "A cotton tea towel",
+        "A wooden spoon",
+        "A plastic storage box",
+        "An aerosol deodorant",
+      ],
+      correctIndex: 3,
+      explanation: "Aerosols are pressurised, so they can count as dangerous goods, like perfumes, nail varnish, many household cleaners and anything with a lithium battery. Lesson 2 shows how to check them before you ship.",
+    },
+    {
+      question: "You have 20 minutes free each evening this week. How should you prep your first shipment?",
+      options: [
+        "Bag two or three units each evening until done",
+        "Save it for one two-hour session, labels printed first",
+        "Bag everything now and print the labels last",
+        "Pack the box first, then bag the units inside it",
+      ],
+      correctIndex: 1,
+      explanation: "Doing it all in one sitting keeps every unit the same: labels in the same place and the same print settings. Bagging in short chunks across a week is how inconsistencies creep in, and you can't finish a single bag without its FNSKU label.",
+    },
+  ],
+  [`${MODULE_5_ID}::polybag`]: [
+    {
+      question: "Your polybags have a 20 cm opening. Do they need a suffocation warning?",
+      options: [
+        "No, only bags for children's products need one",
+        "Only if Amazon asks for one at receiving",
+        "Yes: any bag with an opening over 12 cm does",
+        "No, the warning is only for bags over 25 cm",
+      ],
+      correctIndex: 2,
+      explanation: "Any polybag with an opening of more than 12 cm needs a suffocation warning, which means every bag big enough for a bundle. The easy fix is to buy bags with the warning already printed.",
+    },
+    {
+      question: "You scan your first finished unit with a barcode app and two different barcodes read. What does that tell you?",
+      options: [
+        "An item's own barcode is showing: hide it and test again",
+        "It's fine, because Amazon always reads the FNSKU first",
+        "You need a second FNSKU on the other side of the bag",
+        "The app is faulty, so ship the units as they are",
+      ],
+      correctIndex: 0,
+      explanation: "Only the FNSKU should scan. Turn the item so its barcode faces inward or cover it with a blank label, then test again: if the warehouse scans the retail barcode, your bundle can be received as the single item.",
+    },
+    {
+      question: "When can you put a shop sticker on your bags?",
+      options: [
+        "Always, because it counts as your GTIN exemption branding",
+        "Only when your listing's brand is 'Generic'",
+        "Only on the back of the bag, never the front",
+        "Only if your listing's brand name is exactly what it says",
+      ],
+      correctIndex: 3,
+      explanation: "A shop sticker is optional and only allowed when the listing's brand name matches it exactly, so never on a Generic listing. It also doesn't count as GTIN exemption branding, which has to be permanently on the product or its own packaging.",
+    },
+    {
+      question: "Where does the FNSKU label go on the bag?",
+      options: [
+        "Across the sealed edge, so it also holds the bag shut",
+        "On the flattest side, at least 6 mm from any edge",
+        "On the front face, even if that side is lumpy",
+        "Inside the bag, facing out through the plastic",
+      ],
+      correctIndex: 1,
+      explanation: "Stick it on the outside of the bag, on the flattest side where it lies smooth, at least 6 mm from any edge and not over a seam, fold or corner. A label over the sealed edge or a lumpy face may not scan.",
+    },
+    {
+      question: "Your bundle is a set of three glass tumblers. How do you prep them?",
+      options: [
+        "Bubble-wrap each glass fully instead of just bagging them",
+        "Bag them as normal, because the bag protects them",
+        "Wrap them in newspaper and close the bag with a fold",
+        "Send them loose in the box with packing peanuts",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon wants glass, ceramics and other fragile items fully bubble-wrapped, not just bagged, and the set still needs its 'Sold as set' label. A fold is never a seal, and packing peanuts aren't accepted in FBA boxes.",
+    },
+  ],
+  [`${MODULE_5_ID}::box`]: [
+    {
+      question: "Your bundles are packed and the box is still open. What should you do before you seal it?",
+      options: [
+        "Weigh the open box to save time later",
+        "Stick the box ID label inside the flap",
+        "Top up the gaps with packing peanuts",
+        "Photograph it with the units visible",
+      ],
+      correctIndex: 3,
+      explanation: "A photo of the open, packed box is your evidence if units go missing later (Lesson 6). Weigh it only once it's sealed, labels go on the outside, and packing peanuts aren't accepted.",
+    },
+    {
+      question: "Your sealed box weighs exactly 15.0 kg. What do you need?",
+      options: [
+        "Nothing: heavy labels start above 15 kg",
+        "Five heavy labels, or repack it under 15 kg",
+        "One heavy label next to the carrier label",
+        "A second shipment for the extra weight",
+      ],
+      correctIndex: 1,
+      explanation: "The course rule is '15 kg or more': five Team Lift or Heavy Parcel labels, one on the top and one on each of the four sides. Easiest of all is to repack so each box is under 15 kg.",
+    },
+    {
+      question: "Your scale reads 10.13 kg and the box measures 40.2 × 30.5 × 24.1 cm. What do you enter in Send to Amazon?",
+      options: [
+        "10.1 kg and 40 × 30 × 24 cm",
+        "10 kg and 40 × 31 × 24 cm",
+        "10.2 kg and 41 × 31 × 25 cm",
+        "10.13 kg and 40.2 × 30.5 × 24.1 cm",
+      ],
+      correctIndex: 2,
+      explanation: "Round the weight up to the next 0.1 kg and each side up to the next whole centimetre. Rounding down (10.1 kg, 40 × 30 × 24 cm) makes the box look smaller and lighter than it really is.",
+    },
+    {
+      question: "What should you use to fill the gaps in your box?",
+      options: [
+        "Full sheets of kraft paper or air pillows",
+        "Packing peanuts, as long as they're biodegradable",
+        "Shredded paper from your office shredder",
+        "Nothing: a little movement is fine",
+      ],
+      correctIndex: 0,
+      explanation: "Use full sheets of paper, air pillows or bubble wrap so nothing moves. Amazon doesn't accept packing peanuts, even biodegradable ones, or shredded paper, and a box that rattles damages the bags inside.",
+    },
+    {
+      question: "What happens to your polybags when the box reaches Amazon's warehouse?",
+      options: [
+        "Staff remove them and shelve the items loose",
+        "They stay on, all the way to the customer",
+        "Amazon swaps them for its own branded bags",
+        "They come off so the units can be measured",
+      ],
+      correctIndex: 1,
+      explanation: "Staff open the outer box, scan each bagged unit and shelve it. The polybag stays on all the way to the customer, so it has to be sealed, labelled and tidy.",
+    },
+  ],
+  [`${MODULE_5_ID}::shipment`]: [
+    {
+      question: "In step 1 of Send to Amazon, who do you choose to prep and label your units?",
+      options: [
+        "By Amazon, for a small fee per unit",
+        "By seller: that's you",
+        "By the partnered carrier",
+        "Leave it for Amazon to decide",
+      ],
+      correctIndex: 1,
+      explanation: "Choose 'By seller'. Amazon stopped offering its prep and labelling service in the UK on 1 July 2026, so every unit must arrive bagged and labelled by you, or by a prep centre you pay.",
+    },
+    {
+      question: "Your box holds 12 units of one bundle. How do you describe them in Send to Amazon?",
+      options: [
+        "As a case pack, because every unit is identical",
+        "As two case packs of six to save time",
+        "As one unit, because they're all in one box",
+        "As individual units, all in one box",
+      ],
+      correctIndex: 3,
+      explanation: "Bundles go in as individual units. Case packs are sealed manufacturer boxes with the same number of the same item in each, so identical bundles you packed yourself are not a case pack.",
+    },
+    {
+      question: "How long do you have to void a partnered small-parcel charge after accepting it?",
+      options: [
+        "24 hours",
+        "1 hour",
+        "7 days",
+        "Until the box is collected",
+      ],
+      correctIndex: 0,
+      explanation: "You can void a partnered small-parcel charge within 24 hours, fix your entries and accept again. After that the charge stands, so check your entries as soon as you accept.",
+    },
+    {
+      question: "You send two boxes and Send to Amazon shows them going to two different fulfilment centres. What does that mean?",
+      options: [
+        "You made a mistake and must start again",
+        "You should send both boxes to the first address",
+        "Nothing is wrong: each box has its own label",
+        "You must pay extra to keep them together",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon decides where your stock goes, and with more than one box the boxes can go to different fulfilment centres. That is normal: stick each box's own label on it and send them as shown.",
+    },
+    {
+      question: "You stopped half-way through Send to Amazon yesterday. Where is your unfinished shipment?",
+      options: [
+        "Deleted after 24 hours, so start again",
+        "In Manage All Inventory, under Drafts",
+        "In your email inbox, as a saved PDF",
+        "In the Shipping Queue, in the Inventory menu",
+      ],
+      correctIndex: 3,
+      explanation: "Unfinished shipments are saved in the Shipping Queue. Open it from there to carry on, without losing the weights and sizes you already entered.",
+    },
+  ],
+  [`${MODULE_5_ID}::labels`]: [
+    {
+      question: "When should you print your FNSKU labels?",
+      options: [
+        "Only after you accept the shipping charges",
+        "After you have sealed the outer box",
+        "First, before you bag anything",
+        "Never: Amazon labels units at the warehouse",
+      ],
+      correctIndex: 2,
+      explanation: "The FNSKU belongs to your product, not to a shipment, so you can print it any time from Manage All Inventory or in step 1 of Send to Amazon. Print first, then bag: Amazon no longer labels units for you in the UK.",
+    },
+    {
+      question: "You are sending two boxes in one shipment. How many FBA box ID labels do you need?",
+      options: [
+        "Two: each box gets its own label",
+        "One, photocopied for the second box",
+        "One for the whole shipment",
+        "None, if you use a partnered carrier",
+      ],
+      correctIndex: 0,
+      explanation: "Every box gets its own FBA box ID label with its own number, such as 'Box 1 of 2'. Never photocopy or reuse one: each label matches the contents you entered for that box.",
+    },
+    {
+      question: "You print your box labels on plain A4 paper. How do you attach them?",
+      options: [
+        "Tape right across them so they can't peel",
+        "Tape around the edges, keeping tape off barcodes",
+        "Staple them to the side of the box",
+        "Tuck them under the top flap of the box",
+      ],
+      correctIndex: 1,
+      explanation: "Tape around the edges only and keep tape off every barcode, because shiny tape causes glare and missed scans. Easier still: print on self-adhesive A4 label sheets so you need no tape.",
+    },
+    {
+      question: "Your test sheet of FNSKU labels looks fine, but the print settings show 'Fit to page'. What do you do?",
+      options: [
+        "Nothing: if it looks fine, it will scan",
+        "Print the rest the same way to save time",
+        "Switch to a smaller label size instead",
+        "Switch to 100% ('Actual size') and test again",
+      ],
+      correctIndex: 3,
+      explanation: "'Fit to page' shrinks the barcode, and a barcode that is too small or blurred fails at the warehouse even if it looks fine to you. Print at 100% or 'Actual size' every time.",
+    },
+    {
+      question: "You scan a test FNSKU label with your phone's camera app and nothing happens. What next?",
+      options: [
+        "Try a free barcode-scanner app instead",
+        "Bin the sheet and buy a different brand of labels",
+        "Ship anyway: the warehouse scanners are stronger",
+        "Reprint the labels at a bigger scale",
+      ],
+      correctIndex: 0,
+      explanation: "Many phone camera apps only read QR codes, not the line barcode on an FNSKU label. Use a barcode-scanner app and check the code matches the FNSKU in Seller Central before you print the rest.",
+    },
+  ],
+  [`${MODULE_5_ID}::shipping`]: [
+    {
+      question: "You've chosen DPD as your partnered carrier. How does the box get to DPD?",
+      options: [
+        "You drop it at any DPD Pickup shop",
+        "You book a DPD collection",
+        "You post it at a Post Office counter",
+        "You drop it at a UPS Access Point",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon's DPD option is collection only, not a shop drop-off, and the first time you may need to contact DPD's onboarding team. If you'd rather drop a box at a shop, choose UPS and use a UPS Access Point.",
+    },
+    {
+      question: "Your shipment status says Receiving. Can customers buy your bundle yet?",
+      options: [
+        "Yes: units become available as they're scanned",
+        "No, not until the shipment shows Closed",
+        "No, not until 18 days have passed",
+        "Only after you open a case with Seller Support",
+      ],
+      correctIndex: 0,
+      explanation: "During Receiving, Amazon scans your units into stock and each one becomes available to buy as it is scanned, so your listing can go live before receiving finishes. Closed only means Amazon has finished counting.",
+    },
+    {
+      question: "It's 10 November and you're about to send your first shipment. What should you expect?",
+      options: [
+        "Faster receiving, because Amazon hires extra staff",
+        "No difference from any other month",
+        "A pause on all new shipments until January",
+        "Slower receiving, because it's peak season",
+      ],
+      correctIndex: 3,
+      explanation: "October to December is peak season, so every warehouse is busy and receiving is slower: allow extra time. Each autumn Amazon also announces inbound cut-off dates for Black Friday and Christmas in Seller Central News.",
+    },
+    {
+      question: "Your listing has been live for 7 days with no sale. What do you check first?",
+      options: [
+        "Whether to halve the price straight away",
+        "Whether to delete the listing and start again",
+        "Your price, main image and search terms",
+        "Whether to send another batch of stock",
+      ],
+      correctIndex: 2,
+      explanation: "After 7 days with no sale, check your price, main image and search terms before you change anything else. A new listing with no reviews can take a while, so don't panic-cut the price or start again.",
+    },
+    {
+      question: "A new batch takes about 3 weeks to become sellable. When should you reorder?",
+      options: [
+        "As soon as your very last unit has sold",
+        "When stock left covers 3 weeks of sales, plus a margin",
+        "Only once your first shipment shows Closed",
+        "Every Monday, whatever stock you have",
+      ],
+      correctIndex: 1,
+      explanation: "Reorder when the stock you have left covers the time a new batch takes to become sellable, plus a safety margin. Example: selling 4 a week with a 3-week wait means reordering while you still have about 12 units, plus a few spare.",
+    },
+  ],
+  [`${MODULE_6_ID}::brand_ready`]: [
+    {
+      question: "Your first listing went live on 1 March. By when must your brand be enrolled in Brand Registry to qualify for the New Brand Bonus?",
+      options: [
+        "1 June, three months later",
+        "1 September, six months later",
+        "1 March next year, a year later",
+        "Any time, if you're on Professional",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon's New Brand Bonus needs you to enrol within 6 months of creating your first buyable listing in the UK store, and your Module 4 listing starts that clock whatever its brand. Being on the Professional plan is one of the conditions, but it doesn't remove the deadline.",
+    },
+    {
+      question: "Priya sells a bundle of three storage jars made by another brand. She wants to sell it under her own brand and join Brand Registry. What's her best route?",
+      options: [
+        "Seal a printed logo sticker inside each bag",
+        "Get a Letter of Authorisation to use her brand",
+        "Switch to unbranded jars in her own printed packaging",
+        "Join Brand Registry first and change the packaging later",
+      ],
+      correctIndex: 2,
+      explanation: "Her brand can only go on a product that's genuinely hers: one made for her, or unbranded items in packaging printed with her brand. A Letter of Authorisation lets you repack a brand's products under their brand, not yours, and a sticker isn't permanent branding.",
+    },
+    {
+      question: "You'll pay £100 to register your company and £205 for one trade mark class. Your bundle nets £5 a unit. How many sales does it take to earn back those fees?",
+      options: [
+        "61 sales",
+        "41 sales",
+        "31 sales",
+        "20 sales",
+      ],
+      correctIndex: 0,
+      explanation: "£100 plus £205 is £305, and £305 divided by £5 is 61 sales, before packaging. Counting only the £205 trade mark fee gives 41, which leaves out the company fee.",
+    },
+    {
+      question: "A friend says Brand Registry will 'lock' your listing so nobody else can ever sell on it. What's the truth?",
+      options: [
+        "Right: approved brands get a locked listing",
+        "Right, but only once the trade mark is registered",
+        "Wrong: it only matters for advertising",
+        "Wrong: it gives you tools to report misuse and fakes",
+      ],
+      correctIndex: 3,
+      explanation: "Brand Registry gives you more control over your listing and tools to report sellers who misuse your brand or sell fakes. It doesn't lock your listing or stop other sellers offering the identical genuine product.",
+    },
+    {
+      question: "You filed your trade mark three weeks ago, and your printed packaging has just arrived. What should you do about Brand Registry?",
+      options: [
+        "Wait 3 to 4 months until it's registered",
+        "Apply now with your application number",
+        "Wait until the 2-month opposition period ends",
+        "Sell 100 branded units first, then apply",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon usually accepts a pending trade mark application, so you can apply with your application number once your printed packaging is ready. Waiting for registration, about 3 to 4 months, eats into your 6-month bonus window.",
+    },
+  ],
+  [`${MODULE_6_ID}::brand_name`]: [
+    {
+      question: "You're naming a new kitchen bundle. Which name is most likely to be accepted as a UK trade mark?",
+      options: [
+        "'Premium Kitchen Set', because it says what it is",
+        "'Best Kitchen Bundle UK', because it's easy to find",
+        "'Kitchen Essentials', because shoppers search for it",
+        "An invented word that has no matches in the IPO search",
+      ],
+      correctIndex: 3,
+      explanation: "The IPO refuses names that just describe the goods, which all three of the others do. An invented word tells shoppers who made the product, which is what a trade mark is for, and it's easier to protect.",
+    },
+    {
+      question: "Halvercroft Trading Ltd is now registered at Companies House. Does that protect 'Halvercroft' as a brand name on Amazon?",
+      options: [
+        "No: brand protection comes from a trade mark",
+        "Yes: a company name protects it everywhere",
+        "Yes, but only on Amazon UK",
+        "No, unless you also buy the domain name",
+      ],
+      correctIndex: 0,
+      explanation: "Companies House only stops another company registering the same name. Protecting a brand needs a trade mark, which is a separate system; a domain name protects a web address, not a brand.",
+    },
+    {
+      question: "You've found a name with no matches in the trade mark search. When should you buy the matching domain name?",
+      options: [
+        "Once the trade mark is fully registered",
+        "Only if you plan to build your own website",
+        "Before you file, as applications go public at once",
+        "After Brand Registry has approved your brand",
+      ],
+      correctIndex: 2,
+      explanation: "Your trade mark application is published on GOV.UK as soon as you submit it, so someone could register the domain first. Buy it before you file.",
+    },
+    {
+      question: "Your trade mark application went in last week, and your packaging design is ready to print. Which symbol can go next to your brand name?",
+      options: [
+        "®, because you've applied",
+        "™, until the mark is registered",
+        "Both ™ and ®, to be safe",
+        "Neither, until the IPO allows it",
+      ],
+      correctIndex: 1,
+      explanation: "You can use ™ straight away. ® is only for registered trade marks, and using it before yours is registered is a criminal offence.",
+    },
+    {
+      question: "Your trade mark reads 'Drelvo', but your designer has printed 'Drel Vo' on the packaging proofs. Why does that matter?",
+      options: [
+        "It doesn't: Amazon ignores spaces in names",
+        "Only the logo colours need to match",
+        "Amazon checks the names match, so fix it now",
+        "It only matters in your listing title",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon checks that your brand name matches your trade mark, so spell it exactly the same everywhere: trade mark, packaging, listing and Brand Registry application. Same letters, same spaces.",
+    },
+  ],
+  [`${MODULE_6_ID}::limited_company`]: [
+    {
+      question: "You open the Companies House form and it asks for your personal code. Where does that code come from?",
+      options: [
+        "Verifying your identity with GOV.UK One Login",
+        "Your Amazon seller account settings",
+        "Your bank, when you open a business account",
+        "HMRC, once you register for Corporation Tax",
+      ],
+      correctIndex: 0,
+      explanation: "Since 18 November 2025 every director must verify their identity before registering a company. It's free with GOV.UK One Login and gives you the personal code the form asks for.",
+    },
+    {
+      question: "You don't want your home address on the public register. What can you use as your registered office?",
+      options: [
+        "A Royal Mail PO Box in your town",
+        "Your accountant's address, with their permission",
+        "Your registered email address instead",
+        "Your old home address, where you no longer live",
+      ],
+      correctIndex: 1,
+      explanation: "The registered office must be a real UK address where post reaches you, and it's public. An accountant's address or a registered-office service works with their permission, but a Royal Mail PO Box or an address where your post won't reach you doesn't.",
+    },
+    {
+      question: "You're the only director and you own all the shares in your new company. How will you appear on the registration?",
+      options: [
+        "As director only",
+        "As shareholder only",
+        "As company secretary and shareholder",
+        "As director, shareholder and PSC",
+      ],
+      correctIndex: 3,
+      explanation: "Anyone who owns more than 25% of the shares is a person with significant control (PSC). As the only director and the owner of every share, you're all three.",
+    },
+    {
+      question: "Your company was registered on 1 December 2026. When are its first accounts due at Companies House?",
+      options: [
+        "1 March 2027",
+        "1 December 2027",
+        "1 September 2028",
+        "1 December 2028",
+      ],
+      correctIndex: 2,
+      explanation: "First accounts are due 21 months after you register, then 9 months after each financial year end. Three months is the deadline for telling HMRC you've started doing business, which is a different duty.",
+    },
+    {
+      question: "In the last 12 months your bundles brought in £91,000 of sales, but your profit was only £14,000. Do you need to register for VAT?",
+      options: [
+        "No: VAT is based on your profit",
+        "Yes: your taxable turnover is over £90,000",
+        "Only once your profit passes £90,000",
+        "No: Amazon deals with VAT for you",
+      ],
+      correctIndex: 1,
+      explanation: "The VAT line is about taxable turnover (your sales), not profit, over any rolling 12 months. Register within 30 days of the end of the month you went over, or you'll owe VAT on past sales.",
+    },
+  ],
+  [`${MODULE_6_ID}::bank_and_amazon`]: [
+    {
+      question: "Your company is registered and you want Amazon to show it as the seller. What's the right move?",
+      options: [
+        "Open a new seller account in the company's name",
+        "Close your account and reapply as a company",
+        "Update the legal details on your existing account",
+        "Keep selling as yourself and invoice the company",
+      ],
+      correctIndex: 2,
+      explanation: "Never open a second seller account: update the legal details on the account you already have, and expect Amazon to re-check the business. A second account, or details that don't match your documents, can get your accounts frozen.",
+    },
+    {
+      question: "You need £500 for a personal bill, and the company account has plenty in it. What should you do?",
+      options: [
+        "Pay yourself properly first, through salary or dividends",
+        "Pay the bill from the business account, as it's your company",
+        "Pay it from the business account and call it an expense",
+        "Move the money across whenever you need it",
+      ],
+      correctIndex: 0,
+      explanation: "Company money belongs to the company. It comes out to you as salary, dividends or a recorded director's loan, each with its own tax rules, so never pay personal bills from the business account.",
+    },
+    {
+      question: "You're on the Individual plan and now sell about 40 items a month. Which plan costs less in plan fees?",
+      options: [
+        "Individual, because there's no monthly fee",
+        "They cost the same at 40 sales a month",
+        "Individual, until you pass 100 sales a month",
+        "Professional: 40 items at 75p is £30, over £25",
+      ],
+      correctIndex: 3,
+      explanation: "£25 divided by 75p is 33.3, so Professional is cheaper from the 34th sale of the month. At 40 sales, Individual's per-item fees come to £30 (both prices are before VAT).",
+    },
+    {
+      question: "Which of these is a reason we keep members on the Professional plan?",
+      options: [
+        "It removes referral and FBA fees",
+        "It's needed for Sponsored Products ads",
+        "It's required to form a limited company",
+        "It unlocks Brand Analytics on its own",
+      ],
+      correctIndex: 1,
+      explanation: "Only Professional sellers can advertise with Sponsored Products, apply for restricted categories, use bulk listing tools and claim new-seller incentives. Brand Analytics comes with Brand Registry, not the plan, and referral and FBA fees apply on both plans.",
+    },
+    {
+      question: "Two business accounts have similar fees. What should you ask each provider about keeping your money safe?",
+      options: [
+        "Whether the account is covered by the FSCS",
+        "Whether it has a branch near you",
+        "Whether it offers cashback on spending",
+        "Whether it's the bank you use personally",
+      ],
+      correctIndex: 0,
+      explanation: "The FSCS is the UK scheme that protects bank deposits, so ask whether each account is covered. A branch, cashback or matching your personal bank tells you nothing about how your money is protected.",
+    },
+  ],
+  [`${MODULE_6_ID}::trade_mark`]: [
+    {
+      question: "You filed your trade mark in class 3 for a cleaning spray. Six months later you want the brand on dish brushes (class 21) too. What happens?",
+      options: [
+        "You add class 21 to your existing application",
+        "You need a new application, as goods can't be added",
+        "Class 3 already covers anything for cleaning",
+        "You pay £60 and the IPO extends your mark",
+      ],
+      correctIndex: 1,
+      explanation: "After you file you can narrow your goods, but you can never add to them, so missing goods means a new application and a new fee. That's why you list everything you'll sell under the brand before you file.",
+    },
+    {
+      question: "You're filing online in two classes. What's the fee?",
+      options: [
+        "£205",
+        "£410",
+        "£250",
+        "£265",
+      ],
+      correctIndex: 3,
+      explanation: "It's £205 for the first class plus £60 for each extra class, so £265. £410 would be paying the full fee twice, and £250 is the paper fee for one class.",
+    },
+    {
+      question: "Two weeks after filing, a letter asks you to pay £400 to 'publish' your trade mark. It quotes your application number. What do you do?",
+      options: [
+        "Don't pay it, and forward it to the IPO",
+        "Pay it, because publication is a required step",
+        "Pay it, since it quotes your application number",
+        "Ask them for a proper VAT invoice, then pay",
+      ],
+      correctIndex: 0,
+      explanation: "These letters aren't from the IPO: your application is published on GOV.UK automatically and its details are public, so quoting your number proves nothing. Only pay the IPO through GOV.UK, and forward anything suspicious to misleadinginvoices@ipo.gov.uk.",
+    },
+    {
+      question: "You have a simple word logo and a detailed illustrated logo. Which should you file first?",
+      options: [
+        "The illustrated logo, as it's more distinctive",
+        "Both together, or neither will be valid",
+        "The plain brand name, as a word mark",
+        "Whichever one is cheaper to file",
+      ],
+      correctIndex: 2,
+      explanation: "A word mark protects the name in any style or font, while a detailed logo only protects that one design. File the word mark first and add a logo mark later if you want one.",
+    },
+    {
+      question: "You filed in March, the examination report was clear and nobody has opposed. When is your trade mark usually registered?",
+      options: [
+        "About 2 to 3 weeks after you applied",
+        "About 3 to 4 months after you applied",
+        "Exactly 12 months after you applied",
+        "Only once Brand Registry approves you",
+      ],
+      correctIndex: 1,
+      explanation: "The examination report takes about 2 to 3 weeks and the application is then published for 2 months, so with no objections it's usually registered about 3 to 4 months after applying. Two to three weeks is just the examination report.",
+    },
+  ],
+  [`${MODULE_6_ID}::brand_registry`]: [
+    {
+      question: "Your polybag has a printed sticker with your brand name sealed inside it. Will that pass Brand Registry?",
+      options: [
+        "Yes, as long as it's sealed inside the bag",
+        "Yes, if the sticker is printed in colour",
+        "No: it needs printed packaging, not a sticker",
+        "No, but a loose printed insert would pass",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon doesn't treat stickers, labels, stamps or tags as permanent, even sealed inside the bag, and a loose insert isn't attached at all. The brand name must be printed, embossed, sewn or engraved on the product or its packaging.",
+    },
+    {
+      question: "You've just submitted your Brand Registry application. Who gets Amazon's email asking you to confirm you own the brand?",
+      options: [
+        "The contact on your trade mark record",
+        "The email on your Seller Central account",
+        "The IPO, which then confirms it for Amazon",
+        "Whoever designed your packaging and logo",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon emails the contact on your trade mark record, which may not be the email you use for Seller Central. If you filed the trade mark yourself, that's you, so watch that inbox and its spam folder and click the link straight away.",
+    },
+    {
+      question: "Your Generic bundle has 40 reviews, and your brand has just been approved. You want to sell under your brand. What happens to the listing?",
+      options: [
+        "You change its brand field and keep the 40 reviews",
+        "You create a new branded listing with no reviews",
+        "Amazon moves the reviews to your brand automatically",
+        "You merge the two listings after 30 days",
+      ],
+      correctIndex: 1,
+      explanation: "A Generic listing's brand can never be changed, so your branded product needs its own listing, which starts with no reviews. The Generic listing's reviews stay where they are.",
+    },
+    {
+      question: "Which photos should you send with your Brand Registry application?",
+      options: [
+        "A computer-generated mock-up of the pack",
+        "Your supplier's stock images of the product",
+        "Photos edited to add your logo digitally",
+        "Real photos of your printed packaging",
+      ],
+      correctIndex: 3,
+      explanation: "Amazon wants real photos showing your brand name permanently on the product or packaging, so no mock-ups, stock images or edited pictures. Shoot the printed pack from at least three angles.",
+    },
+    {
+      question: "You're finalising your printed packaging and what goes in the bag. Which of these should you include?",
+      options: [
+        "Your company name, address and a batch code",
+        "A ® symbol next to your brand name",
+        "A flyer in the bag promoting your website",
+        "A card in the bag asking for a 5-star review",
+      ],
+      correctIndex: 0,
+      explanation: "Putting your brand on a product makes you its producer, so the pack should show your company name and address and a product or batch code. ® is only for registered trade marks, and Amazon won't accept marketing flyers or inserts that ask for reviews or point to another website.",
+    },
+  ],
+  [`${MODULE_7_ID}::visibility`]: [
+    {
+      question: "Last month your bundle had 520 sessions and sold 6 units. What should you work on first?",
+      options: [
+        "Keywords, so more shoppers can find the listing",
+        "A bigger daily ad budget to bring in more visitors",
+        "The 'get bought' job: images, bullets and description",
+        "Nothing yet: wait another month for more data",
+      ],
+      correctIndex: 2,
+      explanation: "6 units from 520 sessions is a Unit Session Percentage of about 1.2%: plenty of people find the listing but few buy, so it's a conversion problem. Fix the 'get bought' job and check your price; more keywords or ads would only bring more visitors who leave.",
+    },
+    {
+      question: "Where in Seller Central do you find your bundle's sessions and Unit Session Percentage?",
+      options: [
+        "Business Reports, in Detail Page Sales and Traffic by Child Item",
+        "The Account Health page, under your performance metrics",
+        "Manage All Inventory, alongside your stock levels",
+        "The Payments dashboard, under your latest statement",
+      ],
+      correctIndex: 0,
+      explanation: "The Business Reports page called Detail Page Sales and Traffic by Child Item shows sessions and Unit Session Percentage for each listing (if the menu has moved, type 'Business Reports' into the Seller Central search bar). Account Health tracks you as a seller, not your listing's traffic.",
+    },
+    {
+      question: "Brand Analytics shows your bundle appeared in search results 30,000 times last month but got very few clicks. Which job is failing?",
+      options: [
+        "Get found: Amazon isn't showing it to enough shoppers",
+        "Get clicked: shoppers see it and pick someone else",
+        "Get bought: visitors land on the page and then leave",
+        "None: very few clicks is normal for every bundle",
+      ],
+      correctIndex: 1,
+      explanation: "Lots of impressions means you are getting found. Few clicks means shoppers see your bundle and choose another one, so look at your main image, price and star rating. It isn't a 'get bought' problem yet, because hardly anyone reaches the page.",
+    },
+    {
+      question: "You want to try a new main image, a shorter title and a lower price. What's the best way to test them?",
+      options: [
+        "Change all three on the same day so you see results faster",
+        "Change one thing each day for three days, then compare",
+        "Ask friends which version they prefer, then change all three",
+        "Change one thing, wait 2 to 4 weeks, compare, then decide",
+      ],
+      correctIndex: 3,
+      explanation: "If you change several things at once, or one a day, you can't tell which change moved your numbers. Change one thing, leave everything else alone for 2 to 4 weeks, and compare the same number of days before and after.",
+    },
+    {
+      question: "Your brand is registered, but Brand Analytics doesn't appear in your Seller Central. What should you check first?",
+      options: [
+        "Whether your bundle has at least 30 reviews yet",
+        "Whether you've bought a paid Helium 10 plan",
+        "That your account has the Brand Representative role",
+        "Whether Brand Analytics is open to UK sellers at all",
+      ],
+      correctIndex: 2,
+      explanation: "Brand Analytics needs the Professional plan and the Brand Representative role for your brand, so check your role in Brand Registry. It doesn't depend on reviews or Helium 10, and UK sellers can use it.",
+    },
+  ],
+  [`${MODULE_7_ID}::keywords`]: [
+    {
+      question: "A friend says their ad keywords tell Amazon what their product is, so their title can stay short and vague. What's wrong with that?",
+      options: [
+        "Nothing: ad keywords are the main way Amazon learns a product",
+        "Amazon learns from the listing's words, and ads can't replace them",
+        "Only the hidden search terms field matters, so a vague title is fine",
+        "Only the description is read by Amazon, so keywords belong there",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon learns what your bundle is from the words in your listing: the title, Item Highlights, bullets, description and hidden search terms field. Ads can buy you extra visibility, but they can't make up for a vague listing.",
+    },
+    {
+      question: "Cerebro shows a competitor ranking for 'car wax' (6,000 searches a month). Your bundle is interior wipes and a glass cleaner. What do you do?",
+      options: [
+        "Put it in your title, because it has the most searches",
+        "Add it to your search terms field, where shoppers can't see it",
+        "Use it in your ads only, so it doesn't affect your listing",
+        "Leave it out, because it doesn't describe your bundle",
+      ],
+      correctIndex: 3,
+      explanation: "Relevance comes before search volume: only use phrases that describe your bundle exactly. Hiding an irrelevant phrase in the search terms field, or paying for it in ads, just brings shoppers who won't buy.",
+    },
+    {
+      question: "You've been selling under your brand for two months and want an idea for your next bundle. Which report helps most?",
+      options: [
+        "Market Basket Analysis, which shows what's bought with yours",
+        "Top Search Terms, which shows what's searched across Amazon",
+        "Search Catalog Performance, which shows your impressions",
+        "Business Reports, which shows your sessions and conversion",
+      ],
+      correctIndex: 0,
+      explanation: "Market Basket Analysis shows the products customers often buy together with yours, built from your own brand's sales, so it's a ready source of bundle ideas. Top Search Terms helps with keywords, but it doesn't show what your own buyers pair with your bundle.",
+    },
+    {
+      question: "You're on Helium 10's free plan. How often can you run Cerebro?",
+      options: [
+        "Not at all, because Cerebro is paid-only",
+        "Twice a day, which is enough to start",
+        "Five times a week, then it stops working",
+        "As often as you like, with no limit",
+      ],
+      correctIndex: 1,
+      explanation: "Helium 10's free plan lets you run Cerebro twice a day (checked November 2026), enough to build your first keyword list. For more searches you need a paid plan, so check Helium 10's pricing page before you subscribe.",
+    },
+    {
+      question: "Your AI-drafted title uses 'car cleaner' four times and runs to 110 characters. What do you do?",
+      options: [
+        "Keep it: repeating the phrase helps you rank higher",
+        "Keep the repeats but move the extra words to the bullets",
+        "Edit it so each phrase appears once, within 75 characters",
+        "Publish it as it is and let Amazon shorten it for you",
+      ],
+      correctIndex: 2,
+      explanation: "Titles must be 75 characters or fewer, including spaces, and Amazon says keyword stuffing can hurt your rankings. Edit the draft yourself so each main phrase appears once and every claim is true of your bundle.",
+    },
+  ],
+  [`${MODULE_7_ID}::a_plus`]: [
+    {
+      question: "Your bundle is still listed as 'Generic'. Can you add A+ Content to that listing?",
+      options: [
+        "Yes: A+ is free for every seller on the Professional plan",
+        "Yes, but only once the listing has at least 30 reviews",
+        "Yes, once you pay for Premium A+ in A+ Content Manager",
+        "No: A+ needs Brand Registry and a listing under your brand",
+      ],
+      correctIndex: 3,
+      explanation: "A+ is free, but it needs Brand Registry, the Professional plan and a listing under your registered brand, so a Generic listing can't have it. A Generic listing can't be switched to your brand either, so A+ goes on your branded listing.",
+    },
+    {
+      question: "Which of these A+ drafts would Amazon reject?",
+      options: [
+        "An image of both items in the bundle, labelled with sizes",
+        "A banner saying 'No.1 best-seller, free next-day delivery'",
+        "A comparison chart of your own two bundle sizes",
+        "Three images showing the bundle being used in a car",
+      ],
+      correctIndex: 1,
+      explanation: "Amazon rejects A+ that includes 'best-seller' or 'No.1' claims and delivery promises. Labelled product images, lifestyle images and a comparison chart of your own products are all fine.",
+    },
+    {
+      question: "Someone in a seller group says A+ will raise your conversion rate by 20%. What does Amazon actually say?",
+      options: [
+        "Basic A+ guarantees at least a 20% rise in conversion",
+        "A+ makes no difference to conversion, only to ranking",
+        "Typically 3–10% with Basic A+, possibly more with Premium",
+        "A+ only helps once your listing has 100 reviews or more",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon says UK sellers with Basic A+ typically see a 3–10% rise in conversion rate, and Premium A+ can push that to 20% or more. Treat it as a possibility, not a promise, and check your own Unit Session Percentage before and after.",
+    },
+    {
+      question: "You can only build one A+ module this week. For a bundle, which one helps buyers most?",
+      options: [
+        "A 'what's in the bundle' image with every item labelled",
+        "A large header banner with your logo and brand colours",
+        "A block of text repeating your five bullet points",
+        "A comparison chart showing you beat a rival brand",
+      ],
+      correctIndex: 0,
+      explanation: "Shoppers can't look inside the box, so an image of every item, labelled with its size, answers the question every bundle buyer has. Repeating your bullets wastes the space, and comparing yourself with a competitor gets A+ rejected.",
+    },
+    {
+      question: "You're tempted to fill your A+ text with keywords to rank higher. What's the better approach?",
+      options: [
+        "Fill it: A+ text is the main thing Amazon ranks you on",
+        "Copy your bullets into A+ so the keywords appear twice",
+        "Keep keywords in your title, bullets and search terms",
+        "Hide extra keywords in small text at the bottom of each image",
+      ],
+      correctIndex: 2,
+      explanation: "A+ can help your ranking over time because more visitors buy, but don't rely on it for keywords: the goal is trust, not SEO, and keyword spam is on the list of things to avoid. Your title, bullets and search terms do the 'get found' job.",
+    },
+  ],
+  [`${MODULE_7_ID}::ppc_basics`]: [
+    {
+      question: "You spent £12 on ads that brought in £48 of sales. What's your ACOS?",
+      options: [
+        "20%",
+        "75%",
+        "25%",
+        "400%",
+      ],
+      correctIndex: 2,
+      explanation: "ACOS is ad spend divided by ad sales, as a percentage: £12 divided by £48 is 25%. 400% is the sum the wrong way round (sales divided by spend), and 20% comes from wrongly adding the spend to the sales first.",
+    },
+    {
+      question: "Example numbers: your bundle sells for £25 and you keep £7.50 per sale before ads. What's your break-even ACOS?",
+      options: [
+        "7.5%",
+        "30%",
+        "333%",
+        "70%",
+      ],
+      correctIndex: 1,
+      explanation: "Break-even ACOS is your profit per sale before ads divided by your price: £7.50 divided by £25 is 30%. Above 30%, each ad sale costs more than it earns; 70% is the part of the price you don't keep, and 333% is the sum upside down.",
+    },
+    {
+      question: "You're not VAT-registered and your ads report shows £50 of clicks this month. Roughly what will they really cost you?",
+      options: [
+        "About £60, because Amazon adds 20% VAT to ad charges",
+        "£50, because VAT only applies to VAT-registered sellers",
+        "About £55, because Amazon adds 10% VAT to ad charges",
+        "About £40, because you can reclaim the VAT later on",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon adds 20% VAT to UK ad charges, and you can only reclaim it if you're VAT-registered, so £50 of clicks really costs about £60. Check the VAT line on your first ads invoice.",
+    },
+    {
+      question: "Your manual keyword is 'car glass cleaner' on phrase match. Which search could show your ad?",
+      options: [
+        "glass cleaner for car windows",
+        "car window cleaning wipes",
+        "best glass cleaner spray",
+        "car glass cleaner spray",
+      ],
+      correctIndex: 3,
+      explanation: "Phrase match needs your keyword's words in the same order, with other words allowed before or after, so 'car glass cleaner spray' qualifies. 'Glass cleaner for car windows' has the right words in a different order, which only broad match covers.",
+    },
+    {
+      question: "One search, 'car wax kit', keeps wasting money on your ads. You add 'kit' as a negative phrase keyword. What happens?",
+      options: [
+        "Only the search 'car wax kit' is blocked",
+        "Every search containing 'kit' is blocked, including good ones",
+        "Nothing, because negatives only work on exact-match keywords",
+        "Amazon pauses that search term until you switch it back on",
+      ],
+      correctIndex: 1,
+      explanation: "A negative phrase blocks every search that contains the phrase, so 'kit' would also block good searches like 'car cleaning kit'. For one bad search, use negative exact: you can't pause a shopper's search term.",
+    },
+  ],
+  [`${MODULE_7_ID}::first_campaign`]: [
+    {
+      question: "It's day 15 of your automatic campaign. The search term 'car glass cleaner' has brought 2 orders. What do you do with it?",
+      options: [
+        "Pause that search term in the automatic campaign to save money",
+        "Raise the automatic campaign's daily budget so it finds more buyers",
+        "Exact match in a manual campaign, negative exact in the automatic one",
+        "Delete the automatic campaign now that you've found a winner",
+      ],
+      correctIndex: 2,
+      explanation: "A search term with at least one order goes into a new manual campaign as an exact-match keyword, and becomes a negative exact keyword in the automatic campaign so you don't bid against yourself. The automatic campaign keeps running to find new searches.",
+    },
+    {
+      question: "Your profit per sale is £6. The search term 'car wax' has cost £6.30 with no orders, and your bundle has no wax in it. What's the verdict?",
+      options: [
+        "Keep: it might still convert if you give it time",
+        "Cut: add it as a negative exact keyword",
+        "Watch: check it again next week before deciding",
+        "Boost: raise its bid so it reaches more shoppers",
+      ],
+      correctIndex: 1,
+      explanation: "It has cost more than your profit per sale without an order, which fails the stop rule, and it doesn't describe your bundle either: two reasons to cut. Make it a negative exact keyword so you stop paying for it.",
+    },
+    {
+      question: "With £6 profit per sale, 'interior car wipes' has had 5 clicks, cost £2.50 and brought no order yet. What do you do?",
+      options: [
+        "Cut it now: five clicks without a sale is enough",
+        "Move it to your manual campaign as an exact match",
+        "Add it as a negative phrase keyword straight away",
+        "Watch it: leave it running and check again next week",
+      ],
+      correctIndex: 3,
+      explanation: "It has cost £2.50, less than your £6 profit per sale, so it hasn't failed the stop rule yet. A few clicks without a sale is normal, and cutting too early is a common mistake.",
+    },
+    {
+      question: "Your bundle runs out of stock for a week. What happens to your Sponsored Products ads?",
+      options: [
+        "They stop, because the listing can't be the featured offer",
+        "They keep running, so you pay for clicks that can't buy",
+        "They switch to showing another seller's offer instead",
+        "They carry on, but Amazon refunds that week's clicks",
+      ],
+      correctIndex: 0,
+      explanation: "Ads need a listing that can be the featured offer (the Buy Box), and an out-of-stock listing can't be, so your ads stop. Reorder before you run out so your campaign and your sales don't stall.",
+    },
+    {
+      question: "You plan a 14-day automatic test at £8 a day and you're not VAT-registered. Roughly what will it cost in total?",
+      options: [
+        "£112, because VAT doesn't apply to advertising",
+        "£8, because the budget is only charged once",
+        "About £134, which is £112 of clicks plus 20% VAT",
+        "About £248, which is a full month at £8 a day",
+      ],
+      correctIndex: 2,
+      explanation: "Fourteen days at £8 is £112 of clicks, and Amazon adds 20% VAT, which you can't reclaim if you're not VAT-registered: £112 plus £22.40 is £134.40. Decide that amount before you start.",
+    },
+  ],
+  [`${MODULE_7_ID}::reviews`]: [
+    {
+      question: "Your sister offers to buy your bundle at full price and leave an honest 5-star review. What do you say?",
+      options: [
+        "Yes, because she paid full price like any other buyer",
+        "Yes, as long as her review is honest",
+        "No: Amazon bans reviews from family members",
+        "Yes, but only if she waits 30 days after delivery",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon bans reviews from family, friends and staff, even honest ones from paying customers. Paying full price doesn't change that, and breaking the rule can cost you your listing or your account.",
+    },
+    {
+      question: "Which wording is safe on an insert card in your bundle?",
+      options: [
+        "Love our kit? Please leave us a 5-star review on Amazon today!",
+        "Not happy? Please contact us first, before you leave a review.",
+        "Leave us an honest review and get 10% off your next order with us.",
+        "Your feedback helps other shoppers. You can leave a review in Your Orders.",
+      ],
+      correctIndex: 3,
+      explanation: "A neutral line that's the same for every buyer is allowed. Asking for 5 stars, offering a discount for a review (even an honest one) or steering unhappy buyers away from reviewing are all banned.",
+    },
+    {
+      question: "Can your Car Interior Cleaning Duo (wipes and a glass cleaner in one listing) join Amazon Vine?",
+      options: [
+        "No: Amazon says bundled products can't join Vine",
+        "Yes, because your brand is in Brand Registry",
+        "Yes, as soon as the listing has 30 reviews",
+        "Only if you switch the listing to Generic first",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon excludes bundled products (two or more different items in one listing) from Vine, whether they're brand-registered or Generic. A product also needs fewer than 30 reviews to join, not 30 or more.",
+    },
+    {
+      question: "A buyer leaves a 2-star review saying the glass cleaner arrived leaking. What's the right first move?",
+      options: [
+        "Message them and offer a refund if they update the review",
+        "Fix how the bottle is sealed and bagged before the next batch",
+        "Post a public reply under the review explaining what happened",
+        "Ask a friend to leave a 5-star review to balance it out",
+      ],
+      correctIndex: 1,
+      explanation: "Read the review for the real problem and fix it: here, the packaging. Offering a refund to change a review is banned (it's the CMA's own example of unlawfully commissioning one), and there's no public reply box under reviews.",
+    },
+    {
+      question: "A product review on your bundle only complains that the delivery was late. What can you do?",
+      options: [
+        "Ask the buyer to delete it, as it isn't about the product",
+        "Nothing at all: every review has to stay up for good",
+        "Reply under the review to blame the courier for the delay",
+        "Report it to Amazon, as it breaks the review rules",
+      ],
+      correctIndex: 3,
+      explanation: "A product review about delivery rather than the product breaks Amazon's rules, so report it with the Report link under it or email reviews-help@amazon.co.uk. Never ask the buyer to change or remove it, and there's no public reply box.",
+    },
+  ],
+  [`${MODULE_8_ID}::ready_to_expand`]: [
+    {
+      question: "Your bundle sells for £20 on Amazon with free delivery. You're about to list it on eBay. What's the lowest price you should charge there, including delivery?",
+      options: [
+        "£18, because eBay's commission is often lower",
+        "£20, the same as your Amazon price",
+        "£17.50, to tempt buyers away from Amazon",
+        "£15, so the stock sells faster on eBay",
+      ],
+      correctIndex: 1,
+      explanation: "Keep every other channel at or above your Amazon price, including delivery. Amazon compares prices with other websites and can stop making an uncompetitive offer the featured offer (the Buy Box), so a cheaper eBay price can cost you Amazon sales.",
+    },
+    {
+      question: "Over the last 12 months you've sold £50,000 on Amazon, £30,000 on eBay and £15,000 on TikTok Shop. What does that mean for VAT?",
+      options: [
+        "Nothing yet, because each channel is under £90,000",
+        "Only your Amazon sales count, so you're under",
+        "You've passed £90,000 in total, so you must register",
+        "You only count profit, so you're well under the limit",
+      ],
+      correctIndex: 2,
+      explanation: "The £90,000 threshold counts your taxable turnover on all channels added together, here £95,000. Turnover means sales, not profit, so treating each channel separately or counting only profit gets this wrong.",
+    },
+    {
+      question: "All your eBay orders are shipped by Amazon MCF from your FBA stock. Which of these could also stop your eBay sales?",
+      options: [
+        "Your whole Amazon account being put on hold",
+        "One Amazon listing being flagged for a day",
+        "A competitor cutting their price on Amazon",
+        "A slow week of sales on your Amazon listing",
+      ],
+      correctIndex: 0,
+      explanation: "MCF ships your stock, not your listing, so a problem with one listing won't stop your eBay orders. If your whole account is put on hold, the stock in Amazon's warehouses may be stuck too, which is why you keep some stock elsewhere once a second channel sells well.",
+    },
+    {
+      question: "Your bundle has sold steadily for months and is in stock, but your last reorder used all your spare cash. Should you add TikTok Shop now?",
+      options: [
+        "Yes, because steady sales are all that really matters",
+        "Yes, because TikTok pays out faster than Amazon does",
+        "Not until you've built your own website as well",
+        "Not yet, as new shops can wait 31 days to get paid",
+      ],
+      correctIndex: 3,
+      explanation: "You need a yes to all five readiness checks, including spare cash. TikTok doesn't pay faster at first: new shops wait about 31 days to be paid, so without a cash buffer you could run out of stock while you wait.",
+    },
+    {
+      question: "Last year you made 300 sales on eBay, and eBay reported your sales to HMRC. What does that mean?",
+      options: [
+        "You automatically owe extra tax on those sales",
+        "Nothing: only Amazon has to report to HMRC",
+        "HMRC can see your sales, so keep good records",
+        "You must stop selling until HMRC contacts you",
+      ],
+      correctIndex: 2,
+      explanation: "Since 1 January 2024 online platforms report each seller's sales to HMRC every January, companies included. Being reported doesn't automatically mean you owe tax, but HMRC can see your sales, so your records need to be in order.",
+    },
+  ],
+  [`${MODULE_8_ID}::ebay`]: [
+    {
+      question: "Which of your Amazon images can you reuse on your eBay listing?",
+      options: [
+        "Your infographic with feature text added in Canva",
+        "The brand's own product photo from its website",
+        "Your white-background main photo with no added text",
+        "Your main photo with your shop's watermark added",
+      ],
+      correctIndex: 2,
+      explanation: "eBay doesn't allow photos with added text, borders or watermarks, and using a brand's photos without permission can get listings removed under eBay's VeRO programme. A clean photo you took yourself is fine.",
+    },
+    {
+      question: "Your bundle has no barcode of its own, and eBay's listing form asks for an EAN. What do you do?",
+      options: [
+        "Enter the barcode from one item in the bundle",
+        "Choose eBay's option for products without a barcode",
+        "Make up a 13-digit number so the form accepts it",
+        "Use the barcode from your Amazon FNSKU label",
+      ],
+      correctIndex: 1,
+      explanation: "Never enter the barcode of a single item from inside the bundle: the identifier must match the exact product you're selling. Use the form's option for products without a barcode, and a bundle option if your category offers one.",
+    },
+    {
+      question: "On Amazon (Kitchen) your £20 bundle costs about £6.06 in fees. On eBay, shipped by MCF, it costs about £7.49 (both before VAT). How should you price it on eBay?",
+      options: [
+        "Match your Amazon price or go slightly higher",
+        "Price it lower, since eBay's commission is lower",
+        "Price it at £15 to clear the stock faster",
+        "Price it lower, because MCF costs the same as FBA",
+      ],
+      correctIndex: 0,
+      explanation: "With MCF each eBay order costs you more than an Amazon sale, not less, and a cheaper eBay price can cost you the Amazon featured offer (the Buy Box). eBay's lower commission is real, but paying for delivery more than cancels it out.",
+    },
+    {
+      question: "You want every eBay order to be shipped by Amazon automatically. What do you need?",
+      options: [
+        "Nothing: Amazon picks up eBay orders by itself",
+        "An eBay Shop subscription and Promoted Listings",
+        "A second Amazon account just for eBay orders",
+        "Veeqo, the Professional plan and stock at Amazon",
+      ],
+      correctIndex: 3,
+      explanation: "MCF doesn't see eBay orders by itself. Amazon's free Veeqo software sends them across automatically, but it needs the Professional plan, each product linked to its Amazon listing and stock at Amazon, or MCF rejects the order.",
+    },
+    {
+      question: "A buyer returns a faulty bundle three weeks after it arrived. As an eBay business seller, what must you do?",
+      options: [
+        "Refuse it, because the 14-day window has passed",
+        "Accept it and give a full refund",
+        "Accept it, minus a restocking fee",
+        "Refund the item but keep the original postage",
+      ],
+      correctIndex: 1,
+      explanation: "Business sellers must accept faulty items back within 30 days with a full refund, and can't charge a restocking fee or keep the original postage. The 14-day window is the separate right to cancel for any reason.",
+    },
+  ],
+  [`${MODULE_8_ID}::tiktok_shop`]: [
+    {
+      question: "Your UK trade mark application is still pending. Can you use it for TikTok Shop's Brand Authorisation?",
+      options: [
+        "Yes, the same as Amazon Brand Registry",
+        "Yes, if you send the application number",
+        "No, TikTok needs the registration certificate",
+        "Only for products in the beauty category",
+      ],
+      correctIndex: 2,
+      explanation: "Amazon Brand Registry accepts a pending trade mark, but TikTok won't accept a pending application. Wait until the UK Intellectual Property Office has registered your mark, usually 3 to 4 months after applying.",
+    },
+    {
+      question: "Your bundle includes two products from a well-known brand, bought from a UK wholesaler. What do you need before listing it on TikTok Shop?",
+      options: [
+        "Just your wholesale invoice for the products",
+        "A letter from your wholesaler on its own",
+        "Nothing, as long as the logos are blurred",
+        "A signed authorisation chain back to the brand",
+      ],
+      correctIndex: 3,
+      explanation: "TikTok treats showing another brand without permission as counterfeiting. You need a signed letter from the brand owner, or from an authorised distributor plus the brand's letter to them; a wholesaler's letter alone isn't enough, blurring logos is banned, and invoices only back you up.",
+    },
+    {
+      question: "A TikTok order comes in and you'll post it yourself. What are TikTok's deadlines?",
+      options: [
+        "Pack within 2 working days, delivered within 4",
+        "Pack within 7 working days, delivered within 14",
+        "Pack within a week, delivered within 31 days",
+        "No deadlines if you ship the order yourself",
+      ],
+      correctIndex: 0,
+      explanation: "TikTok wants every order packed within 2 working days, and self-shipped orders delivered within 4 working days. Orders not handed to a carrier within 7 working days are cancelled, so that number is a cut-off, not a target.",
+    },
+    {
+      question: "A creator agrees to promote your bundle for a 15% commission and a free sample. What must their video do?",
+      options: [
+        "Mention 'gifted' somewhere in the caption",
+        "Show a clear 'Ad' label at the start",
+        "Nothing, as the creator isn't paid upfront",
+        "Tag your shop so viewers know it's yours",
+      ],
+      correctIndex: 1,
+      explanation: "Commission, affiliate links and free products all make the video an ad, so it needs a clear 'Ad' label at the start, and 'gifted' isn't enough. You're responsible too, so put it in your brief.",
+    },
+    {
+      question: "Your £20 bundle sells through a creator on 15% commission and ships by MCF. You're not VAT-registered. Roughly what does each order cost you in fees?",
+      options: [
+        "About £1.80: TikTok's commission only",
+        "About £3.00: the creator's cut only",
+        "About £10.37: TikTok, creator and MCF",
+        "About £7.27: the same as on Amazon",
+      ],
+      correctIndex: 2,
+      explanation: "Add them up: TikTok's 9% (£1.80 with VAT), the creator's £3.00 and MCF with VAT (£5.57) come to about £10.37, against about £7.27 for the same sale on Amazon. The creator's commission comes on top of TikTok's.",
+    },
+  ],
+  [`${MODULE_8_ID}::own_website`]: [
+    {
+      question: "You want to grow your website's email list. Which idea breaks Amazon's rules?",
+      options: [
+        "Posting videos of your bundles on your own social media",
+        "Adding a sign-up box to your website's checkout",
+        "Asking your website customers to leave a review",
+        "Putting a QR code to your site in your FBA parcels",
+      ],
+      correctIndex: 3,
+      explanation: "Amazon's Seller Code of Conduct bans diverting Amazon customers to another website: no links, web addresses or QR codes in FBA parcels, inserts or buyer messages, and no using Amazon buyer details for marketing. An Amazon moderator confirmed it can lead to the product or your selling privileges being removed.",
+    },
+    {
+      question: "Your limited company opens a Shopify store. Which of these must the website show?",
+      options: [
+        "Your personal mobile number and home address",
+        "The company's registered number and office address",
+        "The names of every supplier you buy from",
+        "Your Amazon seller name and a link to your store",
+      ],
+      correctIndex: 1,
+      explanation: "A limited company's website must show its registered name, registered number, registered office address and the part of the UK where it's registered. Your personal details and your suppliers don't have to be on it.",
+    },
+    {
+      question: "A customer orders from your website, but your site never told them how to cancel. How long might they be able to cancel?",
+      options: [
+        "Up to 12 months, as you didn't tell them",
+        "14 days after delivery, as normal",
+        "7 days after they placed the order",
+        "They can't cancel once it has shipped",
+      ],
+      correctIndex: 0,
+      explanation: "Online buyers can normally cancel up to 14 days after delivery. If you don't tell them about that right before they order, the cancellation period can run for up to 12 months, so put clear cancellation information on your site from day one.",
+    },
+    {
+      question: "You want your website orders to ship from the stock you already have at Amazon. What do you use?",
+      options: [
+        "Buy with Prime, which works in the UK",
+        "A second FBA account just for the website",
+        "Nothing: Amazon can't ship website orders",
+        "Amazon's Multichannel Fulfillment app for Shopify",
+      ],
+      correctIndex: 3,
+      explanation: "Amazon's Multichannel Fulfillment app for Shopify is available in the UK and sends website orders to MCF, so they ship from your FBA stock. Buy with Prime is only available in the US.",
+    },
+    {
+      question: "Your Shopify store sells your £20 bundle, paid by card and shipped by MCF. Roughly what does each order cost before VAT, not counting the monthly plan?",
+      options: [
+        "About 65p, just the card fee",
+        "About £4.64, just the MCF fee",
+        "About £5.29, card fee and MCF together",
+        "About £6.06, the same as Amazon",
+      ],
+      correctIndex: 2,
+      explanation: "Shopify's card fee is 2% plus 25p (65p on £20) and MCF is about £4.64, so about £5.29 an order. The £25 monthly plan comes on top however many orders you get, so low sales make each order dearer.",
+    },
+  ],
+  [`${MODULE_8_ID}::amazon_europe`]: [
+    {
+      question: "You want to test one bundle on Amazon Germany without registering for VAT abroad. Which route fits?",
+      options: [
+        "Send your stock to Amazon's German warehouses",
+        "Remote Fulfilment from your UK stock",
+        "Open a separate seller account in Germany",
+        "Ship the stock to a German prep centre first",
+      ],
+      correctIndex: 1,
+      explanation: "With Remote Fulfilment your stock stays in the UK and Amazon collects and pays the VAT and handles customs, so you don't need an EU VAT number. Storing stock in the EU needs a VAT number in each country, a customs broker and an EORI number.",
+    },
+    {
+      question: "Your bundle would sell for €150 in Germany. Can you use Remote Fulfilment?",
+      options: [
+        "Yes, there's no price limit on Remote Fulfilment",
+        "Yes, but only into France and Spain",
+        "No, each item must be €135 (about £122) or less",
+        "No, Remote Fulfilment only takes light envelopes",
+      ],
+      correctIndex: 2,
+      explanation: "Remote Fulfilment only works for items priced at €135 (about £122) or less, so a €150 bundle is over the limit. It covers Germany, France, Italy, Spain, Sweden and the Netherlands, and parcels as well as envelopes.",
+    },
+    {
+      question: "Your bundle mixes a mug and a T-shirt and ships into the EU as a low-value parcel. What should you check about the €3 customs duty?",
+      options: [
+        "Nothing, because it's always €3 per parcel",
+        "How it's classified, as each item type can add €3",
+        "Whether Amazon takes it out of your fees",
+        "Whether the duty ended on 1 July 2026",
+      ],
+      correctIndex: 1,
+      explanation: "Since 1 July 2026 the EU's flat €3 duty is worked out per type of item (by customs tariff classification), not per parcel, so a mixed bundle could pay more than one €3. On Remote Fulfilment, Amazon adds it on top of your price for the buyer.",
+    },
+    {
+      question: "Your wholesaler can't tell you who the EU responsible person is for one item in your bundle. What do you do?",
+      options: [
+        "Don't sell that product into the EU",
+        "Sell it anyway and add your UK address",
+        "Leave the safety details off the listing",
+        "Sell it only through Remote Fulfilment",
+      ],
+      correctIndex: 0,
+      explanation: "Under the EU's product safety rules (GPSR), every product sold in the EU needs a responsible person based in the EU or Northern Ireland, named on the label. If there isn't one, don't sell that product into the EU, whichever route you use.",
+    },
+    {
+      question: "You're about to make your first sale on amazon.de and have no branch in Germany. What must you do first?",
+      options: [
+        "Nothing, because Amazon handles packaging rules",
+        "Register for German VAT, even on Remote Fulfilment",
+        "Open a German bank account for your payouts",
+        "Register packaging in LUCID with a German representative",
+      ],
+      correctIndex: 3,
+      explanation: "Since 12 August 2026, UK sellers with no German branch must register their packaging in the LUCID register and appoint an authorised representative in Germany before their first sale. Remote Fulfilment means you don't need German VAT, but it doesn't cover packaging registration.",
+    },
+  ],
+  [`${MODULE_9_ID}::operator_rhythm`]: [
+    {
+      question: "A buyer messages you on Saturday morning asking whether your bundle fits a standard kitchen drawer. When should you reply?",
+      options: [
+        "Within 24 hours, even though it's the weekend",
+        "At your next weekly check, with everything else",
+        "Never: Amazon answers every message on FBA orders",
+        "On Monday, as Amazon doesn't expect weekend replies",
+      ],
+      correctIndex: 0,
+      explanation: "Buyer messages are part of the daily 5-minute check: reply within 24 hours, including weekends. FBA means Amazon handles delivery, refund and return questions, not that buyers can never message you.",
+    },
+    {
+      question: "You've booked your monthly review for Saturday morning. Which of these jobs belongs in it, rather than in your daily or weekly checks?",
+      options: [
+        "Reading your Account Health page and new notifications",
+        "Checking your stock levels against your reorder point",
+        "Working out your real profit and checking reimbursements",
+        "Answering a buyer message that arrived this morning",
+      ],
+      correctIndex: 2,
+      explanation: "Real profit, fee changes and reimbursements are monthly jobs (Lesson 5). Account Health and stock levels belong in the weekly check, and buyer messages are daily, because they need a reply within 24 hours.",
+    },
+    {
+      question: "It's mid-September and your bundle is a standard-size household item. What changes on 1 October that you should plan for now?",
+      options: [
+        "Storage triples, so most stock should come out first",
+        "Monthly storage roughly doubles, from £0.76 to £1.51",
+        "The aged inventory surcharge moves to 180 days",
+        "The festive peak fee starts on every unit you sell",
+      ],
+      correctIndex: 1,
+      explanation: "From 1 October, UK storage for standard-size items other than clothing goes from £0.76 to £1.51 per cubic foot a month: roughly double, not triple (tripling is a US figure). The festive peak fee is a separate charge that starts on 15 October.",
+    },
+    {
+      question: "You start selling as a sole trader in May 2026. By 5 April 2027 your sales before costs are £4,200. By when must you register for Self Assessment?",
+      options: [
+        "By 31 July 2027, with your first payment on account",
+        "By 5 April 2027, the day that tax year ends",
+        "Not at all, unless the business makes a profit",
+        "By 5 October 2027, after that tax year ends",
+      ],
+      correctIndex: 3,
+      explanation: "Your sales before costs are over the £1,000 trading allowance in the 2026–27 tax year (6 April to 5 April), so you register by 5 October after that tax year ends: 5 October 2027. The allowance is about sales before costs, not profit.",
+    },
+    {
+      question: "A friend says: 'Once my stock is in FBA, the business runs itself.' What's the best reply, based on this lesson?",
+      options: [
+        "Yes: FBA handles everything, including account warnings",
+        "Partly: FBA packs and posts, but you still check the rest",
+        "Yes, until Q4, when Amazon plans your stock for you",
+        "No: with FBA you still pack and post every order",
+      ],
+      correctIndex: 1,
+      explanation: "That's what semi-passive means: FBA takes the packing, posting and most customer service off your hands, but it can't notice a warning, a stockout or an ad that's wasting money. Your daily, weekly and monthly checks do that job.",
+    },
+  ],
+  [`${MODULE_9_ID}::account_health`]: [
+    {
+      question: "You've had 40 orders in the last 60 days, and one buyer opened an A-to-z Guarantee claim. What's your Order Defect Rate?",
+      options: [
+        "0.4%: comfortably under Amazon's 1% limit",
+        "2.5%: more than double Amazon's 1% limit",
+        "1%: right on the limit, so nothing to worry about",
+        "Nothing: A-to-z claims don't count as defects",
+      ],
+      correctIndex: 1,
+      explanation: "One problem order out of 40 is 2.5%, and Amazon expects your ODR to stay under 1% at all times. With small order numbers each defect counts for a lot, which is why every unhappy buyer matters while you're new.",
+    },
+    {
+      question: "You open Account Health and your Account Health Rating shows 180. What does that mean?",
+      options: [
+        "Healthy: anything above 100 is fine",
+        "Your account is being deactivated today",
+        "It's a strong score out of a possible 200",
+        "At risk: something needs fixing now",
+      ],
+      correctIndex: 3,
+      explanation: "The rating runs from 0 to 1,000: 200 or more is healthy, 100 to 199 is at risk, and below 100 the account is eligible for deactivation. A rating of 180 doesn't mean deactivation, but it does mean something needs fixing now.",
+    },
+    {
+      question: "A policy warning appears on one of your listings. Someone in a seller forum says: 'Just delete the listing and the warning goes away.' What do you do?",
+      options: [
+        "Find the cause and fix it: deleting won't clear it",
+        "Delete it, then relist the same bundle as new",
+        "Delete it and let your rating recover on its own",
+        "Leave it until your rating drops into the at-risk band",
+      ],
+      correctIndex: 0,
+      explanation: "Amazon says your rating only improves once you've dealt with the violation, including violations on listings you've since deleted. Deleting only hides the listing: the problem stays on your record.",
+    },
+    {
+      question: "Your 3-pack has 40 good reviews. The supplier stops making one of the items, so you plan to swap in a different item on the same listing. What's the right move?",
+      options: [
+        "Swap it: the reviews still describe the bundle",
+        "Swap it, and mention the change in the description",
+        "Create a new listing for the new bundle",
+        "Swap it, then ask recent buyers to update reviews",
+      ],
+      correctIndex: 2,
+      explanation: "Changing what's inside a bundle on a reviewed listing puts old reviews on a different product, which the CMA calls catalogue abuse, and Amazon has promised to sanction sellers who do it. A note in the description doesn't fix that, and asking buyers to change reviews breaks Amazon's rules too.",
+    },
+    {
+      question: "An intellectual property complaint lands on your bundle with a 7-day deadline. What should you do?",
+      options: [
+        "Appeal at once, saying the complaint is wrong",
+        "Note the deadline, find the cause, message Jakub",
+        "Delete the listing so the complaint can't count",
+        "Leave it until your next weekly check",
+      ],
+      correctIndex: 1,
+      explanation: "Note the deadline, find which listing and rule are involved, fix what you can, and message Jakub before you reply to an IP complaint. Appealing blind can backfire, and deleting the listing doesn't clear a violation.",
+    },
+  ],
+  [`${MODULE_9_ID}::stock_control`]: [
+    {
+      question: "You sell 2 bundles a day. A restock takes 21 days in total (supplier, prep and getting to Amazon), and you keep 7 days of safety stock. At what stock level should you reorder?",
+      options: [
+        "42 units",
+        "14 units",
+        "56 units",
+        "28 units",
+      ],
+      correctIndex: 2,
+      explanation: "Add the restock days and the safety days (21 plus 7 is 28), then multiply by daily sales: 2 a day for 28 days is 56 units. 42 is the tempting answer, but it leaves out the week of safety stock that covers a late delivery.",
+    },
+    {
+      question: "Your weekly check shows 9 units left. You sell about 3 a day, and a restock takes about 23 days to go live. What should you do today?",
+      options: [
+        "Wait until you're down to 3 units, then reorder",
+        "Reorder today: you'll run out in about 3 days",
+        "Nothing: Amazon's restock suggestions handle it",
+        "Lower your price to sell the last units faster",
+      ],
+      correctIndex: 1,
+      explanation: "9 units at 3 a day last about 3 days, and new stock is about 23 days away, so you're already late: reorder today. Amazon's restock suggestions are a useful check, but they don't place the order for you.",
+    },
+    {
+      question: "It's November. Some of your units have been in Amazon's warehouse for 200 days. What age-related charge applies to them right now?",
+      options: [
+        "None yet, but it's time to decide what to do",
+        "A long-term storage fee, which starts at 180 days",
+        "Triple storage, because it's Q4",
+        "The aged inventory surcharge at its top rate",
+      ],
+      correctIndex: 0,
+      explanation: "In the UK the aged inventory surcharge starts at 241 days, so 200-day stock pays only normal storage, which roughly doubles in Q4 rather than tripling. 180 days is the US figure, and in the UK it's your cue to act before the surcharge begins.",
+    },
+    {
+      question: "You have 40 units that haven't sold for months, now 280 days old. Keeping them costs about £40 a month; sending them back costs about £32, once. What does the maths say?",
+      options: [
+        "Keep them: removal costs too much",
+        "Keep them until they reach 365 days",
+        "Dispose of them: it's cheaper than a return",
+        "Remove them: a month's storage costs more",
+      ],
+      correctIndex: 3,
+      explanation: "One more month in the warehouse (about £40) already costs more than sending them back once (about £32), and the surcharge keeps rising with age. Disposal isn't cheaper either: at 201 to 500 g it's £1.19 a unit, against 79p to have them returned.",
+    },
+    {
+      question: "FBA Inventory shows 6 of your units as stranded inventory. What does that mean, and what do you do?",
+      options: [
+        "They're damaged, so have them disposed of",
+        "They have no active offer, so fix the listing",
+        "They were lost in transit, so file a claim",
+        "They're over 240 days old, so cut the price",
+      ],
+      correctIndex: 1,
+      explanation: "Stranded inventory is stock sitting in Amazon's warehouse with no active offer, so nobody can buy it. Fix the listing and the units can sell again: disposing of them would throw away good stock.",
+    },
+  ],
+  [`${MODULE_9_ID}::ads_and_customers`]: [
+    {
+      question: "You're VAT-registered, and your £25 bundle leaves you £7.50 per sale after every cost except ads. What's your break-even ACOS?",
+      options: [
+        "25%",
+        "7.5%",
+        "30%",
+        "33%",
+      ],
+      correctIndex: 2,
+      explanation: "Break-even ACOS is profit per unit before ads divided by price: £7.50 divided by £25 is 30%. Above 30% each ad sale loses money; below it, the ad is paying for itself. If you weren't VAT-registered, the VAT on your ads would come out of that £7.50 too, so you'd compare your ACOS with 25%.",
+    },
+    {
+      question: "Your Search Term Report shows the search 'dog lead' has cost £9 and never sold your kitchen bundle. What do you do?",
+      options: [
+        "Add 'dog lead' as a negative keyword",
+        "Pause the search term in your campaign",
+        "Raise your bid so the ad shows higher",
+        "Leave it running for another three months",
+      ],
+      correctIndex: 0,
+      explanation: "You can't pause a shopper's search term: to stop paying for an irrelevant search, add it as a negative keyword. Pausing only works on your own keywords, and raising the bid would just buy more wasted clicks.",
+    },
+    {
+      question: "A buyer leaves a 2-star review saying one item in your bundle arrived scratched. What's the right response?",
+      options: [
+        "Message the buyer and offer a refund to remove it",
+        "Reply publicly under the review to explain",
+        "Ask a friend to leave a 5-star review to balance it",
+        "Check your packaging and fix what caused the scratch",
+      ],
+      correctIndex: 3,
+      explanation: "There's no reply button under Amazon reviews, and offering anything to change or remove a review breaks Amazon's rules (fake reviews have also been illegal in the UK since April 2025). Use the review as feedback: fixing the packaging stops the next complaint.",
+    },
+    {
+      question: "An order was delivered 40 days ago. Can you still use the Request a Review button on it?",
+      options: [
+        "Yes, at any time after delivery",
+        "No: it only works 5 to 30 days after delivery",
+        "Yes, but only if you add a discount code",
+        "No: you have to message the buyer instead",
+      ],
+      correctIndex: 1,
+      explanation: "Request a Review works once per order, 5 to 30 days after delivery, so a 40-day-old order has missed the window. Offering a discount in return for a review is never allowed.",
+    },
+    {
+      question: "You also sell your bundle on eBay, shipped by Multi-Channel Fulfilment, and eBay has just had a great week. Why does that matter for Amazon?",
+      options: [
+        "It doesn't: MCF keeps its own separate stock",
+        "eBay orders are packed by you, not by Amazon",
+        "MCF uses your FBA stock, so it runs down faster",
+        "Amazon pauses your listing while MCF orders ship",
+      ],
+      correctIndex: 2,
+      explanation: "MCF orders come out of the same FBA stock as your Amazon orders, so a busy week elsewhere can empty your Amazon stock faster than your reorder point expects. That's why you count every channel's sales in your daily sales figure.",
+    },
+  ],
+  [`${MODULE_9_ID}::profit_and_tax`]: [
+    {
+      question: "Your payout this month was £929. You also paid £600 for stock and £30 for polybags and labels. What was your profit?",
+      options: [
+        "£929",
+        "£329",
+        "£1,559",
+        "£299",
+      ],
+      correctIndex: 3,
+      explanation: "Your payout only takes off what Amazon charges your account. Stock and packaging never pass through Amazon, so take them off yourself: £929 minus £600 minus £30 is £299. Treating the payout as profit is the classic mistake.",
+    },
+    {
+      question: "A bundle sells for £20 and makes £3.50 profit per unit after every cost. Does it pass the floor rule?",
+      options: [
+        "Yes: £3.50 a unit is plenty at this price",
+        "No: it misses both the £5 and the 30% tests",
+        "Yes: a 17.5% margin clears the minimum",
+        "No, but it only misses the 30% margin test",
+      ],
+      correctIndex: 1,
+      explanation: "The floor rule's profit targets are at least £5 net profit and at least a 30% margin per unit, both at once. £3.50 on a £20 price is a 17.5% margin, so it fails both of them.",
+    },
+    {
+      question: "Over the last 12 months you've sold £86,000 on Amazon and £7,000 on eBay, making £14,000 profit. What about VAT?",
+      options: [
+        "Nothing yet: your profit is far below £90,000",
+        "Nothing yet: only your Amazon sales count",
+        "You're over: register within 30 days of month end",
+        "Check again at the end of the tax year",
+      ],
+      correctIndex: 2,
+      explanation: "VAT uses taxable turnover across every channel, not profit: £86,000 plus £7,000 is £93,000, over £90,000 in a rolling 12 months. Register within 30 days of the end of the month you went over; register late and you owe the VAT on sales since you should have registered.",
+    },
+    {
+      question: "A customer was refunded 50 days ago, but the item never came back to Amazon. Can you still claim?",
+      options: [
+        "Yes: these claims open 45 to 105 days after the refund",
+        "No: every claim must be made within 30 days",
+        "No: Amazon pays these automatically, so no claim",
+        "Yes, at any time, as long as you have the order",
+      ],
+      correctIndex: 0,
+      explanation: "Claims for customer returns that never came back can be filed 45 to 105 days after the refund, so day 50 is inside the window. Amazon only pays automatically for units lost in its fulfilment centres: a missing return needs a claim.",
+    },
+    {
+      question: "You're a sole trader with no property income. Your sales before expenses were £34,000 in the 2025–26 tax year. When do you need to start using Making Tax Digital for Income Tax?",
+      options: [
+        "From 6 April 2026",
+        "From 6 April 2027",
+        "From 6 April 2028",
+        "Only once profit tops £30,000",
+      ],
+      correctIndex: 1,
+      explanation: "Making Tax Digital is based on income before expenses: over £30,000 in 2025–26 means joining from 6 April 2027. The test uses turnover, not profit, so a small profit doesn't keep you out.",
+    },
+  ],
+  [`${MODULE_9_ID}::optimise_and_scale`]: [
+    {
+      question: "You want to improve a listing and have three ideas: a new title, a new main image and a lower price. What's the best approach?",
+      options: [
+        "Change all three today to save time",
+        "Change one, log it and judge it after 2 to 4 weeks",
+        "Change the title and image, but keep the price",
+        "Rewrite the whole listing from scratch",
+      ],
+      correctIndex: 1,
+      explanation: "Change one thing at a time, note it in your change log with the date and wait 2 to 4 weeks before judging it. Change three things at once and, if sales move, you'll never know which one did it.",
+    },
+    {
+      question: "A competitor cuts their price to £14.99. At that price your bundle would make £2 a unit. What do you do?",
+      options: [
+        "Match it straight away to protect your sales",
+        "Go lower still, to £13.99, to win every sale",
+        "Hold your price and improve your listing instead",
+        "Pause all your ads until they put it back up",
+      ],
+      correctIndex: 2,
+      explanation: "Never follow a price cut below your floor: £2 a unit misses the £5 minimum, so every sale would be a poor one. Answer a competitor with your own improvement, one change at a time.",
+    },
+    {
+      question: "You spot another seller on your bundle listing, and their offer looks like exactly the same bundle. What should you do?",
+      options: [
+        "Report them straight away with Report a Violation",
+        "Lower your price below theirs, whatever it costs",
+        "Delete your listing and create a new one",
+        "Check their offer, and message Jakub if unsure",
+      ],
+      correctIndex: 3,
+      explanation: "Any seller who has the identical product can add an offer to a branded listing, and Report a Violation is for intellectual property problems, not for removing a legitimate seller. A wrong report is a risk in itself, so check first and ask if you're unsure.",
+    },
+    {
+      question: "A bundle makes £6 a unit at a 32% margin, sells about 80 a month and each batch sells through in about 30 days. Which box does it go in?",
+      options: [
+        "Scale: keep it in stock and let orders grow",
+        "Fix: change the main image this month",
+        "Retire: clear the stock while it's still selling",
+        "Fix: cut the price so it sells even faster",
+      ],
+      correctIndex: 0,
+      explanation: "It clears all four floor targets at once (at least £5 a unit, at least a 30% margin, 60 or more sales a month and under 45 days to sell through), so it's a scale bundle. Keep it in stock with your reorder point and let orders grow step by step.",
+    },
+    {
+      question: "Your first bundle is in stock, clears the floor rule and fits easily into your weekly routine. What's the next step this lesson suggests?",
+      options: [
+        "Order ten times as much of it in one go",
+        "Wait a full year before trying anything new",
+        "Launch five new bundles at the same time",
+        "Find bundle two with the Module 3 process",
+      ],
+      correctIndex: 3,
+      explanation: "Once a bundle is stable, go back to Module 3 and find the next one the same way: lean, validate, scale. A giant order, or several launches at once, skips the testing that protects your cash.",
     },
   ],
 };

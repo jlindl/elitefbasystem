@@ -13,37 +13,37 @@
   },
   {
     "name": "Amazon Brand Registry",
-    "url": "https://brandservices.amazon.co.uk",
-    "description": "Amazon's brand-protection programme you enrol in once your trademark is registered, unlocking A+ Content, Brand Story, Vine, and hijacker reporting.",
+    "url": "https://sell.amazon.co.uk/brand-registry",
+    "description": "Amazon's free brand programme. You can enrol once your trade mark application is filed (pending is enough) and your brand name is printed on the product or its packaging. It unlocks A+ Content, Brand Story and tools to report sellers who misuse your brand.",
     "category": "Amazon"
   },
   {
     "name": "Amazon Multi-Channel Fulfilment (MCF)",
-    "url": "https://sell.amazon.co.uk",
-    "description": "Amazon service that ships your existing FBA inventory to fulfil orders from other channels such as eBay.",
+    "url": "https://sell.amazon.co.uk/fulfilment-by-amazon/fba-multi-channel",
+    "description": "Amazon service that ships orders from other channels, such as eBay, using your FBA stock, normally in plain, unbranded packaging. It costs more per order than a normal FBA sale.",
+    "category": "Amazon"
+  },
+  {
+    "name": "Amazon FBA Revenue Calculator (UK)",
+    "url": "https://sell.amazon.co.uk/learn/fba-revenue-calculator",
+    "description": "Amazon's free calculator for a product's fees and profit. If you're not VAT-registered, add 20% to Amazon's fees: you pay VAT on them and can't claim it back.",
     "category": "Amazon"
   },
   {
     "name": "Helium 10",
     "url": "https://www.helium10.com",
-    "description": "Amazon research suite whose free X-Ray extension gives sales/BSR estimates and whose Cerebro tool is used for keyword research.",
+    "description": "Amazon research tools. Start with the free account: it includes a limited number of X-Ray uses (10 at the time of writing) and two Cerebro searches a day. Heavier research needs a paid plan, from $99 a month billed yearly ($129 month to month). Prices checked November 2026.",
     "category": "Research Tools"
   },
   {
-    "name": "Chrome Web Store",
-    "url": "https://chromewebstore.google.com",
-    "description": "Where you install the free Helium 10 browser extension for product research.",
-    "category": "Research Tools"
-  },
-  {
-    "name": "SellerApp Description Editor",
-    "url": "https://www.sellerapp.com/amazon-product-description-editor.html",
-    "description": "Free web tool that converts a plain-text product description into Amazon-compatible HTML for pasting into Seller Central.",
+    "name": "Helium 10 Chrome extension",
+    "url": "https://chromewebstore.google.com/detail/helium-10-for-amazon-sell/njmehopjdpcckochcggncklnlmikcbnb",
+    "description": "The official Helium 10 extension listing in the Chrome Web Store. Install it from this link so you don't pick up a lookalike. Its use is limited on the free account.",
     "category": "Research Tools"
   },
   {
     "name": "ChatGPT",
-    "url": "https://chat.openai.com",
+    "url": "https://chatgpt.com",
     "description": "AI assistant used to draft optimised listing titles, bullets, and descriptions from a keyword list before editing them down.",
     "category": "Research Tools"
   },
@@ -62,7 +62,7 @@
   {
     "name": "Canva",
     "url": "https://www.canva.com",
-    "description": "Free design tool for building Amazon listing images and infographics and creating a simple brand logo/wordmark.",
+    "description": "Free design tool for building Amazon listing images and infographics and creating a simple brand logo or wordmark.",
     "category": "Design & Branding"
   },
   {
@@ -86,49 +86,85 @@
   {
     "name": "GOV.UK: Set up a Limited Company",
     "url": "https://www.gov.uk/limited-company-formation",
-    "description": "Official UK portal for registering a limited company so you can operate as a legitimate brand and open trade accounts.",
+    "description": "Official guide to registering a limited company. Registering online costs £100 and usually takes about 24 hours, and every director must verify their identity with Companies House first.",
+    "category": "Government & Legal"
+  },
+  {
+    "name": "GOV.UK: Verify your identity for Companies House",
+    "url": "https://www.gov.uk/guidance/verifying-your-identity-for-companies-house",
+    "description": "Every director must verify their identity (free, through GOV.UK One Login) and get a personal code before a company can be formed.",
     "category": "Government & Legal"
   },
   {
     "name": "Companies House: Name Check",
-    "url": "https://find-and-update.company-information.service.gov.uk",
-    "description": "UK register to check whether a proposed brand/company name is already taken before forming your Ltd.",
+    "url": "https://find-and-update.company-information.service.gov.uk/company-name-availability",
+    "description": "Companies House's free checker to see whether a company name is already taken before you form your Ltd.",
     "category": "Government & Legal"
   },
   {
     "name": "GOV.UK: Register a Trade Mark",
     "url": "https://www.gov.uk/how-to-register-a-trade-mark",
-    "description": "Official UK Intellectual Property Office route to file the trademark required for Amazon Brand Registry.",
+    "description": "Official UK Intellectual Property Office route to file the trade mark you need for Amazon Brand Registry. From £205 for one class (£60 for each extra class), and usually about 3 to 4 months if nobody objects. A pending application is enough for Brand Registry.",
     "category": "Government & Legal"
   },
   {
     "name": "GOV.UK: Search for a Trade Mark",
     "url": "https://www.gov.uk/search-for-trademark",
-    "description": "Free UK trademark search to confirm your proposed brand name is unique before filing.",
+    "description": "Free UK trade mark search to check your proposed brand name isn't already registered for your kind of product before you file.",
     "category": "Government & Legal"
   },
   {
-    "name": "HMRC",
-    "url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
-    "description": "UK tax authority you engage with for the Amazon tax interview, Corporation Tax, and self-assessment.",
+    "name": "GOV.UK: Register a food business",
+    "url": "https://www.gov.uk/guidance/food-business-registration",
+    "description": "Anyone who sells food, even only online from home, must register with their local council. In England, Wales and Northern Ireland that's at least 28 days before you start trading.",
     "category": "Government & Legal"
+  },
+  {
+    "name": "GOV.UK: Register for Self Assessment",
+    "url": "https://www.gov.uk/register-for-self-assessment",
+    "description": "Register once your trading income (sales before costs) goes over £1,000 in a tax year (6 April to 5 April). You have until 5 October after that tax year ends.",
+    "category": "Tax & HMRC"
+  },
+  {
+    "name": "GOV.UK: Tax-free trading allowance",
+    "url": "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income",
+    "description": "How the £1,000 trading allowance works, and when your sales mean you need to tell HMRC.",
+    "category": "Tax & HMRC"
+  },
+  {
+    "name": "GOV.UK: Register for VAT",
+    "url": "https://www.gov.uk/register-for-vat",
+    "description": "You must register if your sales (not your profit) go over £90,000 in any 12 months, or you expect them to in the next 30 days.",
+    "category": "Tax & HMRC"
+  },
+  {
+    "name": "GOV.UK: Making Tax Digital for Income Tax",
+    "url": "https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax",
+    "description": "Check if and when you'll need to keep digital records and send quarterly updates to HMRC, based on your income before expenses.",
+    "category": "Tax & HMRC"
+  },
+  {
+    "name": "GOV.UK: Selling on a digital platform",
+    "url": "https://www.gov.uk/guidance/selling-goods-or-services-on-a-digital-platform",
+    "description": "Amazon reports your sales to HMRC every January. This page explains what that means for you as a seller.",
+    "category": "Tax & HMRC"
   },
   {
     "name": "UPS",
     "url": "https://www.ups.com/gb",
-    "description": "Amazon's primary UK partnered carrier for inbound FBA shipments, with discounted rates and Access Point drop-offs.",
+    "description": "One of Amazon's UK partnered carriers for sending boxes into FBA at a discounted rate (Send to Amazon shows which carriers you can use). Drop off at a UPS Access Point, checking its weight limit first, or book a collection.",
     "category": "Shipping & Carriers"
   },
   {
     "name": "DPD",
     "url": "https://www.dpd.co.uk",
-    "description": "One of Amazon's UK partnered carriers you can book at a discounted rate to ship boxes into FBA.",
+    "description": "One of Amazon's UK partnered carriers you can book at a discounted rate to ship boxes into FBA. Its partnered service is collection-only and can't take dangerous goods.",
     "category": "Shipping & Carriers"
   },
   {
-    "name": "Avery",
-    "url": "https://www.avery.co.uk",
-    "description": "Maker of L7160-compatible adhesive label sheets used to print FNSKU labels for FBA units.",
+    "name": "Avery L7160 label sheets",
+    "url": "https://www.avery.co.uk/product/printable-address-labels-jamfreetm-print-635-x-381mm-white-2100-labels-l7160-100-l7160-100",
+    "description": "The L7160 laser label sheet (21 labels per A4, 63.5 × 38.1 mm) the course uses for FNSKU labels. Print on a laser printer at 100% scale, never inkjet.",
     "category": "Shipping & Carriers"
   },
   {
@@ -145,26 +181,26 @@
   },
   {
     "name": "Shopify",
-    "url": "https://www.shopify.com",
+    "url": "https://www.shopify.com/uk",
     "description": "E-commerce platform for building the brand's own website once you have a loyal, direct customer base.",
     "category": "Selling Channels"
   },
   {
     "name": "Starling Bank",
     "url": "https://www.starlingbank.com",
-    "description": "Business bank account option to keep company finances separate and match your Amazon account name.",
+    "description": "Business banking with accounts for sole traders and limited companies. Open a sole trader account from day one to keep your Amazon money separate, then switch to a company account once you form your Ltd.",
     "category": "Banking & Finance"
   },
   {
     "name": "Monzo Business",
     "url": "https://monzo.com/business",
-    "description": "Business banking option for the new limited company once it is formed.",
+    "description": "Business banking for sole traders and limited company directors. A sole trader account from day one keeps your Amazon money separate; switch to a company account once you form your Ltd.",
     "category": "Banking & Finance"
   },
   {
     "name": "Tide",
     "url": "https://www.tide.co",
-    "description": "Business banking provider for separating business income and simplifying bookkeeping.",
+    "description": "Business banking for sole traders, freelancers and limited companies. Open an account from day one to keep your Amazon income separate and your bookkeeping simple.",
     "category": "Banking & Finance"
   },
   {

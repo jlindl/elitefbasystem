@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight } from "@/app/components/icons";
-import { AppShell } from "../../_components/app-shell";
 import { Certificate } from "../../_components/certificate";
 import { CertificateActions, Celebrate, ShareCaption } from "../../_components/certificate-actions";
 import { artContent } from "../../_components/certificate-art";
@@ -59,7 +58,7 @@ export default async function CertificatePage({ params, searchParams }: { params
   const caption = verifyUrl ? `${shareText}\n\nVerify it here: ${verifyUrl}` : shareText;
 
   return (
-    <AppShell student={student}>
+    <>
       <Celebrate active={isNew && cert.earned} />
       <div className="mx-auto max-w-[1120px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <nav aria-label="Breadcrumb" className="dash-rise" style={{ ["--i" as string]: 0 }}>
@@ -222,6 +221,6 @@ export default async function CertificatePage({ params, searchParams }: { params
           </ul>
         </nav>
       </div>
-    </AppShell>
+    </>
   );
 }

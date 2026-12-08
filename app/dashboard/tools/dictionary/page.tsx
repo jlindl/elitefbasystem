@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppShell } from "../../_components/app-shell";
 import { BackToTop } from "../../_components/back-to-top";
 import { JargonDictionary } from "../../_components/jargon-dictionary";
 import { PageHeader } from "../../_components/ui/page-header";
@@ -12,19 +11,19 @@ export const metadata: Metadata = {
 };
 
 export default async function DictionaryPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const [student, { q }] = await Promise.all([getCurrentStudent(), searchParams]);
+  const [, { q }] = await Promise.all([getCurrentStudent(), searchParams]);
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1240px] space-y-6 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <PageHeader
           eyebrow={`Toolkit · ${dictionary.length} terms`}
           title="Jargon dictionary"
-          description="Every term, acronym and bit of jargon from the course, explained in plain English. Search, browse by category, or switch to Quiz me to test yourself."
+          description="Every term, acronym and bit of jargon from the course, explained in plain English. Search, browse by category, or switch to Quiz me to test yourself. Fees and rules checked November 2026."
         />
         <JargonDictionary initialQuery={typeof q === "string" ? q.slice(0, 80) : ""} />
       </div>
       <BackToTop />
-    </AppShell>
+    </>
   );
 }

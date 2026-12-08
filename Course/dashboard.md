@@ -1,4 +1,4 @@
-﻿# Claude Code Build Prompt: PoundMart FBA Member Dashboard
+﻿# Claude Code Build Prompt: Elite FBA Member Dashboard
 
 > **Read this entire file before you start writing code.** It defines the scope, the design system, the component structure, and the build order. Stick to the spec. Ask me before deviating.
 
@@ -6,7 +6,7 @@
 
 ## What you're building
 
-A single, focused **member dashboard** screen for **PoundMart FBA** - an Amazon FBA coaching course run by Jakub. This is the page a student sees the moment they log in. Just this one screen. Not the marketing site, not the lesson view, not the modules index - those are separate builds.
+A single, focused **member dashboard** screen for **Elite FBA** - an Amazon FBA coaching course run by Jakub. This is the page a student sees the moment they log in. Just this one screen. Not the marketing site, not the lesson view, not the modules index - those are separate builds.
 
 The dashboard's job is simple: tell the student where they are in the course, what to do next, and give them quick access to their tools, their mentor, and their team. Clean. Calm. Navigable.
 
@@ -14,10 +14,10 @@ The dashboard's job is simple: tell the student where they are in the course, wh
 
 ## Project setup
 
-Create a new Next.js 15 project (App Router, TypeScript, Tailwind v4) named `poundmart-dashboard`. Use the following structure:
+Create a new Next.js 15 project (App Router, TypeScript, Tailwind v4) named `elitefba-dashboard`. Use the following structure:
 
 ```
-poundmart-dashboard/
+elitefba-dashboard/
 ├── app/
 │   ├── layout.tsx              # Root layout with fonts + global styles
 │   ├── page.tsx                # Redirects to /dashboard
@@ -254,7 +254,7 @@ Build in this order. Each component is small and focused. Don't try to build the
 
 `components/layout/Sidebar.tsx` - the persistent left navigation. Build this carefully:
 
-**Top:** `PoundMart.` wordmark. Heading font, weight 600. A small orange dot after the period (not the period itself - an extra `<span>` styled as an orange dot, 6px diameter). 24px padding around the wordmark area. Hairline divider below.
+**Top:** `Elite FBA.` wordmark. Heading font, weight 600. A small orange dot after the period (not the period itself - an extra `<span>` styled as an orange dot, 6px diameter). 24px padding around the wordmark area. Hairline divider below.
 
 **Primary nav** (each item: 36px tall, 14px text, Lucide icon left at 18px, label right):
 - Dashboard (icon: `LayoutGrid`) - **active state**
@@ -407,7 +407,7 @@ At the bottom of `app/dashboard/page.tsx`, after all sections:
 ```tsx
 <div className="text-center mt-16 mb-8">
   <p className="font-mono text-xs uppercase tracking-[0.08em] text-[var(--color-ink-subtle)]">
-    PoundMart FBA · Mentorship Member · You're in good hands
+    Elite FBA · Mentorship Member · You're in good hands
   </p>
 </div>
 ```

@@ -1,207 +1,247 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
-type Section = {
+type Job = {
   id: string;
-  menu: string;
   icon: string;
-  title: string;
+  /** The job, in plain words. Menu names change; jobs don't. */
+  task: string;
+  /** Where it usually lives in the classic menus. */
+  where: string;
+  /** What to type into the Seller Central search box if the menus look different. */
+  search: string;
   oneLiner: string;
   whatItDoes: string;
   whenYouUseIt: string;
   watchOut?: string;
 };
 
-const SECTIONS: Section[] = [
+/** Text sizes that follow the member's reading-size setting. */
+const T = {
+  label: "text-[length:calc(0.75rem*var(--lesson-scale,1))]",
+  small: "text-[length:calc(0.85rem*var(--lesson-scale,1))]",
+  body: "text-[length:calc(0.92rem*var(--lesson-scale,1))]",
+  title: "text-[length:calc(1.25rem*var(--lesson-scale,1))]",
+};
+
+const JOBS: Job[] = [
   {
-    id: "catalogue",
-    menu: "Catalog",
+    id: "add-product",
     icon: "📚",
-    title: "Catalog",
-    oneLiner: "Where you create and edit product listings.",
+    task: "Add a product",
+    where: "Catalogue > Add Products",
+    search: "Add Products",
+    oneLiner: "Create and edit your product listings.",
     whatItDoes:
-      "Houses the Add a Product flow, the Edit Listing wizard, and your list of draft listings. This is also where you apply for GTIN exemptions and request approval to sell in gated categories.",
-    whenYouUseIt:
-      "Every time you launch a new bundle. You will spend significant time here during Module 4 (Listing Creation).",
+      "Add a new product, edit your listings and see your drafts. This is also where you request approval to sell in a restricted category.",
+    whenYouUseIt: "Every time you launch a new bundle. You'll spend a lot of time here in Module 4.",
     watchOut:
-      "Edits to live listings can take up to 24 hours to propagate to the customer-facing page. Do not panic-edit if a price looks wrong; one careful edit beats five rushed ones.",
+      "Changes to a live listing can take up to 24 hours to show on Amazon. Make one careful edit and wait, rather than five rushed ones.",
   },
   {
-    id: "inventory",
-    menu: "Inventory",
+    id: "stock",
     icon: "📦",
-    title: "Inventory",
-    oneLiner: "Where you see what stock is where, and replenish it.",
+    task: "See and send your stock",
+    where: "Inventory > Manage All Inventory (Send to Amazon is in the same menu)",
+    search: "Manage All Inventory",
+    oneLiner: "What stock you have, and sending more in.",
     whatItDoes:
-      "Shows your active SKUs, their stock level (Available, Inbound, Reserved), the warehouse each unit is at, and your sales rank. This is also where you create FBA shipments to send stock in.",
-    whenYouUseIt:
-      "Every day once you are live. The Inventory Performance Index (IPI) score lives here and decides your storage limits.",
+      "Manage All Inventory shows every product you've listed and how many units are available, inbound (on their way in) or reserved. Send to Amazon, in the same menu, is where you create a shipment, and unfinished shipments wait in the Shipping Queue. Your Inventory Performance Index (IPI) score is here too: it checks how well you manage your FBA stock, and excess or slow-selling stock pulls it down.",
+    whenYouUseIt: "In Module 5, when you create your first shipment, then every week once your stock is at Amazon.",
     watchOut:
-      "Stranded Inventory is the silent killer. Stock that has lost its listing (typo in the description, suspended ASIN) sits in this view and accumulates storage fees until you fix it.",
+      "Stranded stock is stock at Amazon with no active listing (for example, the listing was closed, suppressed or deleted). It can't sell, but it still costs storage. Check for it every week: search 'stranded'.",
   },
   {
     id: "orders",
-    menu: "Orders",
     icon: "🧾",
-    title: "Orders",
-    oneLiner: "Every sale, every refund, every return.",
+    task: "See your orders",
+    where: "Orders > Manage Orders",
+    search: "Manage Orders",
+    oneLiner: "Every sale, refund and return.",
     whatItDoes:
-      "Live feed of incoming orders, refunds, and returns. Filter by date, status, or ASIN. Each order shows the customer's marketplace, the price paid, the fees deducted, and the disbursement that pays it out.",
+      "A live list of your orders, refunds and returns. Filter by date or status, and open any order to see what was bought and what the customer paid.",
     whenYouUseIt:
-      "Daily during the validation phase to confirm the bundle is moving. Weekly after that to spot return patterns or customer concerns.",
+      "Daily while your test batch is selling, to see the bundle is moving. Weekly after that, to spot returns or problems.",
+    watchOut:
+      "Amazon's customer service handles delivery and refund questions on FBA orders, but buyers can still message you about the product. Reply within 24 hours.",
+  },
+  {
+    id: "payouts",
+    icon: "💷",
+    task: "See your payouts",
+    where: "Payments (statements are under All Statements)",
+    search: "Payments",
+    oneLiner: "Your balance, payouts and statements.",
+    whatItDoes:
+      "Shows your balance, your next payout and your payment statements. Amazon pays out your available balance about every 14 days, and holds the money from each sale until 7 days after the customer receives it.",
+    whenYouUseIt:
+      "Monthly: download your statements and check each payout against your bank. They're also the Amazon records you keep for HMRC.",
+    watchOut:
+      "Your payout isn't your profit. Amazon has already taken its fees, storage and refunds, but you've still paid for stock, packaging and anything else bought outside Amazon.",
+  },
+  {
+    id: "health",
+    icon: "💚",
+    task: "Check your Account Health",
+    where: "Performance > Account Health",
+    search: "Account Health",
+    oneLiner: "Your rating, your Order Defect Rate and any warnings.",
+    whatItDoes:
+      "Shows your Account Health Rating (from 0 to 1,000: 200 or more is healthy), your Order Defect Rate and any policy warnings. Order Defect Rate counts negative seller feedback, A-to-z Guarantee claims and chargebacks, not product reviews, and must stay under 1%. Late Shipment Rate is here too, but it only counts orders you post yourself, so it doesn't apply to FBA orders.",
+    whenYouUseIt: "Weekly. If your rating drops or a warning appears, deal with it the same day.",
+    watchOut:
+      "Reply to any Performance Notification within 24 hours, even if the answer is short. A 1-star product review doesn't change your Order Defect Rate, and you must never contact a buyer to change or remove a review.",
+  },
+  {
+    id: "settings",
+    icon: "⚙️",
+    task: "Change a setting",
+    where: "Settings (the gear icon, top right) > Account Info",
+    search: "Account Info",
+    oneLiner: "Your plan, bank, tax details and logins.",
+    whatItDoes:
+      "Account Info holds your selling plan, bank account, tax information and business address. Settings also has Login Settings, Notification Preferences, User Permissions and your Fulfilment by Amazon settings.",
+    whenYouUseIt: "On day one, for the setup tasks in Lesson 6, then whenever your details change.",
+    watchOut: "Change your bank details only from inside Seller Central, never through a link in an email.",
   },
   {
     id: "pricing",
-    menu: "Pricing",
-    icon: "💷",
-    title: "Pricing",
-    oneLiner: "Set, automate, and review your retail prices.",
+    icon: "🏷️",
+    task: "Change a price",
+    where: "Pricing (you can also edit a price in Manage All Inventory)",
+    search: "Pricing",
+    oneLiner: "Set and review your prices.",
     whatItDoes:
-      "Manual price changes, Automate Pricing rules, fee preview tools, and historical price logs. You can set a floor and ceiling for any SKU so an automated rule never goes out of bounds.",
-    whenYouUseIt:
-      "When you launch a new bundle (set the floor), when Amazon revises fees, and when planning Q4 promotions.",
+      "Change your prices by hand and, later, set up Automate Pricing rules. Each rule has a minimum and an optional maximum price, so it never goes too far.",
+    whenYouUseIt: "When you launch a new bundle, when Amazon changes its fees, and when you plan for busy seasons.",
     watchOut:
-      "Automate Pricing is a powerful tool that can also obliterate margins if you misconfigure the floor. Set it manually for the first three months on every new listing.",
+      "Leave Automate Pricing off while you test a new bundle, and set your price by hand. If you use it later, set a minimum price that still leaves you a profit before you switch any rule on.",
   },
   {
-    id: "advertising",
-    menu: "Advertising",
+    id: "later",
     icon: "📣",
-    title: "Advertising",
-    oneLiner: "Amazon's pay-per-click platform.",
+    task: "Ads, reports and your brand",
+    where: "Advertising, Reports and Brands menus",
+    search: "Business Reports",
+    oneLiner: "Tools for later in the course.",
     whatItDoes:
-      "Create Sponsored Products, Sponsored Brands, and Sponsored Display campaigns. Budgets are set per campaign per day; bids are set per keyword or per ASIN.",
-    whenYouUseIt:
-      "Not in Module 2. We cover this in detail in Module 7 (Marketing). For now, just confirm the section exists.",
+      "Advertising takes you to your ads account (Amazon now calls it Amazon Ads Agent; older guides say Campaign Manager), where you create Sponsored Products ads. Sponsored Brands also needs Brand Registry, and Sponsored Display is now called display ads. Reports holds your Business Reports, which show sales and traffic. Brands is where your Brand Registry tools appear once you're enrolled.",
+    whenYouUseIt: "Brands in Module 6, Advertising in Module 7, and Business Reports monthly once you're selling.",
     watchOut:
-      "Sponsored Ads only appear once your Professional plan is active. If you stay on the Individual plan you will not see this menu.",
-  },
-  {
-    id: "reports",
-    menu: "Reports",
-    icon: "📊",
-    title: "Reports",
-    oneLiner: "Every number Amazon will let you download.",
-    whatItDoes:
-      "Sales reports, payments reports, return reports, fee reports, business reports. Export to CSV for your accountant or paste into your own spreadsheet.",
-    whenYouUseIt:
-      "Monthly close. Pull the Payments report and the Detailed Sales Report and reconcile against your bank.",
-  },
-  {
-    id: "performance",
-    menu: "Performance",
-    icon: "💚",
-    title: "Performance",
-    oneLiner: "Account Health, customer feedback, and policy compliance.",
-    whatItDoes:
-      "Shows your Account Health rating, your Order Defect Rate (ODR), Late Shipment Rate, and any policy warnings. Bookmark this page.",
-    whenYouUseIt:
-      "Check weekly. If anything turns amber or red, fix it the same day. Suspensions happen here.",
-    watchOut:
-      "A single negative review or a late shipment can spike your metrics. Respond to performance notifications within 24 hours, even if the answer is short.",
-  },
-  {
-    id: "help",
-    menu: "Help",
-    icon: "🆘",
-    title: "Help",
-    oneLiner: "Seller Support, ticket history, and the policy library.",
-    whatItDoes:
-      "Search the help library, open a support case, view your case history. Cases can be Buy-Box, Listing, Account, or Performance related and are routed accordingly.",
-    whenYouUseIt:
-      "When something does not work and the answer is not in the policy docs. Always open the case via the relevant ASIN or order ID, never just generally.",
-    watchOut:
-      "Front-line Seller Support is hit and miss. If the first reply is unhelpful, reply 'please escalate to a senior associate' and you usually get someone competent within 24 hours.",
+      "Only Professional sellers can advertise, and a product must be in stock and able to be the featured offer (the Buy Box) before you can advertise it.",
   },
 ];
 
+/** On phones the detail panel sits under the list, so bring it into view after a tap. */
+function revealOnPhone(el: HTMLElement | null) {
+  if (!el || !window.matchMedia("(max-width: 767px)").matches) return;
+  const top = el.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight * 0.6) return;
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+}
+
+const INTRO =
+  "The jobs you'll do most. Tap one to see where it usually lives, and what to type into the search box if Amazon has moved it.";
+const TIP =
+  "Can't find a page? Type its name into the search box at the top of Seller Central. Help is in the top bar too: open a Seller Support case from the order or product it's about, and if the first reply doesn't solve it, reply on the same case, quote your case ID and politely ask for it to be escalated.";
+
 export function SellerCentralTour() {
-  const [activeId, setActiveId] = useState<string>(SECTIONS[0].id);
-  const active = SECTIONS.find((s) => s.id === activeId) ?? SECTIONS[0];
+  const [activeId, setActiveId] = useState<string>(JOBS[0].id);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const active = JOBS.find((j) => j.id === activeId) ?? JOBS[0];
+
+  function select(id: string) {
+    setActiveId(id);
+    revealOnPhone(panelRef.current);
+  }
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-rose-50/20 p-5 md:p-6">
-      <p className="text-center font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle mb-1">
-        🗺️ Seller Central, Section by Section
+      <p className={`text-center font-mono ${T.label} tracking-[0.14em] uppercase text-ink-subtle mb-1`}>
+        <span aria-hidden>🗺️ </span>Seller Central, Job by Job
       </p>
-      <p className="text-center text-[0.85rem] text-ink-muted mb-5">
-        The eight top-level menus you will actually use. Tap one to see what
-        lives inside and when you reach for it.
+      <p className={`text-center ${T.small} text-ink-muted mb-5`}>{INTRO}</p>
+
+      <p aria-live="polite" className="sr-only">
+        {`Showing: ${active.task}`}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-4 md:gap-5">
-        <nav className="rounded-xl border-2 border-line bg-surface p-2 space-y-1">
-          {SECTIONS.map((s) => {
-            const isActive = activeId === s.id;
+      <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-4 md:gap-5">
+        <div role="group" aria-label="Seller Central jobs" className="rounded-xl border-2 border-line bg-surface p-2 space-y-1">
+          {JOBS.map((j) => {
+            const isActive = activeId === j.id;
             return (
               <button
-                key={s.id}
+                key={j.id}
                 type="button"
-                onClick={() => setActiveId(s.id)}
-                className={`w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors duration-150 ${
+                aria-pressed={isActive}
+                onClick={() => select(j.id)}
+                className={`w-full min-h-11 text-left flex items-center gap-3 px-3 py-2 rounded-lg transition-colors duration-150 ${
                   isActive
-                    ? "bg-rose-50 text-rose-900"
+                    ? "bg-rose-50 text-rose-900 ring-2 ring-rose-300"
                     : "text-ink-muted hover:bg-surface-alt hover:text-ink"
                 }`}
               >
-                <span className="text-lg leading-none">{s.icon}</span>
-                <span className="font-display font-semibold text-[0.95rem] leading-tight">
-                  {s.menu}
+                <span aria-hidden className="text-lg leading-none">
+                  {j.icon}
                 </span>
+                <span className={`font-display font-semibold ${T.body} leading-tight`}>{j.task}</span>
               </button>
             );
           })}
-        </nav>
+        </div>
 
-        <div className="rounded-2xl border-2 border-rose-300 bg-white p-5 md:p-6">
+        <div ref={panelRef} className="scroll-mt-28 rounded-2xl border-2 border-rose-300 bg-white p-5 md:p-6">
           <div className="flex items-start gap-3 mb-4 pb-4 border-b border-line">
-            <span className="text-4xl leading-none flex-shrink-0">
+            <span aria-hidden className="text-4xl leading-none flex-shrink-0">
               {active.icon}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700">
-                Top-level menu
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700`}>Job</p>
+              <h4 className={`font-display ${T.title} font-bold text-ink leading-tight mt-1`}>{active.task}</h4>
+              <p className={`${T.small} text-ink-muted mt-0.5 italic`}>{active.oneLiner}</p>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>Usually found in</p>
+              <p className={`font-mono ${T.small} text-ink leading-snug bg-slate-50 border border-line rounded-md px-3 py-2`}>
+                {active.where}
               </p>
-              <h4 className="font-display text-xl font-bold text-ink leading-tight mt-1">
-                {active.title}
-              </h4>
-              <p className="text-[0.85rem] text-ink-muted mt-0.5 italic">
-                {active.oneLiner}
+            </div>
+            <div>
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>Or search for</p>
+              <p className={`font-mono ${T.small} text-ink leading-snug bg-slate-50 border border-line rounded-md px-3 py-2`}>
+                {`'${active.search}'`}
               </p>
             </div>
           </div>
 
-          <div>
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700 mb-1.5">
-              What lives here
-            </p>
-            <p className="text-[0.92rem] text-ink leading-relaxed">
-              {active.whatItDoes}
-            </p>
+          <div className="mt-4">
+            <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>{"What you'll find"}</p>
+            <p className={`${T.body} text-ink leading-relaxed`}>{active.whatItDoes}</p>
           </div>
 
           <div className="mt-4">
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700 mb-1.5">
-              When you reach for it
-            </p>
-            <p className="text-[0.92rem] text-ink leading-relaxed">
-              {active.whenYouUseIt}
-            </p>
+            <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>{"When you'll need it"}</p>
+            <p className={`${T.body} text-ink leading-relaxed`}>{active.whenYouUseIt}</p>
           </div>
 
           {active.watchOut && (
             <div className="mt-5 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3">
-              <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-amber-700 mb-1">
-                ⚠️ Watch out
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-amber-800 mb-1`}>
+                <span aria-hidden>⚠️ </span>Watch out
               </p>
-              <p className="text-[0.88rem] text-amber-900 leading-relaxed">
-                {active.watchOut}
-              </p>
+              <p className={`${T.small} text-amber-900 leading-relaxed`}>{active.watchOut}</p>
             </div>
           )}
         </div>
       </div>
+
+      <p className={`mt-4 text-center ${T.small} text-ink-muted`}>{TIP}</p>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import QRCode from "qrcode";
-import { MODULE_CERTIFICATES, PROGRAMME_CERTIFICATE, type CertificateDef, type QrPath } from "./certificate-defs";
+import { FIRST_SALE_CERTIFICATE, MODULE_CERTIFICATES, PROGRAMME_CERTIFICATE, type CertificateDef, type QrPath } from "./certificate-defs";
 import { validatePersonName } from "./person-name";
 
 /*
@@ -22,8 +22,8 @@ type Payload = {
   v: 2;
   /** Signing key id. */
   k: number;
-  /** "M" module certificate, "P" programme certificate. */
-  c: "M" | "P";
+  /** "M" module certificate, "P" programme certificate, "S" first-sale milestone. */
+  c: "M" | "P" | "S";
   /** Module certificates: the last 12 characters of the module's id (stable). */
   m?: string;
   /** Module number at issue (M), or number of modules covered (P). */
@@ -96,9 +96,9 @@ export function issueCertificate(def: CertificateDef, recipient: string, day: st
   const payload: Payload = {
     v: 2,
     k: CURRENT_KEY,
-    c: def.kind === "programme" ? "P" : "M",
+    c: def.kind === "programme" ? "P" : def.kind === "milestone" ? "S" : "M",
     ...(def.kind === "module" && def.moduleId ? { m: moduleRef(def.moduleId) } : {}),
-    o: def.kind === "programme" ? MODULE_CERTIFICATES.length : (def.number ?? 0),
+    o: def.kind === "programme" ? MODULE_CERTIFICATES.length : def.kind === "milestone" ? 1 : (def.number ?? 0),
     n: name.name,
     d: day,
     u: createHmac("sha256", key).update(`uid:${userId}`).digest("hex").slice(0, 8),
@@ -152,6 +152,7 @@ export function readCertificateToken(token: string): VerifiedCertificate | null 
 
   let def: CertificateDef | undefined;
   if (payload.c === "P") def = PROGRAMME_CERTIFICATE;
+  else if (payload.c === "S") def = FIRST_SALE_CERTIFICATE;
   else if (payload.c === "M" && typeof payload.m === "string") def = MODULE_CERTIFICATES.find((d) => d.moduleId && moduleRef(d.moduleId) === payload.m);
   if (!def) return null;
 

@@ -40,9 +40,10 @@ export function TopBar({
         </div>
         <span
           key={bump}
-          className={`${bump ? "xp-bump" : ""} inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1.5 font-display text-[0.95rem] font-semibold text-accent tabular-nums`}
+          className={`${bump ? "xp-bump" : ""} inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-soft px-3 py-1.5 font-display text-[0.95rem] font-semibold text-orange-700 tabular-nums`}
         >
-          ⚡ {xp}
+          <span aria-hidden>⚡</span> {xp}
+          <span className="sr-only"> XP</span>
         </span>
       </div>
     </header>
@@ -52,7 +53,7 @@ export function TopBar({
 function Stat({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className={`rounded-2xl p-3.5 ${accent ? "bg-ink text-white" : "border border-line bg-white"}`}>
-      <p className={`font-mono text-[0.6rem] uppercase tracking-[0.14em] ${accent ? "text-white/55" : "text-ink-subtle"}`}>
+      <p className={`font-mono text-[0.75rem] uppercase tracking-[0.14em] ${accent ? "text-white/75" : "text-ink-subtle"}`}>
         {label}
       </p>
       <p className={`mt-1 font-display text-[1.5rem] font-semibold tabular-nums ${accent ? "text-accent" : "text-ink"}`}>
@@ -111,7 +112,7 @@ export function FinishScreen({
           </div>
         </div>
 
-        <p className="font-mono text-[0.72rem] uppercase tracking-[0.16em] text-accent font-bold">
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.16em] text-orange-800 font-bold">
           {headline ?? "Mission complete"}
         </p>
         <h1 className="mt-2 font-display text-[2.25rem] font-semibold tracking-[-0.03em] text-ink leading-tight">
@@ -145,9 +146,9 @@ export function FinishScreen({
           {next?.unlocked && (
             <Link
               href={`/dashboard/missions/${next.id}`}
-              className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-accent text-[1.05rem] font-semibold text-white shadow-[0_5px_0_0_#c2410c] transition-transform active:translate-y-[3px] active:shadow-[0_2px_0_0_#c2410c]"
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-orange-700 text-[1.05rem] font-semibold text-white shadow-[0_5px_0_0_#7c2d12] transition-transform active:translate-y-[3px] active:shadow-[0_2px_0_0_#7c2d12]"
             >
-              Next: {next.emoji} {next.title} →
+              Next: <span aria-hidden>{next.emoji}</span> {next.title} <span aria-hidden>→</span>
             </Link>
           )}
           <Link

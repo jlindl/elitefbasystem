@@ -82,7 +82,7 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
               </button>
             )}
           </div>
-          <div className="inline-flex rounded-2xl border border-line bg-surface p-1" role="tablist" aria-label="View">
+          <div className="inline-flex rounded-2xl border border-line bg-surface p-1" role="group" aria-label="View">
             {(
               [
                 ["browse", "Browse"],
@@ -92,8 +92,7 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
               <button
                 key={key}
                 type="button"
-                role="tab"
-                aria-selected={mode === key}
+                aria-pressed={mode === key}
                 onClick={() => setMode(key)}
                 className={`rounded-xl px-3.5 text-[0.85rem] font-medium transition-colors ${mode === key ? "bg-ink text-white" : "text-ink-muted hover:text-ink"}`}
               >
@@ -103,11 +102,16 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
           </div>
         </div>
 
-        <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div
+          role="group"
+          aria-label="Filter by category"
+          className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {[null, ...categories].map((c) => (
             <button
               key={c ?? "all"}
               type="button"
+              aria-pressed={category === c}
               onClick={() => setCategory(c)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium transition-all duration-200 ${
                 category === c ? "bg-ink text-white" : "border border-line bg-surface text-ink-muted hover:border-ink/25 hover:text-ink"
@@ -124,7 +128,7 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
       ) : (
         <>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-subtle">
+            <p className="font-mono text-[0.75rem] font-bold uppercase tracking-[0.12em] text-ink-subtle">
               {filtered.length} {filtered.length === 1 ? "term" : "terms"}
             </p>
             <nav aria-label="Jump to letter" className="flex flex-wrap gap-0.5">
@@ -133,8 +137,8 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
                   key={l}
                   href={present.has(l) ? `#glossary-${l}` : undefined}
                   aria-disabled={!present.has(l)}
-                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md font-mono text-[0.7rem] font-bold transition-colors ${
-                    present.has(l) ? "text-ink hover:bg-accent hover:text-white" : "pointer-events-none text-ink-subtle/35"
+                  className={`inline-flex h-7 w-7 items-center justify-center rounded-md font-mono text-[0.75rem] font-bold transition-colors ${
+                    present.has(l) ? "text-ink hover:bg-ink hover:text-white" : "pointer-events-none text-ink-subtle/35"
                   }`}
                 >
                   {l}
@@ -157,9 +161,12 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
               {groups.map(([letter, entries]) => (
                 <section key={letter} id={`glossary-${letter}`} className="scroll-mt-44 lg:scroll-mt-36">
                   <div className="flex items-center gap-3">
-                    <h2 className="font-display text-[1.6rem] font-semibold text-accent">{letter}</h2>
+                    <h2 className="font-display text-[1.6rem] font-semibold text-orange-700">{letter}</h2>
                     <span className="h-px flex-1 bg-line" />
-                    <span className="font-mono text-[0.62rem] text-ink-subtle">{entries.length}</span>
+                    <span className="font-mono text-[0.75rem] text-ink-subtle">
+                      {entries.length}
+                      <span className="sr-only"> {entries.length === 1 ? "term" : "terms"}</span>
+                    </span>
                   </div>
                   <div className="mt-3 grid gap-3 lg:grid-cols-2">
                     {entries.map((e) => (
@@ -168,7 +175,7 @@ export function JargonDictionary({ initialQuery = "" }: { initialQuery?: string 
                           <h3 className="font-display text-[1.08rem] font-semibold leading-snug text-ink">
                             <Highlight text={e.term} q={q} />
                           </h3>
-                          <span className="shrink-0 rounded-full bg-surface-alt px-2 py-0.5 font-mono text-[0.56rem] uppercase tracking-[0.1em] text-ink-subtle">
+                          <span className="shrink-0 rounded-full bg-surface-alt px-2 py-0.5 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-subtle">
                             {e.category}
                           </span>
                         </div>
@@ -203,6 +210,7 @@ function Flashcards({ entries }: { entries: Entry[] }) {
     return <p className="mt-8 rounded-3xl border border-dashed border-line p-10 text-center text-ink-muted">No terms to quiz with these filters.</p>;
   }
   const e = entries[order[i % order.length]];
+  const position = (i % order.length) + 1;
 
   const go = (d: number) => {
     setFlipped(false);
@@ -213,10 +221,20 @@ function Flashcards({ entries }: { entries: Entry[] }) {
     <div className="mx-auto mt-6 max-w-[560px]">
       <div className="mb-3 flex items-center justify-between text-[0.85rem] text-ink-muted">
         <span className="tabular-nums">
-          Card {(i % order.length) + 1} of {order.length}
+          Card {position} of {order.length}
         </span>
-        <span className="tabular-nums">✅ {known} known</span>
+        <span className="tabular-nums">
+          <span aria-hidden>✅ </span>
+          {known} known
+        </span>
       </div>
+
+      {/* Screen readers hear the card that's showing: the term when you move on, the meaning when you flip. */}
+      <p className="sr-only" aria-live="polite">
+        {flipped
+          ? `${e.term}${e.acronymFor ? `, ${e.acronymFor}` : ""}: ${e.definition}`
+          : `Card ${position} of ${order.length}: ${e.term}${e.acronymFor ? `, ${e.acronymFor}` : ""}.`}
+      </p>
 
       <button
         type="button"
@@ -224,24 +242,30 @@ function Flashcards({ entries }: { entries: Entry[] }) {
           setFlipped((f) => !f);
           buzz(8);
         }}
-        aria-label={flipped ? "Show the term" : "Reveal the meaning"}
+        aria-pressed={flipped}
         className="group block w-full [perspective:1200px]"
       >
-        <div
-          className="relative h-[300px] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] [transform-style:preserve-3d]"
+        <span
+          className="relative block h-[300px] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] [transform-style:preserve-3d]"
           style={{ transform: flipped ? "rotateY(180deg)" : "none" }}
         >
-          <div className="absolute inset-0 flex flex-col items-center justify-center rounded-[2rem] border border-line bg-surface p-8 text-center shadow-[var(--shadow-lift)] [backface-visibility:hidden]">
-            <span className="rounded-full bg-surface-alt px-2.5 py-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-ink-subtle">{e.category}</span>
-            <p className="mt-5 font-display text-[2.25rem] font-semibold leading-tight tracking-[-0.03em] text-ink">{e.term}</p>
-            {e.acronymFor && <p className="mt-2 italic text-ink-subtle">{e.acronymFor}</p>}
-            <p className="mt-6 text-[0.85rem] text-ink-subtle transition-colors group-hover:text-accent">Tap to reveal the meaning</p>
-          </div>
-          <div className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto rounded-[2rem] bg-ink p-8 text-center text-white shadow-[var(--shadow-lift)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <p className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.14em] text-accent">{e.term}</p>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-white/85">{e.definition}</p>
-          </div>
-        </div>
+          <span
+            aria-hidden={flipped}
+            className="absolute inset-0 flex flex-col items-center justify-center rounded-[2rem] border border-line bg-surface p-8 text-center shadow-[var(--shadow-lift)] [backface-visibility:hidden]"
+          >
+            <span className="rounded-full bg-surface-alt px-2.5 py-1 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-subtle">{e.category}</span>
+            <span className="mt-5 block font-display text-[2.25rem] font-semibold leading-tight tracking-[-0.03em] text-ink">{e.term}</span>
+            {e.acronymFor && <span className="mt-2 block italic text-ink-subtle">{e.acronymFor}</span>}
+            <span className="mt-6 block text-[0.85rem] text-ink-subtle transition-colors group-hover:text-orange-700">Tap to reveal the meaning</span>
+          </span>
+          <span
+            aria-hidden={!flipped}
+            className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto rounded-[2rem] bg-ink p-8 text-center text-white shadow-[var(--shadow-lift)] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+          >
+            <span className="block font-mono text-[0.75rem] font-bold uppercase tracking-[0.14em] text-orange-300">{e.term}</span>
+            <span className="mt-4 block text-[1.02rem] leading-relaxed text-white/85">{e.definition}</span>
+          </span>
+        </span>
       </button>
 
       <div className="mt-5 grid grid-cols-[auto_1fr_1fr_auto] gap-2">
@@ -258,7 +282,7 @@ function Flashcards({ entries }: { entries: Entry[] }) {
             buzz(12);
             go(1);
           }}
-          className="h-12 rounded-2xl bg-emerald-500 text-[0.9rem] font-semibold text-white shadow-[0_4px_0_0_#15803d] transition-transform active:translate-y-[2px]"
+          className="h-12 rounded-2xl bg-emerald-700 text-[0.9rem] font-semibold text-white shadow-[0_4px_0_0_#064e3b] transition-transform active:translate-y-[2px]"
         >
           I knew it
         </button>
@@ -275,7 +299,7 @@ function Flashcards({ entries }: { entries: Entry[] }) {
         }}
         className="mx-auto mt-4 block text-[0.85rem] font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
       >
-        🔀 Shuffle the deck
+        <span aria-hidden>🔀 </span>Shuffle the deck
       </button>
     </div>
   );

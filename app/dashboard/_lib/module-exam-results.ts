@@ -7,12 +7,11 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { MODULE_CERTIFICATES } from "./certificate-defs";
 import { MODULE_EXAM_PASS_THRESHOLD, MODULE_QUIZZES, MODULE_REQUIRED_TABS } from "./module-quizzes";
 import { getCompletedTabs } from "./tab-completions";
+import { getAuthClaims, getAuthUser } from "@/lib/supabase/auth-user";
 
 export async function getPassedModules(): Promise<Set<string>> {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return new Set();
 
   const { data, error } = await supabase
@@ -46,9 +45,7 @@ export async function recordExamPass(moduleId: string, answers: unknown): Promis
   }
 
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return { ok: false, error: "You're signed out. Sign in and submit again." };
 
   const required = MODULE_REQUIRED_TABS[moduleId] ?? [];

@@ -16,6 +16,7 @@ import {
   Package,
   Search,
   Target,
+  TrendingUp,
   Users,
   Wrench,
   X,
@@ -24,6 +25,7 @@ import { SmoothScroll } from "@/app/components/smooth-scroll";
 import type { SearchItem } from "../_lib/course";
 import type { Student } from "../_lib/get-student";
 import { parseSeen } from "../_lib/changelog";
+import { MISSIONS_OPEN } from "../_lib/features";
 import { lockScroll } from "../_lib/scroll-lock";
 import { usePrefCookie } from "../_lib/use-pref-cookie";
 import { COOKIES } from "../_lib/welcome";
@@ -59,7 +61,7 @@ function useNav(summary: ShellSummary): { title: string; items: NavItem[] }[] {
       items: [
         { label: "Dashboard", href: "/dashboard", Icon: LayoutGrid },
         { label: "Modules", href: "/dashboard/modules", Icon: BookOpen, badge: `${summary.percent}%` },
-        { label: "Missions", href: "/dashboard/missions", Icon: Target, badge: `${summary.badges}/${summary.badgesTotal}` },
+        { label: "Missions", href: "/dashboard/missions", Icon: Target, badge: MISSIONS_OPEN ? `${summary.badges}/${summary.badgesTotal}` : "Locked" },
         { label: "Certificates", href: "/dashboard/certificates", Icon: Award, badge: `${summary.certificates}/${summary.certificatesTotal}` },
       ],
     },
@@ -67,6 +69,7 @@ function useNav(summary: ShellSummary): { title: string; items: NavItem[] }[] {
       title: "Toolkit",
       items: [
         { label: "My Tools", href: "/dashboard/tools", Icon: Wrench },
+        { label: "Calculator", href: "/dashboard/tools/calculator", Icon: TrendingUp },
         { label: "Dictionary", href: "/dashboard/tools/dictionary", Icon: Library },
         { label: "Suppliers", href: "/dashboard/tools/suppliers", Icon: Package },
         { label: "Supplies", href: "/dashboard/tools/supplies", Icon: Truck },
@@ -91,17 +94,24 @@ function isActive(pathname: string, href: string) {
 
 /* ------------------------------------------------------------------ */
 
-export function ShellFrame({
-  children,
-  student,
-  summary,
-  index,
-}: {
+/** Pages that fill the screen themselves: lessons and exams, a single mission, certificate print. */
+const FULL_SCREEN = [/^\/dashboard\/modules\/[^/]+\/[^/]+/, /^\/dashboard\/missions\/[^/]+/, /^\/dashboard\/certificates\/[^/]+\/print/];
+
+type FrameProps = {
   children: ReactNode;
   student: Student;
   summary: ShellSummary;
   index: SearchItem[];
-}) {
+};
+
+/** The frame around every dashboard page. It lives in the dashboard layout, so it stays put between pages. */
+export function ShellFrame(props: FrameProps) {
+  const pathname = usePathname();
+  if (FULL_SCREEN.some((re) => re.test(pathname))) return <>{props.children}</>;
+  return <Frame {...props} />;
+}
+
+function Frame({ children, student, summary, index }: FrameProps) {
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
@@ -412,7 +422,7 @@ function SidebarBody({
                     {badge && (
                       <span
                         className={`rounded-full px-2 py-0.5 font-mono text-[0.6rem] font-bold tabular-nums ${
-                          on ? "bg-white/15 text-white" : badge === "Soon" ? "bg-surface-alt text-ink-muted" : "bg-accent-soft text-orange-800"
+                          on ? "bg-white/15 text-white" : badge === "Soon" || badge === "Locked" ? "bg-surface-alt text-ink-muted" : "bg-accent-soft text-orange-800"
                         }`}
                       >
                         {badge}
@@ -443,7 +453,7 @@ function SidebarBody({
       {/* Progress widget */}
       <div className="px-4">
         <Link
-          href="/dashboard/missions"
+          href={MISSIONS_OPEN ? "/dashboard/missions" : "/dashboard/modules"}
           onClick={onNavigate}
           className="spot spot-dark group block overflow-hidden rounded-2xl bg-ink p-3.5 text-white transition-transform duration-300 hover:-translate-y-0.5"
         >
@@ -457,15 +467,17 @@ function SidebarBody({
           <p className="mt-2 text-[0.75rem] text-white/60 tabular-nums">
             {summary.lessonsDone} of {summary.lessonsTotal} lessons
           </p>
-          <div className="mt-2.5 flex items-center gap-2 border-t border-white/10 pt-2.5 text-[0.78rem]">
-            <span className="rounded-full bg-white/10 px-2 py-0.5 tabular-nums">
-              {summary.levelEmoji} {summary.levelName}
-            </span>
-            <span className="tabular-nums text-white/70">⚡ {summary.xp}</span>
-            <span className="ml-auto tabular-nums text-white/70">
-              {summary.streak > 0 ? "🔥" : "🪵"} {summary.streak}
-            </span>
-          </div>
+          {MISSIONS_OPEN && (
+            <div className="mt-2.5 flex items-center gap-2 border-t border-white/10 pt-2.5 text-[0.78rem]">
+              <span className="rounded-full bg-white/10 px-2 py-0.5 tabular-nums">
+                {summary.levelEmoji} {summary.levelName}
+              </span>
+              <span className="tabular-nums text-white/70">⚡ {summary.xp}</span>
+              <span className="ml-auto tabular-nums text-white/70">
+                {summary.streak > 0 ? "🔥" : "🪵"} {summary.streak}
+              </span>
+            </div>
+          )}
         </Link>
       </div>
 

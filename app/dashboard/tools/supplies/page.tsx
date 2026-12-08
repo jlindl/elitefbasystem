@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight } from "@/app/components/icons";
-import { AppShell } from "../../_components/app-shell";
 import { SuppliesChecklist } from "../../_components/supplies-checklist";
 import { getCurrentStudent } from "../../_lib/get-student";
+import { FACTS, FACTS_CHECKED } from "../../_lib/facts";
 import { SUPPLIES, SUPPLIES_SHOP_URL, SUPPLY_CATEGORIES } from "../../_lib/supplies";
 import { COOKIES } from "../../_lib/welcome";
 
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
 const MODULE_5 = "/dashboard/modules/29b20c1c-884d-8036-b117-fb46fa089178";
 
 export default async function SuppliesPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
   const saved = (await cookies()).get(COOKIES.supplies)?.value ?? "";
   const valid = new Set(SUPPLIES.map((s) => s.id));
   // cookies() has already URL-decoded the value; decoding again would throw on a stray "%".
@@ -24,7 +25,7 @@ export default async function SuppliesPage() {
   const essentials = SUPPLIES.filter((s) => s.need === "essential").length;
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1120px] space-y-10 px-4 py-6 sm:px-6 md:px-10 md:py-10 print:max-w-none print:p-0">
         <nav aria-label="Breadcrumb" className="dash-rise print:hidden" style={{ ["--i" as string]: 0 }}>
           <ol className="flex flex-wrap items-center gap-1.5 text-[0.9375rem]">
@@ -50,12 +51,12 @@ export default async function SuppliesPage() {
             <h1 className="mt-1 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink md:text-[2.5rem]">Supplies checklist</h1>
             <p className="mt-3 max-w-[58ch] text-[1.0625rem] leading-relaxed text-ink-muted">
               Every label, bag and box you need to prep and ship your first box to Amazon, with Amazon&rsquo;s rules and the course&rsquo;s packing
-              tips. Everything here comes from the course.
+              tips. Everything here comes from the course, and the rules were checked against Amazon UK&rsquo;s help pages in {FACTS_CHECKED}.
             </p>
           </div>
           <dl className="grid grid-cols-3 gap-3">
             {[
-              ["Starter kit", "£30-£50", "for a first 5-10 unit shipment"],
+              ["Starter kit", "£30–£50", `for a first shipment of ${FACTS.testBatch.min} to ${FACTS.testBatch.max} bundles`],
               ["Essentials", String(essentials), "items to get"],
               ["First time", "2 hours", "to prep and pack"],
             ].map(([k, v, d]) => (
@@ -123,6 +124,6 @@ export default async function SuppliesPage() {
           </Link>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

@@ -23,6 +23,8 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["400"],
+  // Small accents only: load after first paint instead of competing with the main fonts.
+  preload: false,
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -30,6 +32,7 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
+  preload: false,
 });
 
 export const metadata: Metadata = {

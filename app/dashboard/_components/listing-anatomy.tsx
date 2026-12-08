@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Part = {
   id: string;
@@ -17,103 +17,125 @@ const PARTS: Part[] = [
     id: "title",
     icon: "🏷️",
     title: "Title",
-    position: "Top of the page, big text",
+    position: "Phone: near the top, above the photos. Computer: beside the main image.",
     job: "visibility",
-    what: "Up to 200 characters describing what the product is. The single most important field for Amazon's search algorithm because the words you put here are weighted heaviest in the keyword index.",
-    why: "If a customer searches 'protein bar multipack' and your title contains those exact words in roughly that order, you appear. If not, you do not. Title is where most of the keyword optimisation work happens.",
+    what: "Up to 75 characters, including spaces, saying exactly what the product is. It's the first text shoppers read in search results, and Amazon's search reads it too.",
+    why: "If a customer searches 'stainless steel cutlery set' and your title contains those words, Amazon can show you for that search. If not, it probably won't. Amazon rewrites titles that run over 75 characters, so keep yours tight.",
+  },
+  {
+    id: "item-highlights",
+    icon: "✨",
+    title: "Item Highlights",
+    position: "Under the title, in search results and on the product page.",
+    job: "visibility",
+    what: "Up to 125 characters of short, comma-separated phrases for the detail that no longer fits in the title: materials, what's in the pack, the main use.",
+    why: "Amazon added this field in July 2026, when it cut titles to 75 characters. It's searchable, so it's a second home for your main keywords. Lesson 4 shows you how to write it.",
   },
   {
     id: "main-image",
     icon: "🖼️",
     title: "Main Image",
-    position: "Left of the listing, the hero shot",
+    position: "Phone: the first photo in the swipeable gallery. Computer: the large photo beside the title. It's also the picture shoppers see in search results.",
     job: "click",
-    what: "A single product shot on a pure white background, filling at least 85% of the frame. No text, badges, props, or lifestyle context allowed in this slot.",
-    why: "The main image is what decides whether someone clicks your listing from a search results page. A clean, well-lit shot lifts click-through rate by an order of magnitude over a busy or off-brand image.",
+    what: "A real photo of exactly what the customer gets, on a pure white background, filling about 85% of the frame. No added text, badges or props.",
+    why: "It's the picture shoppers judge in search results, often before they read your title. A clean, well-lit shot makes people far more likely to click than a busy or unclear one.",
   },
   {
     id: "bullets",
-    icon: "•",
+    icon: "📋",
     title: "Bullet Points",
-    position: "Top right, next to the main image",
+    position: "In the 'About this item' section: further down on a phone, beside the photos on a computer.",
     job: "conversion",
-    what: "Five short benefit-led statements about the product. Each up to roughly 200 characters. Scannable, not paragraph-style.",
-    why: "Most buyers do not read the description. The bullets are where they decide whether to add to basket. Lead each one with the benefit, then back it up with the spec.",
+    what: "Five short statements about the product, each up to 255 characters, starting with exactly what's in the pack. No guarantees, emojis or symbols.",
+    why: "Many buyers never reach the description, so the bullets are where they decide whether to add to basket. Lead with what's included, then the benefits, each backed up with a fact from the pack.",
   },
   {
     id: "description",
     icon: "📝",
     title: "Description",
-    position: "Below the fold, longer prose",
+    position: "Further down the page, below the bullets.",
     job: "conversion",
-    what: "A longer block of text that expands on what the bullets summarise. Allows limited HTML formatting (paragraphs, line breaks, bold) for visual structure.",
-    why: "Catches the considered buyer who wants more context before committing. Also adds keyword surface area for the search index, even though it carries less weight than the title.",
+    what: "A longer block of plain text that expands on the bullets. Amazon no longer supports HTML here and may run your lines together, so write short sentences with a label at the start of each idea.",
+    why: "It catches the careful buyer who wants more detail before buying. Amazon reads it too, so it's a good home for secondary keywords.",
   },
   {
     id: "aplus",
     icon: "🎨",
     title: "A+ Content",
-    position: "Below the description, image-driven modules",
+    position: "Further down the page, in its own section (brand owners only).",
     job: "conversion",
-    what: "A visual content section replacing the plain description for sellers with Brand Registry. Image-led modules, comparison charts, brand story.",
-    why: "Locked behind Brand Registry, which we unlock in Module 6. For Module 4, the description does this job. Once you trademark your brand, you upgrade.",
+    what: "An image-led section with modules, comparison charts and a brand story. It's free, but only for listings under a brand registered in Amazon Brand Registry.",
+    why: "Richer images and a brand story help shoppers trust what they're buying. But a listing created under 'Generic' can never get A+: it can't be moved to your brand later, so if you launch your own brand (Module 6), you create a new listing, and the reviews don't carry over.",
   },
   {
     id: "price",
     icon: "💷",
     title: "Price & Offer",
-    position: "Right rail, under the buy box",
+    position: "Phone: under the photos, above the Add to Basket button. Computer: in the box with the Add to Basket button.",
     job: "click",
-    what: "The current selling price, any strike-through reference price, Prime badge, and stock status. Set in Seller Central separately from the listing itself.",
-    why: "Price legibility is part of the click decision. A clear, single price beats a crossed-out price with confusing discount maths. The Prime badge here is what unlocks the badge halo from Module 1.",
+    what: "Your selling price, delivery promise, Prime badge and stock status: the featured offer (the Buy Box) that shoppers buy from. You set your price as part of creating the listing and can change it any time from Manage All Inventory.",
+    why: "Price is part of the click decision. A clear, single price is easier to trust than a crossed-out price with confusing discount maths. The Prime badge shows here once your FBA stock is received (Module 1).",
   },
   {
     id: "reviews",
     icon: "⭐",
     title: "Reviews & Star Rating",
-    position: "Under the title, accumulates over time",
-    job: "click",
-    what: "Customer-generated ratings and written reviews. You do not control these directly but they are the single biggest conversion lever past launch.",
-    why: "A four-star rating with 200 reviews outsells a five-star rating with 8 reviews on the same keyword almost every time. Review count signals legitimacy; the star average signals quality. Both matter.",
+    position: "The star rating sits just under the title. Written reviews are near the bottom of the page.",
+    job: "conversion",
+    what: "Customer ratings and written reviews. You can't control them directly, and you must never pay for or ask for positive ones (Module 7 covers the rules).",
+    why: "Shoppers look at both the number of reviews and the star average before they buy: lots of reviews show the product is real and popular, the average shows quality. Your star rating also shows in search results, so good reviews help the click as well.",
   },
   {
     id: "bsr",
     icon: "📊",
     title: "Best Seller Rank",
-    position: "In the 'Product information' section",
+    position: "In the product information section, further down the page.",
     job: "visibility",
-    what: "Amazon's rank of how well this listing sells inside its main category. Lower number is better. A BSR under 20,000 in a major category usually means a few hundred units per month.",
-    why: "BSR is not something you set; it is something you measure. We use it across Module 3 to validate demand and across Module 4 to gauge whether the listing is gaining traction once live.",
+    what: "Amazon's rank of how well this product sells in its main category. A lower number is better. It's a result of your sales, not something you write.",
+    why: "There is no fixed rule for how many sales a BSR means: it changes by category and by season. Use the monthly sales estimate in Helium 10 X-Ray (Module 3 Lesson 4) instead of guessing. Once your listing is live and in stock, BSR is one simple way to see whether it is starting to sell.",
   },
 ];
 
 const JOB_META = {
-  visibility: { label: "Visibility", color: "text-violet-700 bg-violet-50" },
-  click: { label: "Click", color: "text-blue-700 bg-blue-50" },
-  conversion: { label: "Conversion", color: "text-emerald-700 bg-emerald-50" },
+  visibility: { label: "Visibility (get found)", color: "text-violet-800 bg-violet-50 ring-1 ring-violet-200" },
+  click: { label: "Click (get clicked)", color: "text-blue-800 bg-blue-50 ring-1 ring-blue-200" },
+  conversion: { label: "Conversion (get bought)", color: "text-emerald-800 bg-emerald-50 ring-1 ring-emerald-200" },
 } as const;
+
+// Text sizes follow the reader's "Aa" text-size choice inside lessons.
+const T = {
+  eyebrow: "text-[length:calc(0.75rem*var(--lesson-scale,1))]",
+  intro: "text-[length:calc(0.875rem*var(--lesson-scale,1))]",
+  tile: "text-[length:calc(0.875rem*var(--lesson-scale,1))]",
+  selected: "text-[length:calc(0.75rem*var(--lesson-scale,1))]",
+  heading: "text-[length:calc(1.25rem*var(--lesson-scale,1))]",
+  position: "text-[length:calc(0.8125rem*var(--lesson-scale,1))]",
+  body: "text-[length:calc(0.9375rem*var(--lesson-scale,1))]",
+};
 
 export function ListingAnatomy() {
   const [activeId, setActiveId] = useState<string>(PARTS[0].id);
   const active = PARTS.find((p) => p.id === activeId) ?? PARTS[0];
+  const detailId = useId();
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-blue-50/30 p-5 md:p-6">
-      <div className="flex items-center justify-between mb-1">
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          🧱 Anatomy of an Amazon Listing
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <p className={`font-mono ${T.eyebrow} tracking-[0.14em] uppercase text-ink-subtle`}>
+          <span aria-hidden="true">🧱 </span>Anatomy of an Amazon Listing
         </p>
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          {PARTS.length} parts · 3 jobs
+        <p className={`font-mono ${T.eyebrow} tracking-[0.14em] uppercase text-ink-subtle`}>
+          {PARTS.length} parts, 3 jobs
         </p>
       </div>
-      <p className="text-[0.85rem] text-ink-muted mb-5">
-        Every Amazon listing is made of these eight parts. Each one does one of
-        three jobs: getting found (visibility), getting clicked (click), or
-        getting bought (conversion). Tap any part to see what it does.
+      <p className={`${T.intro} text-ink-muted mb-5`}>
+        Every Amazon listing is made of these {PARTS.length} parts. Each one does
+        one of three jobs: getting found (visibility), getting clicked (click) or
+        getting bought (conversion). Positions differ a little between the Amazon
+        app, a phone browser and a computer. Tap any part to see what it does.
       </p>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
+      <div role="group" aria-label="Parts of a listing" className="grid grid-cols-2 md:grid-cols-3 gap-2 mb-5">
         {PARTS.map((p) => {
           const isActive = activeId === p.id;
           return (
@@ -121,56 +143,67 @@ export function ListingAnatomy() {
               key={p.id}
               type="button"
               onClick={() => setActiveId(p.id)}
-              className={`text-left rounded-xl border-2 px-3 py-3 transition-all duration-150 ${
+              aria-pressed={isActive}
+              aria-controls={detailId}
+              className={`min-h-[44px] text-left rounded-xl border-2 px-3 py-3 transition-colors duration-150 ${
                 isActive
-                  ? "border-blue-400 bg-blue-50 ring-2 ring-blue-200"
+                  ? "border-blue-700 bg-blue-50 ring-2 ring-blue-200"
                   : "border-line bg-surface hover:border-ink/30"
               }`}
             >
-              <span className="text-xl leading-none">{p.icon}</span>
-              <p
-                className={`font-display font-semibold text-[0.85rem] leading-tight mt-1 ${
+              <span className="flex items-start justify-between gap-2">
+                <span aria-hidden="true" className="text-xl leading-none">
+                  {p.icon}
+                </span>
+                {isActive && (
+                  <span aria-hidden="true" className={`font-semibold ${T.selected} text-blue-800`}>
+                    ✓ Selected
+                  </span>
+                )}
+              </span>
+              <span
+                className={`block font-display font-semibold ${T.tile} leading-tight mt-1 ${
                   isActive ? "text-blue-900" : "text-ink"
                 }`}
               >
                 {p.title}
-              </p>
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border-2 border-blue-300 bg-white p-5 md:p-6">
+      <div id={detailId} aria-live="polite" className="rounded-2xl border-2 border-blue-300 bg-white p-5 md:p-6">
         <div className="flex items-start gap-3 mb-4 pb-4 border-b border-line">
-          <span className="text-4xl leading-none flex-shrink-0">
+          <span aria-hidden="true" className="text-4xl leading-none flex-shrink-0">
             {active.icon}
           </span>
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-2">
-              <h4 className="font-display text-xl font-bold text-ink leading-tight">
+              <h4 className={`font-display ${T.heading} font-bold text-ink leading-tight`}>
                 {active.title}
               </h4>
               <span
-                className={`inline-flex h-5 px-2 items-center rounded-full font-mono text-[0.55rem] font-semibold tracking-[0.1em] uppercase ${JOB_META[active.job].color}`}
+                className={`inline-flex min-h-6 px-2 py-0.5 items-center rounded-full font-mono ${T.eyebrow} font-semibold tracking-[0.06em] uppercase ${JOB_META[active.job].color}`}
               >
                 {JOB_META[active.job].label}
               </span>
             </div>
-            <p className="text-[0.78rem] text-ink-subtle italic mt-1">
+            <p className={`${T.position} text-ink-subtle italic mt-1`}>
               {active.position}
             </p>
           </div>
         </div>
 
-        <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-blue-700 mb-1.5">
+        <p className={`font-mono ${T.eyebrow} tracking-[0.12em] uppercase text-blue-700 mb-1.5`}>
           What it is
         </p>
-        <p className="text-[0.92rem] text-ink leading-relaxed">{active.what}</p>
+        <p className={`${T.body} text-ink leading-relaxed`}>{active.what}</p>
 
-        <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-blue-700 mt-4 mb-1.5">
+        <p className={`font-mono ${T.eyebrow} tracking-[0.12em] uppercase text-blue-700 mt-4 mb-1.5`}>
           Why it matters
         </p>
-        <p className="text-[0.92rem] text-ink leading-relaxed">{active.why}</p>
+        <p className={`${T.body} text-ink leading-relaxed`}>{active.why}</p>
       </div>
     </div>
   );

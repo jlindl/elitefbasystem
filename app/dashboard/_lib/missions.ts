@@ -3,6 +3,7 @@
 // and XP. Shared by server and client - keep it
 // free of server-only imports.
 
+import { FACTS, amazonFees } from "./facts";
 import { LISTING_BUILDER, PRODUCT_HUNTER, maxQuizXp, quizPoints, sanitizeAnswers, type Exercise, type ProductCard, type QuizAnswers } from "./mission-quizzes";
 
 export const MODULE_IDS = {
@@ -17,7 +18,7 @@ export const MODULE_IDS = {
 /* Step definitions                                                   */
 /* ------------------------------------------------------------------ */
 
-type Base = { id: string; title: string; prompt: string; xp: number; tip?: string };
+type Base = { id: string; title: string; prompt: string; xp: number; tip?: string; tipLink?: { label: string; href: string } };
 
 export type ChecklistStep = Base & {
   type: "checklist";
@@ -76,6 +77,21 @@ export type Mission = {
   steps: Step[];
 };
 
+/* ------------------------------------------------------------------ */
+/* Numbers Game presets: Amazon's real fees, VAT included              */
+/* ------------------------------------------------------------------ */
+
+const money = (n: number) => (n < 1 ? `${Math.round(n * 100)}p` : `£${n.toFixed(2)}`);
+
+// Example with made-up prices: dog dental chews, Pet Supplies (15% referral), Professional
+// plan, seller not VAT-registered. The 3-pack (about 550 g, £20.99) pays the standard small
+// parcel fee; the 2-pack (about 380 g, under £20) gets the Low-Price FBA rate.
+const FEES_3 = amazonFees({ price: 20.99, referralRate: 0.15, fbaFee: FACTS.fees.fba.smallParcel900g });
+const FEES_2 = amazonFees({ price: 13.99, referralRate: 0.15, fbaFee: FACTS.fees.fba.lowPriceSmallParcel400g });
+
+const feeNote = (f: ReturnType<typeof amazonFees>, weight: string, fbaLabel: string) =>
+  `Amazon's fees (Pet Supplies, ${weight}, Professional plan): referral fee (15%) ${money(f.referral)}, ${fbaLabel} ${money(f.fbaFee)}, fuel and digital services surcharges (2% each) ${money(f.surcharges)}, and VAT on Amazon's fees (you're not VAT-registered yet) ${money(f.vat)}: ${money(f.total)} in all.`;
+
 export const MISSIONS: Mission[] = [
   {
     id: "numbers-game",
@@ -83,7 +99,7 @@ export const MISSIONS: Mission[] = [
     moduleNumber: 1,
     title: "The Numbers Game",
     tagline: "Pick a winner, then run the numbers.",
-    why: "Every decision in this system starts with the maths. Now you've seen why a 3-pack can clear the floor when a 2-pack can't.",
+    why: "Every decision in this system starts with the maths. Now you've seen how Amazon's real fees, VAT included, decide whether a bundle clears the floor, and why buying at wholesale prices matters.",
     estimate: "5 min",
     badge: { name: "Numbers Person", emoji: "🧮" },
     bonus: 30,
@@ -117,7 +133,7 @@ export const MISSIONS: Mission[] = [
           },
         ],
         answer: 1,
-        why: "Dog chews get used up and rebought, so three bags is obvious value. And at £7.99 on Amazon vs £2.50 in the shop, the price gap is 3.2x - right in the 2.5x-4x sweet spot.",
+        why: "Dog chews get used up and rebought, so three bags is obvious value. And at £7.99 on Amazon against £2.50 in the shop, the price gap is 3.2x: inside the course's rule of thumb of 2.5x to 4x.",
         wrongWhy: "The kettle sells, but nobody buys three kettles - it's a one-off purchase. It's also bulky, and size tier is fee tier. Try the other one.",
         xp: 20,
       },
@@ -131,8 +147,8 @@ export const MISSIONS: Mission[] = [
           { value: "3-pack", label: "3-pack", emoji: "🥉" },
         ],
         reactions: {
-          "2-pack": "Let's see if it pays. Next you'll run the numbers - watch the margin.",
-          "3-pack": "Good instinct. 3-packs usually beat 2-packs because the value gap with the single is bigger.",
+          "2-pack": "Let's see if it pays. Next you'll run the numbers: watch the margin.",
+          "3-pack": "Good instinct. 3-packs often work well for cheap everyday items because the saving is easy to see; for bulky or pricier items, test a 2-pack too.",
         },
         xp: 10,
       },
@@ -140,22 +156,23 @@ export const MISSIONS: Mission[] = [
         id: "numbers",
         type: "calculator",
         title: "Run the numbers",
-        prompt: "We've filled in the numbers for your bundle. Drag the price and see what happens to your profit.",
-        tip: "Fees here are an estimate. On a real product you'd get them from Amazon's free FBA revenue calculator.",
+        prompt: "We've filled in the numbers for your bundle, with Amazon's real fees. Drag the price and see what happens to your profit.",
+        tip: "Fees here are an estimate on Amazon UK's non-peak rates (a small peak fee is added from mid-October to mid-January). On a real product, check them in Amazon's free Revenue Calculator. Not VAT-registered? Add 20% to Amazon's fees: you pay VAT on them and can't claim it back.",
+        tipLink: { label: "Open Amazon's FBA Revenue Calculator", href: "https://sell.amazon.co.uk/learn/fba-revenue-calculator" },
         presets: {
           from: "bundle",
           byValue: {
             "3-pack": {
               price: 20.99,
               cost: 8,
-              fees: 6.15,
-              note: "Price: 3 × £7.99 = £23.97, minus about 12% multipack discount. Cost: 3 bags × £2.50 + £0.50 packaging. Fees: 15% referral + FBA fulfilment (estimate).",
+              fees: FEES_3.total,
+              note: `Example with made-up prices. Price: 3 × £7.99 is £23.97, minus about a 12% multipack discount. Cost: 3 bags at £2.50 plus 50p packaging. ${feeNote(FEES_3, "small parcel of about 550 g", "FBA fee")}`,
             },
             "2-pack": {
               price: 13.99,
               cost: 5.5,
-              fees: 4.9,
-              note: "Price: 2 × £7.99 = £15.98, minus about 12% multipack discount. Cost: 2 bags × £2.50 + £0.50 packaging. Fees: 15% referral + FBA fulfilment (estimate).",
+              fees: FEES_2.total,
+              note: `Example with made-up prices. Price: 2 × £7.99 is £15.98, minus about a 12% multipack discount. Cost: 2 bags at £2.50 plus 50p packaging. ${feeNote(FEES_2, "small parcel of about 380 g", "Low-Price FBA fee (it's under £20 and under 400 g)")}`,
             },
           },
         },
@@ -188,12 +205,12 @@ export const MISSIONS: Mission[] = [
         title: "Pre-flight check",
         prompt: "Tap each one you've got ready. Details must match exactly across all of them.",
         items: [
-          { id: "id", label: "Government-issued photo ID" },
-          { id: "bank", label: "UK business or personal bank account" },
-          { id: "card", label: "Chargeable debit or credit card" },
-          { id: "address", label: "Verifiable address" },
-          { id: "tax", label: "Tax information" },
-          { id: "phone", label: "Mobile phone with SMS" },
+          { id: "id", label: "Government-issued photo ID (your original, both sides)" },
+          { id: "bank", label: "UK business or personal bank account, with a statement from the last 180 days" },
+          { id: "card", label: "Credit or debit card in your name (not prepaid)" },
+          { id: "address", label: "Proof of address: a bank statement or utility bill in your name" },
+          { id: "tax", label: "National Insurance number (or company number), plus any VAT number" },
+          { id: "phone", label: "Mobile phone for two-step verification" },
           { id: "email", label: "Dedicated business email" },
         ],
         xp: 30,
@@ -207,6 +224,10 @@ export const MISSIONS: Mission[] = [
           { value: "individual", label: "Individual", emoji: "🌱" },
           { value: "professional", label: "Professional", emoji: "🚀" },
         ],
+        reactions: {
+          individual: "Fine while you learn: no monthly fee, but 75p (plus VAT) for every item sold. The course switches to Professional at the end of Module 4, before your first shipment.",
+          professional: "Good. You'll need it for ads and Amazon's new-seller credits, and Amazon only starts charging the £25 a month (plus VAT) once your account is verified.",
+        },
         tip: "Module 2, Lesson 2 compares them side by side.",
         xp: 10,
       },
@@ -217,14 +238,14 @@ export const MISSIONS: Mission[] = [
         prompt: "Where's your account up to? Come back and move it on as it progresses.",
         options: [
           { value: "submitted", label: "Registration submitted", emoji: "📨" },
-          { value: "booked", label: "Verification call booked", emoji: "📅" },
-          { value: "verified", label: "Verification call done", emoji: "🎥" },
+          { value: "booked", label: "Video call booked (if Amazon asks)", emoji: "📅" },
+          { value: "verified", label: "Identity check done", emoji: "🎥" },
           { value: "approved", label: "Approved and live", emoji: "✅" },
         ],
         completeOn: ["approved"],
         reactions: {
-          submitted: "Saved. Amazon usually comes back with a verification call next - tap back in when it's booked.",
-          booked: "Saved. Re-read 'The Video Call, Step by Step' the night before.",
+          submitted: "Saved. Amazon checks your ID and selfie next, and some sellers are also asked for a short video call. Tap back in when there's news.",
+          booked: "Saved. The night before, re-read the video call part of Module 2, Lesson 4, and have your original ID and a recent bank statement ready. Join using the link in Amazon's email.",
           verified: "Nearly there. Tap back in the moment approval lands.",
           approved: "You're live. 🎉",
         },
@@ -236,8 +257,8 @@ export const MISSIONS: Mission[] = [
         title: "Day-one setup",
         prompt: "The three critical tasks to do on day one.",
         items: [
-          { id: "2fa", label: "Enable two-step verification" },
-          { id: "tax", label: "Complete the UK tax interview" },
+          { id: "2fa", label: "Switch two-step verification to an authenticator app" },
+          { id: "tax", label: "Complete the tax interview" },
           { id: "bank", label: "Verify the deposit bank account" },
         ],
         xp: 30,
@@ -289,13 +310,13 @@ export const MISSIONS: Mission[] = [
         prompt: "30 minutes if everything's ready, 3 hours if you're missing tape.",
         items: [
           { id: "bags", label: "Clear polybags sized to your bundle" },
-          { id: "fnsku", label: "FNSKU labels - one per unit" },
+          { id: "fnsku", label: "FNSKU labels, one per unit (print them before you bag)" },
           { id: "warn", label: "Suffocation warning on every bag" },
-          { id: "dns", label: "Do Not Separate labels (multi-unit bundles)" },
-          { id: "box", label: "Cardboard outer box + strong tape" },
-          { id: "fill", label: "Void fill - kraft paper or air pillows" },
+          { id: "dns", label: "Sold as set labels (any bag with more than one item)" },
+          { id: "box", label: "Cardboard outer box and strong tape" },
+          { id: "fill", label: "Void fill: kraft paper or air pillows (no packing peanuts)" },
           { id: "scale", label: "Scale and tape measure" },
-          { id: "printer", label: "Printer and adhesive label paper" },
+          { id: "printer", label: "Laser or thermal printer and label sheets (not inkjet)" },
         ],
         xp: 20,
       },
@@ -305,12 +326,16 @@ export const MISSIONS: Mission[] = [
         title: "Prep and pack",
         prompt: "Amazon enforces these. Check every one.",
         items: [
-          { id: "bagged", label: "Every unit polybagged and sealed" },
-          { id: "labelled", label: "FNSKU label on every unit" },
-          { id: "edge", label: "No box edge over 63.5 cm" },
-          { id: "weight", label: "Box weighs 23 kg or less" },
-          { id: "heavy", label: "Heavy Package label if over 15 kg (or not needed)" },
-          { id: "rattle", label: "Packed snug - no rattle" },
+          { id: "bagged", label: "Every unit polybagged and completely sealed (a fold isn't a seal)" },
+          { id: "labelled", label: "FNSKU label on every unit, on a flat side outside the bag" },
+          { id: "inner", label: "Barcodes on the items inside are covered or face inwards" },
+          { id: "set", label: "Sold as set label on every multi-unit bag" },
+          { id: "expiry", label: "Expiry date on each bag and the box (if it has one)" },
+          { id: "edge", label: `No box edge over ${FACTS.box.maxSideCm} cm` },
+          { id: "weight", label: `Box weighs ${FACTS.box.maxKg} kg or less` },
+          { id: "heavy", label: `Heavy Package labels on the top and all four sides if ${FACTS.box.heavyLabelFromKg} kg or more (or not needed)` },
+          { id: "rattle", label: "Packed snug, with no rattle" },
+          { id: "contents", label: "Box contents entered in Send to Amazon" },
         ],
         xp: 30,
       },
@@ -323,15 +348,17 @@ export const MISSIONS: Mission[] = [
         options: [
           { value: "transit", label: "In transit", emoji: "🚚" },
           { value: "delivered", label: "Delivered to Amazon", emoji: "🏭" },
+          { value: "checked-in", label: "Checked-in", emoji: "🏷️" },
           { value: "receiving", label: "Receiving", emoji: "📥" },
-          { value: "closed", label: "Closed - all units received", emoji: "✅" },
+          { value: "closed", label: "Closed", emoji: "✅" },
         ],
         completeOn: ["receiving", "closed"],
         reactions: {
           transit: "On its way. Check back in a couple of days.",
-          delivered: "Delivered. Receiving usually starts shortly after.",
-          receiving: "Amazon is scanning your units in. You're nearly live.",
-          closed: "Every unit received. 🎉",
+          delivered: "Delivered. Check-in and receiving usually start within a few days.",
+          "checked-in": "At Amazon's dock, waiting to be unloaded. Receiving comes next.",
+          receiving: "Amazon is scanning your units in, and each one becomes sellable as it's scanned, so your listing can go live now. Full receiving can take up to about 18 days.",
+          closed: "Amazon has finished counting. Compare the units you sent with the units received, and use the shipment's reconcile option for any that are missing.",
         },
         xp: 40,
       },
@@ -397,7 +424,8 @@ export function sanitize(step: Step, raw: StepData): StepData {
 /* Auto-checks                                                        */
 /* ------------------------------------------------------------------ */
 
-export const FLOOR = { net: 5, margin: 0.3 };
+/** The floor rule: at least £5 net AND at least a 30% margin, at the same time. */
+export const FLOOR = FACTS.floor;
 
 export function profitOf(d: StepData) {
   const price = num(d.price);
@@ -411,18 +439,36 @@ export function profitOf(d: StepData) {
 
 const gbp = (n: number) => n.toLocaleString("en-GB", { style: "currency", currency: "GBP" });
 
+/** Which part of the floor a result misses, in words. */
+export function floorMisses(p: { net: number; margin: number }) {
+  const net = p.net < FLOOR.net;
+  const margin = p.margin < FLOOR.margin;
+  if (net && margin) return `both floors (£${FLOOR.net} net and a ${FLOOR.margin * 100}% margin)`;
+  if (net) return `the £${FLOOR.net} net floor`;
+  if (margin) return `the ${FLOOR.margin * 100}% margin floor`;
+  return null;
+}
+
 /** Coach feedback on the Module 1 'make the call' step, based on their numbers. */
 export function verdictReaction(choice: unknown, numbers: StepData | undefined) {
   const p = profitOf(numbers ?? {});
   if (!choice || !p) return null;
+  const pct = `${(p.margin * 100).toFixed(0)}%`;
   if (p.clears) {
     if (choice === "build")
-      return { tone: "good" as const, text: `Agreed - ${gbp(p.net)} net at ${(p.margin * 100).toFixed(0)}% clears the floor. Aim well above it before you source.` };
-    return { tone: "accent" as const, text: "It does clear the floor - but being cautious isn't wrong. Check demand and competition before you commit." };
+      return { tone: "good" as const, text: `Agreed: at ${gbp(p.net)} net and a margin of ${pct}, it clears the floor. Aim well above it before you source.` };
+    return { tone: "accent" as const, text: "It does clear the floor, but being cautious isn't wrong. Check demand and competition before you commit." };
   }
+  const misses = floorMisses(p);
   if (choice === "build")
-    return { tone: "warn" as const, text: `Careful. ${gbp(p.net)} net and ${(p.margin * 100).toFixed(0)}% margin is under the floor (${gbp(FLOOR.net)} and ${FLOOR.margin * 100}%). One fee change and it's underwater.` };
-  return { tone: "good" as const, text: "Exactly right. Spotting a bundle that doesn't work - before you spend a penny - is the whole skill." };
+    return {
+      tone: "warn" as const,
+      text: `Careful. At ${gbp(p.net)} net and a margin of ${pct}, it misses ${misses}. Thin margins disappear fast once returns, fee rises or a price war arrive.`,
+    };
+  return {
+    tone: "good" as const,
+    text: `Exactly right. Spotting a bundle that doesn't work, before you spend a penny, is the whole skill. At these prices it misses ${misses}. That's why we move to wholesale: once your cost per item drops, the same bundle can clear the floor.`,
+  };
 }
 
 const SHIPMENT_ID = /^FBA[0-9A-Z]{6,}$/;

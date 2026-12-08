@@ -1,6 +1,6 @@
 // Duolingo-style quiz rounds for the Product Hunter and Listing Builder
 // missions. Every answer and explanation comes from Modules 3 and 4. Brands and
-// products are made up.
+// products are made up (names checked against Companies House, November 2026).
 
 export type ProductCard = {
   kind: "product";
@@ -69,7 +69,7 @@ export const PRODUCT_HUNTER: Exercise[] = [
       {
         kind: "product",
         emoji: "🪥",
-        name: "FreshMint whitening toothpaste",
+        name: "Mintwick whitening toothpaste",
         facts: [
           { label: "Shop price", value: "£1.20" },
           { label: "Amazon price", value: "£3.50" },
@@ -99,7 +99,7 @@ export const PRODUCT_HUNTER: Exercise[] = [
       { kind: "product", emoji: "🍫", name: "Listing B", facts: [{ label: "Sales rank", value: "#146,000 Grocery" }, { label: "Reviews", value: "590" }] },
     ],
     answer: 0,
-    why: "Lower rank = more sales. Under 20,000 in a broad category moves units every day. Over 100,000 is too slow - storage and restock costs will eat the bundle.",
+    why: "A lower rank means more sales, but it's a rank, not a sales count. As a rule of thumb, under 20,000 in the main category is worth a closer look; over 100,000 is too slow for a bundle.",
   },
   {
     id: "ph-price",
@@ -110,7 +110,7 @@ export const PRODUCT_HUNTER: Exercise[] = [
       { kind: "product", emoji: "🕯️", name: "Tea lights 50-pack", facts: [{ label: "You pay in the shop", value: "£3.00" }, { label: "Sells on Amazon for", value: "£2.89" }] },
     ],
     answer: 0,
-    why: "The sweet spot is Amazon at 2.5x-4x your shop cost (£7.99 is 3.2x). If Amazon is at or below what you pay, you're too late - someone is already racing the price down.",
+    why: "The course's rule of thumb: Amazon at 2.5x to 4x your shop cost (£7.99 is 3.2x). If Amazon is at or below what you pay, you're too late: someone is already racing the price down.",
   },
   {
     id: "ph-reviews",
@@ -126,32 +126,29 @@ export const PRODUCT_HUNTER: Exercise[] = [
   {
     id: "ph-multipack",
     kind: "pick",
-    prompt: "You search 'BRAND PRODUCT 3-pack'. Which result is the opportunity?",
-    options: [
-      { kind: "product", emoji: "📦", name: "Existing 3-pack A", facts: [{ label: "Reviews", value: "2,300" }, { label: "Sellers", value: "9" }, { label: "Photos", value: "Professional" }] },
-      { kind: "product", emoji: "📦", name: "Existing 3-pack B", facts: [{ label: "Reviews", value: "14" }, { label: "Sellers", value: "1" }, { label: "Photos", value: "Blurry, one image" }] },
-    ],
+    prompt: "You plan a 3-pack, then find the exact same 3-pack already on Amazon. It's weak: 14 reviews and one blurry photo. What now?",
+    options: [t("Make your own 3-pack listing with better photos"), t("Sell on that listing, or change your pack")],
     answer: 1,
-    why: "Gate 2. A weak existing bundle is your opening - you can out-list it. An entrenched 3-pack with 500+ reviews and lots of sellers means pick a different product.",
+    why: "Gate 2. If an identical pack already exists (same item, same count), even a weak one, you must sell on that listing, not create a copy. A different pack size or a genuinely different pairing is a new product. Also check the single's page for pack-size options: Amazon now creates virtual multipacks.",
   },
   {
     id: "ph-brand",
     kind: "pick",
     prompt: "Which brand is safer to bundle?",
     options: [
-      { kind: "product", emoji: "📺", name: "GlobalCare shampoo", facts: [{ label: "Brand", value: "Household TV brand" }, { label: "On Amazon", value: "Sells direct, own Brand Store, runs ads" }] },
-      { kind: "product", emoji: "🌿", name: "Hebridean Soap Co. hand wash", facts: [{ label: "Brand", value: "Small regional brand" }, { label: "On Amazon", value: "A few third-party sellers" }] },
+      { kind: "product", emoji: "📺", name: "Lustrava shampoo", facts: [{ label: "Brand", value: "Household TV brand" }, { label: "On Amazon", value: "Sells direct, own Brand Store, runs ads" }] },
+      { kind: "product", emoji: "🌿", name: "Kelpie Bay Soap Co. hand wash", facts: [{ label: "Brand", value: "Small regional brand" }, { label: "On Amazon", value: "A few third-party sellers" }] },
     ],
     answer: 1,
-    why: "Gate 3 - the big brand trap. Household giants sell to Amazon at the lowest wholesale price, own the Buy Box and run ads on every search. Smaller brands leave room for you.",
+    why: "Gate 3, the big brand trap. Household giants sell to Amazon at the lowest wholesale price, usually win the featured offer (the Buy Box) and run ads on every search. Smaller brands leave room for you.",
   },
   {
     id: "ph-pack",
     kind: "pick",
-    prompt: "Which bundle usually sells better?",
+    prompt: "For a cheap everyday item like toothpaste, which pack would you test first?",
     options: [t("2-pack", "Two tubes"), t("3-pack", "Three tubes")],
     answer: 1,
-    why: "3-packs beat 2-packs - the gap with the single unit is bigger, so it feels like an obvious deal.",
+    why: "3-packs often work well for cheap everyday items because the saving is easy to see. For bulky or pricier items, test a 2-pack too.",
   },
   {
     id: "ph-pair",
@@ -159,7 +156,7 @@ export const PRODUCT_HUNTER: Exercise[] = [
     prompt: "Which pair makes a better bundle?",
     options: [t("Shampoo + matching conditioner"), t("Shampoo + body wash")],
     answer: 0,
-    why: "The second item should solve the same problem. Shampoo and conditioner are both hair care - shampoo and body wash means two problems the buyer may not have this month.",
+    why: "The second item should solve the same problem. Shampoo and conditioner are both hair care; shampoo and body wash means two problems the buyer may not have this month.",
   },
   {
     id: "ph-signals",
@@ -168,10 +165,10 @@ export const PRODUCT_HUNTER: Exercise[] = [
     good: "Green light",
     bad: "Red light",
     items: [
-      { card: t("3 sellers on the single-unit listing"), good: true, why: "1-5 sellers is fine - you're building your own bundle listing, not joining their fight." },
-      { card: t("Amazon price is below your shop price"), good: false, why: "You're too late - someone is already racing the price down." },
-      { card: t("£6.20 net profit at 34% margin"), good: true, why: "Clears the floor: £5 net and 30% margin." },
-      { card: t("£3.90 net profit at 22% margin"), good: false, why: "Under the floor. One fee change or a Q4 storage cycle wipes it out." },
+      { card: t("3 sellers on the single-unit listing"), good: true, why: "1 to 5 sellers is fine: you're building your own bundle listing, not joining their fight." },
+      { card: t("Amazon price is below your shop price"), good: false, why: "You're too late: someone is already racing the price down." },
+      { card: t("£6.20 net profit at 34% margin"), good: true, why: "Clears the floor: at least £5 net and a 30% margin, both at once." },
+      { card: t("£3.90 net profit at 22% margin"), good: false, why: "Under the floor. A fee rise, a few returns or a price war would wipe it out." },
       { card: t("Bulky, oddly shaped packaging"), good: false, why: "Size tier is fee tier. Design bundles to be flat and tight." },
     ],
   },
@@ -181,7 +178,7 @@ export const PRODUCT_HUNTER: Exercise[] = [
     prompt: "The single sells for £6.00. What's a sensible starting price for your 3-pack?",
     options: [t("£18.99"), t("£15.99"), t("£12.99")],
     answer: 1,
-    why: "Single price × units, minus 10-15%: £18.00 minus 10-15% is £15.30-£16.20. £18.99 is dearer than three singles; £12.99 gives margin away.",
+    why: "Single price × units, minus 10 to 15%: £18.00 minus 10 to 15% is £15.30 to £16.20. £18.99 is dearer than three singles; £12.99 gives margin away.",
   },
   {
     id: "ph-boss",
@@ -191,10 +188,10 @@ export const PRODUCT_HUNTER: Exercise[] = [
       t("Sales rank #6,400 in Beauty"),
       t("3 sellers on the single"),
       t("Amazon price is 3x your shop cost"),
-      t("An existing 3-pack with 1,200 reviews"),
+      t("The same 3-pack already exists, with 1,200 reviews"),
     ],
     answer: 3,
-    why: "Everything else is a green light, but an entrenched 3-pack with 500+ reviews means your bundle starts invisible. Move on to the next product.",
+    why: "Everything else is a green light. But that exact 3-pack already exists, so you'd have to sell on its listing rather than make your own, and with 1,200 reviews it's well established. Move on to the next product.",
   },
 ];
 
@@ -211,11 +208,11 @@ export const LISTING_BUILDER: Exercise[] = [
     prompt: "Which title would you publish?",
     context: `Product: ${PRODUCT}. Main keyword: "hand cream".`,
     options: [
-      t("Hand Cream 3 Pack - Intensive Moisturising Hand Cream for Very Dry Hands, Non-Greasy, 3 x 75ml Tubes"),
+      t("Hand Cream 3 Pack for Very Dry Hands, Non-Greasy, 3 x 75ml Tubes"),
       t("Experience Luxury: Discover Our Revolutionary, Unparalleled Moisturising Formula for Your Hands"),
     ],
     answer: 0,
-    why: "Keyword first, pack size clear, no AI filler. 'Experience', 'discover', 'revolutionary' and 'unparalleled' are words to strip out every time.",
+    why: "Keyword first, pack size clear, no AI filler: 'experience', 'discover', 'revolutionary' and 'unparalleled' are words to strip out every time. Amazon titles must also be 75 characters or fewer, including spaces, so put extras like 'shea butter, fragrance-free' in Item Highlights.",
   },
   {
     id: "lb-title-front",
@@ -224,10 +221,10 @@ export const LISTING_BUILDER: Exercise[] = [
     context: 'Main keyword: "hand cream gift set".',
     options: [
       t("Gift for Her Mum Birthday Christmas Stocking Filler Pamper Treat with Hand Cream Gift Set"),
-      t("Hand Cream Gift Set 3 Pack - Moisturising Hand Cream Gift for Women, 3 x 75ml"),
+      t("Hand Cream Gift Set for Women, 3 x 75ml Moisturising Tubes"),
     ],
     answer: 1,
-    why: "The title is for the algorithm. Front-load your main keyword - burying it at the end throws away the most valuable spot.",
+    why: "Front-load your main keyword: burying it at the end throws away the most valuable spot. And keep the title to 75 characters or fewer, or Amazon may rewrite it for you.",
   },
   {
     id: "lb-bullet-filler",
@@ -240,27 +237,27 @@ export const LISTING_BUILDER: Exercise[] = [
       t("TRAVEL-SIZE - 75ml tubes go straight into your cabin bag"),
     ],
     answer: 2,
-    why: "Bullets are for the scanner - one clear benefit each. That one says nothing and is full of AI filler.",
+    why: "Bullets are for the scanner: one clear benefit each. That one says nothing and is full of AI filler.",
   },
   {
     id: "lb-bullet-claim",
     kind: "spot",
-    prompt: "AI drafted these. One makes a claim that isn't on the packaging. Tap it.",
+    prompt: "AI drafted these. One makes a claim you can't back up from the packaging. Tap it.",
     context: "Packaging says: shea butter, glycerin, fragrance-free, 75ml.",
     items: [
       t("SHEA BUTTER + GLYCERIN - rich moisture for very dry hands"),
-      t("FRAGRANCE-FREE - gentle enough for sensitive skin"),
+      t("FRAGRANCE-FREE - no added perfume"),
       t("CLINICALLY PROVEN to reverse skin ageing by 10 years"),
-      t("75ML TUBES - lasts weeks of daily use"),
+      t("75ML TUBES - one for your bag, desk and bedside"),
     ],
     answer: 2,
-    why: "AI happily invents certifications and results. Check every claim against the packaging in front of you - a false claim can get the listing pulled.",
+    why: "AI happily invents certifications and results. Check every claim against the packaging in front of you: a false claim can get the listing pulled.",
   },
   {
     id: "lb-bullet-benefit",
     kind: "pick",
     prompt: "Which bullet sells the benefit?",
-    options: [t("Contains 75ml."), t("75ML TUBES - big enough to last a month, small enough for your handbag")],
+    options: [t("Contains 75ml."), t("75ML TUBES - small enough to keep one in your handbag and one at your desk")],
     answer: 1,
     why: "A fact on its own doesn't sell. Say what it means for the buyer.",
   },
@@ -275,19 +272,19 @@ export const LISTING_BUILDER: Exercise[] = [
       { kind: "image", bg: "white", fill: 0.85, badge: "BEST SELLER!" },
     ],
     answer: 0,
-    why: "Pure white background, product filling at least 85% of the frame, and no text, badges, props, hands or watermarks. It's the image that wins the click in search.",
+    why: "Pure white background, the product filling about 85% of the frame, only what's in the pack, and no text, badges or watermarks. It's the image that wins the click in search.",
   },
   {
     id: "lb-main-rules",
     kind: "sort",
-    prompt: "Allowed as the MAIN image?",
+    prompt: "Allowed as the main image?",
     good: "Allowed",
     bad: "Not allowed",
     items: [
       { card: { kind: "image", bg: "white", fill: 0.88 }, good: true, why: "White background, product fills the frame. Perfect." },
-      { card: { kind: "image", bg: "white", fill: 0.8, hand: true }, good: false, why: "No hands or models on the main image." },
+      { card: { kind: "image", bg: "white", fill: 0.8, hand: true }, good: false, why: "Our house rule, stricter than Amazon's: keep hands and models out of the main image." },
       { card: { kind: "image", bg: "white", fill: 0.85, watermark: true }, good: false, why: "No watermarks or branding overlays." },
-      { card: { kind: "image", bg: "scene", fill: 0.75, props: ["🛁"] }, good: false, why: "Lifestyle shots are great - in slots 2-7, not the main image." },
+      { card: { kind: "image", bg: "scene", fill: 0.75, props: ["🛁"] }, good: false, why: "Lifestyle shots are great in your other image slots, just not as the main image." },
     ],
   },
   {
@@ -299,29 +296,29 @@ export const LISTING_BUILDER: Exercise[] = [
       { kind: "image", bg: "white", fill: 0.9, caption: "Same shot again" },
     ],
     answer: 0,
-    why: "Slots 2-7 each answer a buyer's silent question - what's included, how big, what's in it. Repeating the main image wastes a free slot.",
+    why: "Your other images each answer a buyer's silent question: what's included, how big, what's in it. Repeating the main image wastes a free slot.",
   },
   {
     id: "lb-slots",
     kind: "pick",
-    prompt: "How many image slots should you fill?",
-    options: [t("1"), t("3"), t("All 7")],
+    prompt: "How many images should you upload?",
+    options: [t("1"), t("3"), t("7 or more")],
     answer: 2,
-    why: "Fill all seven. Listings with seven images outconvert listings with one by 20-30%, and the slots are free.",
+    why: "Fill every image slot. Amazon recommends a main image plus at least six more, and a video. Each one answers a question a buyer would otherwise leave to ask, and they're free.",
   },
   {
     id: "lb-backend",
     kind: "sort",
     prompt: "Good backend search term?",
-    context: 'Your title: "Hand Cream 3 Pack - Intensive Moisturising Hand Cream for Very Dry Hands"',
+    context: 'Your title: "Hand Cream 3 Pack for Very Dry Hands, Non-Greasy, 3 x 75ml Tubes"',
     good: "Good",
     bad: "Bad",
     items: [
-      { card: t("lotion balm"), good: true, why: "Words customers type that aren't in your title - free extra reach." },
+      { card: t("lotion balm"), good: true, why: "Words customers type that aren't in your title: free extra reach." },
       { card: t("hand cream"), good: false, why: "Already in your title. Repeating it adds nothing." },
-      { card: t("moisturizer"), good: true, why: "Spelling variants (moisturiser / moisturizer) catch more searches." },
-      { card: t("best cheapest"), good: false, why: "Subjective claims get silently stripped by Amazon." },
-      { card: t("globalcare"), good: false, why: "No competitor brand names - Amazon strips those too." },
+      { card: t("moisturizer"), good: true, why: "Spelling variants (moisturiser or moisturizer) catch more searches. Misspellings aren't needed." },
+      { card: t("best cheapest"), good: false, why: "Subjective claims aren't allowed in search terms and just waste your 250 bytes." },
+      { card: t("lustrava"), good: false, why: "Never use another brand's name. It's banned and can get your listing suppressed." },
     ],
   },
   {
@@ -335,7 +332,7 @@ export const LISTING_BUILDER: Exercise[] = [
       { kind: "image", bg: "white", fill: 0.92 },
     ],
     answer: 2,
-    why: "Text and badges on the main image break Amazon's rules - it can be stripped or the listing suppressed without warning.",
+    why: "Text and badges on the main image break Amazon's rules, and Amazon can hide the listing from search (suppress it) until you fix it.",
   },
 ];
 

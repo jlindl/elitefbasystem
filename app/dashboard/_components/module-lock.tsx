@@ -1,19 +1,55 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 
 const PASSWORD = "123";
+const KEY = "efba_modules_unlocked";
+const listeners = new Set<() => void>();
+
+function readUnlocked() {
+  try {
+    return window.sessionStorage.getItem(KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberUnlock() {
+  try {
+    window.sessionStorage.setItem(KEY, "1");
+  } catch {
+    // Private mode: the unlock just isn't remembered between pages.
+  }
+  listeners.forEach((fn) => fn());
+}
+
+/*
+ * The unlock is remembered for this browser session, so members aren't asked again on every
+ * lesson page of a locked module; closing the browser locks the modules again. This is a pacing
+ * gate, not security: the password is in the page code and the content is sent to the page.
+ */
+function useUnlocked() {
+  return useSyncExternalStore(
+    (onChange) => {
+      listeners.add(onChange);
+      return () => {
+        listeners.delete(onChange);
+      };
+    },
+    readUnlocked,
+    () => false,
+  );
+}
 
 export function ModuleLock({ children }: { children: ReactNode }) {
-  // Unlock state lives only in memory, so the module re-locks on every refresh.
-  const [unlocked, setUnlocked] = useState(false);
+  const unlocked = useUnlocked();
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (value.trim() === PASSWORD) {
-      setUnlocked(true);
+      rememberUnlock();
       setError(false);
     } else {
       setError(true);

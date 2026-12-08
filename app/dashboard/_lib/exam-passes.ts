@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getAuthClaims } from "@/lib/supabase/auth-user";
 
 export type ExamPass = { moduleId: string; passedAt: string };
 
@@ -10,9 +11,7 @@ export type ExamPass = { moduleId: string; passedAt: string };
  */
 export const getExamPasses = cache(async (): Promise<ExamPass[]> => {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return [];
 
   const { data, error } = await supabase

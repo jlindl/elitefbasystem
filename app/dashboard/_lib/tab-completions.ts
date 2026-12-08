@@ -3,6 +3,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getAuthClaims, getAuthUser } from "@/lib/supabase/auth-user";
 
 export type CompletionKey = `${string}::${string}`;
 
@@ -11,9 +12,7 @@ const key = (moduleId: string, tabId: string): CompletionKey =>
 
 export async function getCompletedTabs(): Promise<Set<CompletionKey>> {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return new Set();
 
   const { data, error } = await supabase
@@ -31,9 +30,7 @@ export async function isTabCompleted(
   tabId: string,
 ): Promise<boolean> {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return false;
 
   const { data } = await supabase
@@ -53,9 +50,7 @@ export async function setTabCompletion(
   completed: boolean,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return { ok: false, error: "Not signed in." };
 
   if (completed) {
@@ -76,7 +71,6 @@ export async function setTabCompletion(
     if (error) return { ok: false, error: error.message };
   }
 
-  revalidatePath("/dashboard/modules");
-  revalidatePath(`/dashboard/modules/${moduleId}/${tabId}`);
+  revalidatePath("/dashboard", "layout");
   return { ok: true };
 }

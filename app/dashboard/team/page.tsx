@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppShell } from "../_components/app-shell";
 import { PageHeader } from "../_components/ui/page-header";
 import { getCurrentStudent } from "../_lib/get-student";
 
@@ -15,10 +14,11 @@ const COMING = [
 ];
 
 export default async function TeamPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1040px] space-y-8 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <PageHeader
           eyebrow="Community · Coming soon"
@@ -64,6 +64,6 @@ export default async function TeamPage() {
           ))}
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Search } from "@/app/components/icons";
-import { AppShell } from "../_components/app-shell";
 import { DailyTerm, ToolsGrid } from "../_components/home";
 import { OpenSearch } from "../_components/open-search";
 import { PageHeader } from "../_components/ui/page-header";
@@ -12,10 +11,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ToolsPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1240px] space-y-8 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <PageHeader
           eyebrow="Toolkit"
@@ -45,6 +45,6 @@ export default async function ToolsPage() {
           <DailyTerm />
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

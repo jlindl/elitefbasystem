@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { WorkflowDiagram } from "../_components/workflow-diagram";
 import { PrimeComparison } from "../_components/prime-comparison";
 import { AutomationTimeline } from "../_components/automation-timeline";
 import { CustomerServiceFlow } from "../_components/customer-service-flow";
 import { PillarShowcase } from "../_components/pillar-showcase";
-import { FeeCalculator } from "../_components/fee-calculator";
 import { CaseStudy } from "../_components/case-study";
 import { UnitEconomics } from "../_components/unit-economics";
 import { ModuleSections } from "../_components/module-sections";
@@ -50,6 +50,7 @@ import { BoxSpecCard } from "../_components/box-spec-card";
 import { ShipmentWizard } from "../_components/shipment-wizard";
 import { LabelTypes } from "../_components/label-types";
 import { DeliveryTimeline } from "../_components/delivery-timeline";
+import { LessonChecklist } from "../_components/lesson-checklist";
 import { linkTerms, type GlossaryRun } from "./glossary";
 import modulesData from "./modules_content.json";
 
@@ -137,6 +138,21 @@ export function renderBlocks(blocks: Block[], opts: { glossary?: GlossaryRun } =
       out.push(renderList(block.type === "numbered_list_item", run, opts.glossary));
       continue;
     }
+    // Consecutive to-do items become one tickable checklist, remembered on the member's device.
+    if (block.type === "to_do") {
+      const run: { block: Block; i: number }[] = [];
+      while (i < blocks.length && blocks[i].type === "to_do") run.push({ block: blocks[i], i: i++ });
+      i--;
+      const texts = run.map((r) => r.block.content ?? "");
+      out.push(
+        <LessonChecklist
+          key={run[0].i}
+          storageKey={`efba_todo:${hashText(texts.join("\n"))}`}
+          items={run.map((r, n) => ({ id: `${n}-${hashText(texts[n])}`, content: linkTerms(r.block.content, opts.glossary) }))}
+        />,
+      );
+      continue;
+    }
     if (block.type === "heading_2" && block.content) {
       let id = slugify(block.content);
       if (id) {
@@ -153,6 +169,13 @@ export function renderBlocks(blocks: Block[], opts: { glossary?: GlossaryRun } =
     out.push(renderBlock(block, i, undefined, opts.glossary));
   }
   return out;
+}
+
+/** Short, stable hash for storage keys (djb2). */
+function hashText(s: string): string {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
 }
 
 /** Body text that follows the reader's text-size choice (Reading options in a lesson). */
@@ -200,6 +223,9 @@ function parseCallout(text: string) {
   if (colon > 0 && colon <= 42 && !/https?$/i.test(body.slice(0, colon))) {
     title = body.slice(0, colon).trim();
     body = body.slice(colon + 1).trim();
+    // The title sits on its own line, so the body reads as a new sentence: "Title: every field..."
+    // shows as "Every field...". Only plain lowercase words are capitalised (never "eBay" or "iPhone").
+    if (/^[a-z]+\b/.test(body)) body = body.charAt(0).toUpperCase() + body.slice(1);
   }
   const tone =
     CALLOUT_TONES.find((t) => t.match.test(emoji)) ?? { cls: "border-line bg-surface-alt text-ink", label: "text-ink-muted" };
@@ -292,16 +318,8 @@ export function renderBlock(block: Block, i: number, idOverride?: string, glossa
         </div>
       );
     }
-    return (
-      <div key={i} className="relative !my-8 flex aspect-video w-full items-center justify-center overflow-hidden rounded-3xl bg-ink/5 ring-1 ring-black/5">
-        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-lg">
-          <svg className="ml-1 h-7 w-7 text-ink" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
-            <path d="M8 5v14l11-7z" />
-          </svg>
-        </span>
-        <span className="absolute bottom-4 left-5 text-[0.9rem] font-medium text-ink-muted">{block.content}</span>
-      </div>
-    );
+    // No video file yet: show nothing rather than a play button that does nothing.
+    return null;
   }
   if (block.type === "image") {
     const src = block.src ?? block.content ?? "";
@@ -316,6 +334,24 @@ export function renderBlock(block: Block, i: number, idOverride?: string, glossa
   }
   if (block.type === "external_link") {
     const href = block.src ?? "";
+    // A path inside the app (one of our own tools): same tab, no web address shown.
+    if (href.startsWith("/")) {
+      return (
+        <Link key={i} href={href} className="spot lift group !my-6 flex max-w-[70ch] items-center gap-4 rounded-2xl border border-line bg-surface p-4 no-underline">
+          <span aria-hidden className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-soft font-display text-[1.1rem] font-semibold text-accent">
+            £
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[1rem] font-semibold leading-tight text-ink group-hover:text-accent">{block.label ?? "Open tool"}</span>
+            {block.description && <span className="mt-0.5 block text-[0.85rem] leading-snug text-ink-muted">{block.description}</span>}
+            <span className="mt-1 block text-[0.75rem] font-medium text-ink-subtle">In your EliteFBA toolkit</span>
+          </span>
+          <span aria-hidden className="nudge shrink-0 text-[1.1rem] text-ink-subtle group-hover:text-accent">
+            →
+          </span>
+        </Link>
+      );
+    }
     let host = href;
     try {
       host = new URL(href).hostname.replace(/^www\./, "");
@@ -370,7 +406,6 @@ export function renderBlock(block: Block, i: number, idOverride?: string, glossa
   if (block.type === "customer_service_flow")
     return <CustomerServiceFlow key={i} />;
   if (block.type === "pillar_showcase") return <PillarShowcase key={i} />;
-  if (block.type === "fee_calculator") return <FeeCalculator key={i} />;
   if (block.type === "case_study") return <CaseStudy key={i} />;
   if (block.type === "unit_economics") return <UnitEconomics key={i} />;
   if (block.type === "module_sections") return <ModuleSections key={i} />;

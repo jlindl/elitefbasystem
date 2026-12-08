@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useLocalValue, writeLocal } from "../_lib/use-local-store";
 
 type Task = {
   id: string;
@@ -12,152 +13,230 @@ type Task = {
   priority: "critical" | "high" | "later";
 };
 
+/** Text sizes that follow the member's reading-size setting. */
+const T = {
+  label: "text-[length:calc(0.75rem*var(--lesson-scale,1))]",
+  small: "text-[length:calc(0.85rem*var(--lesson-scale,1))]",
+  body: "text-[length:calc(0.9rem*var(--lesson-scale,1))]",
+  title: "text-[length:calc(1.125rem*var(--lesson-scale,1))]",
+};
+
+/** Ticks are remembered on this device. */
+const STORAGE_KEY = "efba_m2_hygiene_done";
+
 const TASKS: Task[] = [
   {
     id: "2sv",
     icon: "🔐",
-    title: "Enable two-step verification",
+    title: "Switch two-step verification to an app",
     what:
-      "Switch on TOTP-based 2SV using an authenticator app (Authy, Google Authenticator, 1Password). SMS is the fallback; the app is more secure.",
-    where:
-      "Login & security > Two-Step Verification > Set up via authenticator app",
+      "Your account already uses two-step verification: Amazon sends a code to your phone. Add an authenticator app (Google Authenticator, Microsoft Authenticator or your password manager) and a backup phone number, so a lost phone can't lock you out.",
+    where: "Settings > Login Settings > Advanced security settings (or search 'two-step verification')",
     why:
-      "An Amazon seller account that gets hijacked stops disbursing funds and can be liquidated by the attacker. 2SV is the single highest-leverage thing you can do in your first hour.",
+      "A hijacked seller account can have its bank details changed and its payouts taken. An authenticator app is more secure than text messages, and a backup method means you won't get locked out if you lose your phone.",
     priority: "critical",
   },
   {
-    id: "tax-interview",
+    id: "tax",
     icon: "🧾",
-    title: "Complete the UK tax interview",
+    title: "Check your tax information",
     what:
-      "Amazon asks a short series of yes/no questions about your tax status (sole trader, limited company, VAT-registered yes/no, etc.) and generates the right tax forms.",
-    where:
-      "Account info > Tax Information > Tax Interview",
+      "In Settings > Account Info, open Tax Information and check Amazon has your UK details: your National Insurance number (sole trader) or company registration number (limited company), plus your VAT number if you have one. If Amazon asks you to complete its tax interview, that's about US tax: as a UK resident you answer that you're not a US person, and it creates a form called a W-8BEN. It takes a few minutes.",
+    where: "Settings > Account Info > Tax Information",
     why:
-      "Without this, Amazon withholds 24% of every disbursement for US tax compliance. With it filled out, you get paid in full and your year-end reports are HMRC-clean.",
+      "Amazon uses these details in the yearly report of your sales it sends to HMRC. A W-8BEN lasts about three years, and Amazon will ask you to renew it.",
     priority: "critical",
   },
   {
     id: "deposit",
     icon: "🏦",
-    title: "Verify the deposit bank account",
+    title: "Check your bank account is verified",
     what:
-      "Amazon makes a small test deposit (under £1) into your nominated UK bank within 2 to 3 business days. You log into the bank, find the deposit, and enter the exact amount back into Seller Central to confirm.",
-    where:
-      "Account info > Deposit Methods > Manage > Verify",
+      "Check that your bank account shows as verified under Deposit Methods. If Amazon asks for a bank statement, upload one dated within the last 180 days, in the same name.",
+    where: "Settings > Account Info > Deposit Methods",
     why:
-      "Until verified, your sales accrue but never disburse. New sellers regularly find their first £500 sitting in 'Pending' for weeks because they skipped this step.",
+      "No verified bank account, no payouts. Even once it's verified, Amazon pays out about every 14 days and holds the money from each sale until 7 days after delivery, and new sellers often have all their funds held at first. So your first payout can come about three weeks after your first sale, sometimes longer. Plan your cash for that.",
     priority: "critical",
   },
   {
-    id: "shipping",
-    icon: "🚚",
-    title: "Set your default shipping settings",
+    id: "unfulfillable",
+    icon: "↩️",
+    title: "Decide what happens to damaged stock",
     what:
-      "Configure FBA as your default fulfilment method and set the regions you ship to (UK only initially is fine).",
-    where:
-      "Settings > Shipping Settings > Fulfilment by Amazon",
+      "Turn on automated unfulfillable settings and choose what happens to units that can't be sold as new: Return (sent back to an address you choose) or Liquidate (Amazon sells them off to recover some of their value). If you choose Return, enter the address you want them sent to. If you can't find these settings yet, come back to this task before your first shipment.",
+    where: "Usually Settings > Fulfilment by Amazon (if you can't see it, search 'unfulfillable')",
     why:
-      "If you accidentally publish a listing under Fulfilment by Merchant before setting this, customers can order it from you directly and you have to ship from home.",
+      "Without this setting, Amazon UK gives you 23 days' notice, then disposes of or donates unsellable units, and once that disposal order is created it can't be cancelled.",
+    priority: "critical",
+  },
+  {
+    id: "phishing",
+    icon: "📧",
+    title: "Learn to spot fake Amazon emails",
+    what:
+      "Fake 'Amazon' emails asking you to log in through a link are a common way accounts get hijacked. Never log in through an email link: type sellercentral.amazon.co.uk yourself (or use your bookmark), then check for real messages in Seller Central.",
+    where: "Performance > Performance Notifications (or search 'notifications')",
+    why:
+      "If an email says your account is at risk, sign in the usual way and check there instead of clicking. A real warning will be in Seller Central too.",
     priority: "high",
   },
   {
-    id: "return",
-    icon: "↩️",
-    title: "Set the return address",
-    what:
-      "Tell Amazon what address to send unsellable returns back to. Most operators use their home address or a small mailbox forwarding service.",
-    where:
-      "Settings > Return Settings > Return Address",
-    why:
-      "Unsellable returns (broken seals, customer-damaged units) ship back to you for liquidation. Without a return address set, Amazon disposes of them and bills you the disposal fee.",
+    id: "app",
+    icon: "📱",
+    title: "Install the Amazon Seller app",
+    what: "Install the Amazon Seller app on your phone, sign in and turn on its notifications.",
+    where: "Your phone's app store: search 'Amazon Seller'",
+    why: "You'll see warnings and buyer messages on your phone as they arrive, instead of finding them days later on your computer.",
     priority: "high",
   },
   {
     id: "notifications",
     icon: "🔔",
-    title: "Configure notification preferences",
+    title: "Set your notification preferences",
     what:
-      "Pick which events trigger an email and which can wait for a Seller Central inbox message. Turn off the noisy ones (every single order email) and turn on the critical ones (account health, listing suppression).",
-    where:
-      "Settings > Notification Preferences",
+      "Choose which events send you an email. Turn off the noisy ones (an email for every single order) and make sure the important ones (account health, listing problems) are on.",
+    where: "Settings > Notification Preferences",
     why:
-      "The default settings flood your inbox with order confirmations and bury the one notification that actually matters (a policy warning). Tune it once and forget it.",
+      "The default settings can flood your inbox with order emails and bury the one notification that matters, such as a policy warning. Tune it once and forget it.",
     priority: "high",
+  },
+  {
+    id: "records",
+    icon: "🗂️",
+    title: "Start your records for HMRC",
+    what:
+      "Create a simple records folder (paper or online) for every receipt and supplier invoice, plus Amazon's monthly statements. Add to it from your very first purchase.",
+    where: "A folder on your computer or at home. Amazon's statements are under Payments > All Statements",
+    why:
+      "It's a legal duty: sole traders must keep business records for at least 5 years after the 31 January deadline for that tax year, and Amazon reports your sales to HMRC every January. Good records also make your tax return quick.",
+    priority: "high",
+  },
+  {
+    id: "incentives",
+    icon: "💷",
+    title: "Note your New Seller Incentives dates",
+    what:
+      "Open the New Seller Incentives page in Seller Central and read what's on offer. The clocks start when your first product goes on sale, so come back then and put your own deadlines in your calendar.",
+    where: "Search 'New Seller Incentives' in Seller Central",
+    why:
+      "The credits, such as £80 for shipping your stock in with Amazon's Partnered Carrier programme, are only for Professional sellers and most have a 90-day clock. Miss a deadline and you miss the credit.",
+    priority: "later",
+  },
+  {
+    id: "fba-channel",
+    icon: "🚚",
+    title: "Set every listing to FBA (Module 4)",
+    what:
+      "When you create each listing in Module 4, set the fulfilment channel to Amazon (FBA). Then check that Inventory > Manage All Inventory shows Amazon as the fulfilment method.",
+    where: "The fulfilment channel on each listing, then Inventory > Manage All Inventory",
+    why: "A seller-fulfilled listing with stock can be bought, and then you'd have to post the order yourself.",
+    priority: "later",
   },
   {
     id: "users",
     icon: "👥",
-    title: "Add secondary user permissions",
+    title: "Add users instead of sharing your login",
     what:
-      "If a virtual assistant, accountant, or partner needs access, invite them with a scoped permission set instead of sharing your login.",
-    where:
-      "Settings > User Permissions > Add a new user",
+      "If a virtual assistant, accountant or partner needs access, invite them as a user with only the permissions they need, instead of sharing your login.",
+    where: "Settings > User Permissions",
     why:
-      "Shared logins are the fastest way to get a hijack flag, and they break two-step verification. Permissioned users are auditable and removable.",
+      "Shared logins break two-step verification and make it impossible to see who did what. Users you add can be checked and removed at any time.",
     priority: "later",
   },
   {
     id: "brand-registry-prep",
     icon: "🛡️",
-    title: "Prepare for Brand Registry (later)",
+    title: "Prepare for Brand Registry (Module 6)",
     what:
-      "Make a note to come back here once your trademark application is filed. Brand Registry is covered in detail in Module 6.",
-    where:
-      "Account info > Brand Registry",
+      "Make a note to come back here once your trade mark application is filed. You'll need a pending or registered trade mark and your brand name permanently on the product or its packaging. Module 6 covers it in detail.",
+    where: "Amazon's Brand Registry site (brandregistry.amazon.co.uk); once you're enrolled, the Brands menu in Seller Central",
     why:
-      "Brand Registry locks your listings against hijackers and unlocks A+ Content, Brand Stores, and Sponsored Brands ads. It requires a pending or registered trademark, so we set it up after your first bundle validates.",
+      "Brand Registry gives you more control over your listing's content and tools to report sellers who misuse your brand or sell fakes. It also unlocks A+ Content, Brand Stores, Sponsored Brands and Brand Analytics. It's free. Amazon's new-seller bonus for Brand Registry (10% back on your first £40,000 of branded sales) needs you to enrol within six months of listing your first eligible product, so plan your trade mark early (Module 6).",
     priority: "later",
   },
 ];
 
 const PRIORITY_META = {
-  critical: {
-    pillBg: "bg-rose-100",
-    pillText: "text-rose-800",
-    label: "Critical · Day 1",
-  },
-  high: {
-    pillBg: "bg-amber-100",
-    pillText: "text-amber-800",
-    label: "High · Week 1",
-  },
-  later: {
-    pillBg: "bg-slate-100",
-    pillText: "text-slate-700",
-    label: "Later",
-  },
+  critical: { pillBg: "bg-rose-100", pillText: "text-rose-800", label: "Critical", when: "Day 1" },
+  high: { pillBg: "bg-amber-100", pillText: "text-amber-800", label: "High", when: "Week 1" },
+  later: { pillBg: "bg-slate-100", pillText: "text-slate-700", label: "Later", when: null },
 } as const;
 
+/** "Critical · Day 1", with the dot hidden from screen readers (they hear "Critical, Day 1"). */
+function PriorityLabel({ priority }: { priority: Task["priority"] }) {
+  const meta = PRIORITY_META[priority];
+  return (
+    <>
+      {meta.label}
+      {meta.when && (
+        <>
+          <span aria-hidden> · </span>
+          <span className="sr-only">, </span>
+          {meta.when}
+        </>
+      )}
+    </>
+  );
+}
+
+function parseTicks(raw: string | null): Set<string> {
+  if (!raw) return new Set();
+  try {
+    const v: unknown = JSON.parse(raw);
+    return new Set(Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+/** On phones the detail panel sits under the list, so bring it into view after a tap. */
+function revealOnPhone(el: HTMLElement | null) {
+  if (!el || !window.matchMedia("(max-width: 767px)").matches) return;
+  const top = el.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight * 0.6) return;
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+}
+
 export function AccountHealthSetup() {
-  const [checked, setChecked] = useState<Set<string>>(new Set());
+  const checked = parseTicks(useLocalValue(STORAGE_KEY));
   const [activeId, setActiveId] = useState<string>(TASKS[0].id);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const active = TASKS.find((t) => t.id === activeId) ?? TASKS[0];
-  const criticalDone = TASKS.filter(
-    (t) => t.priority === "critical" && checked.has(t.id),
-  ).length;
   const criticalTotal = TASKS.filter((t) => t.priority === "critical").length;
+  const criticalDone = TASKS.filter((t) => t.priority === "critical" && checked.has(t.id)).length;
+  const doneCount = TASKS.filter((t) => checked.has(t.id)).length;
 
   function toggle(id: string) {
-    setChecked((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+    const next = new Set(checked);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    writeLocal(STORAGE_KEY, JSON.stringify([...next]));
+  }
+
+  function select(id: string) {
+    setActiveId(id);
+    revealOnPhone(panelRef.current);
   }
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-emerald-50/30 via-surface to-slate-50 p-5 md:p-6">
-      <div className="flex items-center justify-between mb-4">
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          💚 Day-One Account Hygiene
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-ink-subtle`}>
+          <span aria-hidden>💚 </span>Day-One Account Hygiene
         </p>
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          Critical: {criticalDone} / {criticalTotal}
+        <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-ink-subtle`}>
+          Critical: {criticalDone} of {criticalTotal}
+          <span aria-hidden> · </span>
+          <span className="sr-only">. </span>
+          All: {doneCount} of {TASKS.length}
         </p>
       </div>
+
+      <p aria-live="polite" className="sr-only">
+        {`Showing: ${active.title}`}
+      </p>
 
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr] gap-4 md:gap-5">
         <ul className="space-y-2">
@@ -168,7 +247,7 @@ export function AccountHealthSetup() {
             return (
               <li key={t.id}>
                 <div
-                  className={`w-full rounded-xl border-2 p-3 transition-all duration-200 flex items-center gap-3 ${
+                  className={`w-full rounded-xl border-2 py-1 pl-1 pr-3 transition-all duration-200 flex items-center gap-1 ${
                     isActive
                       ? "border-emerald-400 bg-emerald-50 ring-4 ring-emerald-300/20"
                       : "border-line bg-surface hover:border-ink/30"
@@ -180,39 +259,38 @@ export function AccountHealthSetup() {
                     aria-checked={isChecked}
                     onClick={() => toggle(t.id)}
                     aria-label={`Done: ${t.title}`}
-                    className={`flex-shrink-0 h-6 w-6 rounded-md border-2 flex items-center justify-center transition-colors duration-150 ${
-                      isChecked
-                        ? "bg-emerald-500 border-emerald-500 text-white"
-                        : "border-ink/20 bg-surface hover:border-ink/40"
-                    }`}
+                    className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg"
                   >
-                    {isChecked && (
-                      <span className="text-[0.8rem] font-bold leading-none">
-                        ✓
-                      </span>
-                    )}
+                    <span
+                      aria-hidden
+                      className={`flex h-6 w-6 items-center justify-center rounded-md border-2 transition-colors duration-150 ${
+                        isChecked ? "border-emerald-700 bg-emerald-700 text-white" : "border-ink/30 bg-surface"
+                      }`}
+                    >
+                      {isChecked && <span className="text-[0.8rem] font-bold leading-none">✓</span>}
+                    </span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => setActiveId(t.id)}
+                    onClick={() => select(t.id)}
                     aria-pressed={isActive}
-                    className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                    className="flex min-h-11 min-w-0 flex-1 items-center gap-3 py-1 text-left"
                   >
                     <span aria-hidden className="text-xl leading-none flex-shrink-0">
                       {t.icon}
                     </span>
                     <span className="block min-w-0 flex-1">
                       <span
-                        className={`block font-display text-[0.88rem] font-semibold leading-tight ${
+                        className={`block font-display ${T.body} font-semibold leading-tight ${
                           isChecked ? "text-ink-muted line-through" : "text-ink"
                         }`}
                       >
                         {t.title}
                       </span>
                       <span
-                        className={`mt-1 inline-flex h-5 px-2 items-center rounded-full text-[0.6875rem] font-semibold ${meta.pillBg} ${meta.pillText}`}
+                        className={`mt-1 inline-flex min-h-5 px-2 items-center rounded-full ${T.label} font-semibold ${meta.pillBg} ${meta.pillText}`}
                       >
-                        {meta.label}
+                        <PriorityLabel priority={t.priority} />
                       </span>
                     </span>
                   </button>
@@ -222,37 +300,34 @@ export function AccountHealthSetup() {
           })}
         </ul>
 
-        <div className="rounded-xl border-2 border-emerald-300 bg-white p-5 md:p-6">
+        <div ref={panelRef} className="scroll-mt-28 rounded-xl border-2 border-emerald-300 bg-white p-5 md:p-6">
           <div className="flex items-center gap-3 mb-4 pb-4 border-b border-line">
-            <span className="text-3xl leading-none flex-shrink-0">
+            <span aria-hidden className="text-3xl leading-none flex-shrink-0">
               {active.icon}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-emerald-700">
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-emerald-700`}>
                 Hygiene task
+                <span aria-hidden> · </span>
+                <span className="sr-only">: </span>
+                <PriorityLabel priority={active.priority} />
               </p>
-              <h4 className="font-display text-lg font-bold text-ink leading-tight">
-                {active.title}
-              </h4>
+              <h4 className={`font-display ${T.title} font-bold text-ink leading-tight`}>{active.title}</h4>
             </div>
           </div>
 
-          <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-emerald-700 mb-1.5">
-            What you do
-          </p>
-          <p className="text-[0.9rem] text-ink leading-relaxed">{active.what}</p>
+          <p className={`font-mono ${T.label} tracking-[0.12em] uppercase text-emerald-700 mb-1.5`}>What you do</p>
+          <p className={`${T.body} text-ink leading-relaxed`}>{active.what}</p>
 
-          <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-emerald-700 mt-4 mb-1.5">
-            Where it lives
+          <p className={`font-mono ${T.label} tracking-[0.12em] uppercase text-emerald-700 mt-4 mb-1.5`}>
+            Where it usually lives
           </p>
-          <p className="font-mono text-[0.85rem] text-ink leading-snug bg-slate-50 border border-line rounded-md px-3 py-2">
+          <p className={`font-mono ${T.small} text-ink leading-snug bg-slate-50 border border-line rounded-md px-3 py-2`}>
             {active.where}
           </p>
 
-          <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-emerald-700 mt-4 mb-1.5">
-            Why it matters
-          </p>
-          <p className="text-[0.9rem] text-ink leading-relaxed">{active.why}</p>
+          <p className={`font-mono ${T.label} tracking-[0.12em] uppercase text-emerald-700 mt-4 mb-1.5`}>Why it matters</p>
+          <p className={`${T.body} text-ink leading-relaxed`}>{active.why}</p>
         </div>
       </div>
     </div>

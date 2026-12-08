@@ -115,7 +115,7 @@ export function ModuleSections() {
       <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-3">
         <span className="text-lg flex-shrink-0">💡</span>
         <p className="text-sm text-slate-700">
-          Each section builds on the previous one. Together, they form the complete framework for understanding why Amazon FBA is the fastest path to a six-figure income.
+          Each section builds on the previous one. Together, they form the complete framework for understanding how an Amazon FBA bundle business works.
         </p>
       </div>
     </div>

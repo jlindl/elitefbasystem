@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { AppShell } from "./_components/app-shell";
 import { FirstSteps, type FirstStep } from "./_components/first-steps";
 import {
   ComingSoon,
@@ -18,6 +17,7 @@ import { formatIssued, ukDay } from "./_lib/certificate-defs";
 import { liveEntries, recentEntries, unseenIds } from "./_lib/changelog";
 import { whatsappLink } from "./_lib/contact";
 import { getCourse, getGameStats } from "./_lib/course";
+import { MISSIONS_OPEN } from "./_lib/features";
 import { getCurrentStudent } from "./_lib/get-student";
 import { memberNumber, memberSinceLabel } from "./_lib/member";
 import { MISSIONS, missionState } from "./_lib/missions";
@@ -47,7 +47,9 @@ export default async function DashboardPage() {
   const steps: FirstStep[] = [
     { id: "name", label: "Add your name", detail: "It goes on your certificates.", href: "/dashboard/certificates", done: student.nameIsSet },
     { id: "lesson", label: "Finish your first lesson", detail: "About ten minutes to read.", href: course.next?.lesson.href ?? firstLesson, done: course.lessonsDone > 0 },
-    { id: "mission", label: "Play your first mission", detail: "Quick, game-style practice.", href: "/dashboard/missions", done: missionStarted },
+    ...(MISSIONS_OPEN
+      ? [{ id: "mission", label: "Play your first mission", detail: "Quick, game-style practice.", href: "/dashboard/missions", done: missionStarted }]
+      : []),
     { id: "certificate", label: "Earn your first certificate", detail: "Pass the Module 1 exam.", href: `/dashboard/modules/${course.modules[0]?.id ?? ""}`, done: course.modulesPassed > 0 },
     {
       id: "hello",
@@ -72,7 +74,7 @@ export default async function DashboardPage() {
   const news = live.filter((e) => recent.has(e.id) || unseen.has(e.id)).map((e) => ({ ...e, added: formatIssued(e.date) }));
 
   return (
-    <AppShell student={student}>
+    <>
       <Welcome
         show={showWelcome}
         firstName={student.nameIsSet ? student.firstName : null}
@@ -101,8 +103,8 @@ export default async function DashboardPage() {
 
         <JourneyStrip course={course} />
 
-        <div className="dash-rise grid gap-4 md:grid-cols-2" style={rise(4)}>
-          <MissionsPanel game={game} />
+        <div className={`dash-rise grid gap-4 ${MISSIONS_OPEN ? "md:grid-cols-2" : ""}`} style={rise(4)}>
+          {MISSIONS_OPEN && <MissionsPanel game={game} />}
           <DailyTerm />
         </div>
 
@@ -116,6 +118,6 @@ export default async function DashboardPage() {
 
         <p className="pb-4 text-center text-[0.8125rem] font-medium text-ink-muted">EliteFBA · Built by a real seller</p>
       </div>
-    </AppShell>
+    </>
   );
 }

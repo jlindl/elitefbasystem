@@ -78,7 +78,7 @@ The rest of your time? Growing - finding the next product, the next channel, the
 
 [CONTENT FROM NOTION: paste your full weekly checklist. The literal checklist.]
 
-### The PoundMart Weekly Checklist
+### The Elite FBA Weekly Checklist
 
 Run through these in order, every Monday:
 
@@ -241,7 +241,7 @@ _End of Module 9. End of the course._
 
 ---
 
-## You're now a PoundMart-trained Amazon FBA seller.
+## You're now a Elite FBA-trained Amazon FBA seller.
 
 You have a brand. You have a system. You have a team behind you.
 

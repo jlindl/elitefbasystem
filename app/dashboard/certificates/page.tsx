@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@/app/components/icons";
-import { AppShell } from "../_components/app-shell";
 import { Certificate } from "../_components/certificate";
 import { artContent } from "../_components/certificate-art";
 import { NameForm } from "../_components/name-form";
@@ -76,7 +75,7 @@ export default async function CertificatesPage() {
   const earned = certs.filter((c) => c.earned).length;
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1120px] space-y-10 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <header className="dash-rise flex flex-col gap-5 md:flex-row md:items-end md:justify-between" style={{ ["--i" as string]: 0 }}>
           <div>
@@ -227,6 +226,6 @@ export default async function CertificatesPage() {
           </div>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

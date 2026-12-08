@@ -191,15 +191,35 @@ export function MissionPlayer({
       </TopBar>
 
       <main key={step.id} className="animate-in mx-auto w-full max-w-[640px] flex-1 px-5 pb-40 pt-6">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-subtle">
-          {mission.badge.emoji} {mission.title} · Step {idx + 1} of {steps.length}
-          <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-accent font-bold">+{step.xp} XP</span>
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-subtle">
+          <span aria-hidden>{mission.badge.emoji} </span>
+          {mission.title} · Step {idx + 1} of {steps.length}
+          <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-orange-700 font-bold">+{step.xp} XP</span>
         </p>
         <h1 className="mt-3 font-display text-[1.875rem] md:text-[2.25rem] font-semibold tracking-[-0.03em] leading-[1.1] text-ink">
           {step.title}
         </h1>
         <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-muted">{step.prompt}</p>
-        {step.tip && <p className="mt-2 text-[0.9rem] text-ink-subtle">💡 {step.tip}</p>}
+        {step.tip && (
+          <p className="mt-2 text-[0.9rem] text-ink-subtle">
+            <span aria-hidden>💡 </span>
+            {step.tip}
+            {step.tipLink && (
+              <>
+                {" "}
+                <a
+                  href={step.tipLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+                >
+                  {step.tipLink.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </>
+            )}
+          </p>
+        )}
 
         {done.has(step.id) && (
           <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-[0.8rem] font-medium text-emerald-700">
@@ -223,7 +243,7 @@ export function MissionPlayer({
             disabled={!canCheck}
             className={`h-14 flex-1 sm:flex-none sm:min-w-[220px] rounded-2xl text-[1.05rem] font-semibold uppercase tracking-[0.04em] transition-all ${
               canCheck
-                ? "bg-accent text-white shadow-[0_5px_0_0_#c2410c] active:translate-y-[3px] active:shadow-[0_2px_0_0_#c2410c]"
+                ? "bg-orange-700 text-white shadow-[0_5px_0_0_#7c2d12] active:translate-y-[3px] active:shadow-[0_2px_0_0_#7c2d12]"
                 : "bg-surface-deep text-ink-subtle"
             }`}
           >
@@ -241,11 +261,12 @@ function ResultSheet({ sheet, onNext }: { sheet: Sheet; onNext: () => void }) {
   const good = sheet.kind === "good";
   const tone = good ? "bg-emerald-50 border-emerald-200" : sheet.kind === "saved" ? "bg-sky-50 border-sky-200" : "bg-rose-50 border-rose-200";
   const wrong = sheet.kind === "wrong";
+  // -700 fills so the white button text passes WCAG AA contrast.
   const button = good
-    ? "bg-emerald-500 shadow-[0_5px_0_0_#15803d]"
+    ? "bg-emerald-700 shadow-[0_5px_0_0_#064e3b]"
     : sheet.kind === "saved"
-      ? "bg-sky-500 shadow-[0_5px_0_0_#0369a1]"
-      : "bg-rose-500 shadow-[0_5px_0_0_#be123c]";
+      ? "bg-sky-700 shadow-[0_5px_0_0_#0c4a6e]"
+      : "bg-rose-700 shadow-[0_5px_0_0_#881337]";
   const heading = good
     ? sheet.gained
       ? `+${sheet.gained - sheet.bonus} XP${sheet.bonus ? ` · +${sheet.bonus} mission bonus` : ""}`

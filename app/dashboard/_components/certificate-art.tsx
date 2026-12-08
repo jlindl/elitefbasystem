@@ -14,7 +14,7 @@ import { ISSUER, MODULE_CERTIFICATES, countWord, formatIssued, type CertificateD
 export type ArtFonts = { serif: string; sans: string; script: string };
 
 export type CertificateArtProps = {
-  variant: "module" | "programme";
+  variant: "module" | "programme" | "milestone";
   headline: string;
   lead: string;
   focus: string;
@@ -59,6 +59,21 @@ const THEMES = {
     qrTile: "#ffffff",
     glow: "radial-gradient(ellipse 70% 60% at 50% 45%, #fffdf8 0%, #fffdf8 42%, rgba(255,253,248,0) 78%)",
   },
+  milestone: {
+    paper: "#fbfaf3",
+    ink: "#15211a",
+    muted: "rgba(21,33,26,0.66)",
+    faint: "rgba(21,33,26,0.16)",
+    accent: "#1f7a4d",
+    accentText: "#17603b",
+    pattern: "#1f7a4d",
+    patternOpacity: 0.09,
+    sealFrom: "#2a9a60",
+    sealTo: "#c9a54a",
+    sealInk: "#ffffff",
+    qrTile: "#ffffff",
+    glow: "radial-gradient(ellipse 70% 60% at 50% 45%, #fbfaf3 0%, #fbfaf3 42%, rgba(251,250,243,0) 78%)",
+  },
   programme: {
     paper: "#12110e",
     ink: "#f7f1e3",
@@ -95,7 +110,7 @@ const GUILLOCHE: string[] = (() => {
 })();
 
 /** The linework as a standalone SVG document, for the cached pattern file. */
-export function guillocheSvg(variant: "module" | "programme") {
+export function guillocheSvg(variant: "module" | "programme" | "milestone") {
   const stroke = THEMES[variant].pattern;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 707" preserveAspectRatio="none">${GUILLOCHE.map((d) => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.1"/>`).join("")}</svg>`;
 }
@@ -445,12 +460,12 @@ export function artContent(
     variant: def.kind,
     headline: def.headline,
     lead: def.kind === "programme" ? `has completed all ${countWord(count)} core modules of` : def.lead,
-    focus: def.kind === "programme" ? def.focus : `Module ${number} · ${def.title}`,
+    focus: def.kind === "module" ? `Module ${number} · ${def.title}` : def.focus,
     tail: def.tail,
     recipient: opts.recipient,
     issued: opts.day ? formatIssued(opts.day) : "Not yet issued",
     certId: opts.certId,
-    seal: def.kind === "programme" ? { top: "ELITE FBA", main: "CORE", bottom: "PROGRAMME" } : { top: "MODULE", main: String(number), bottom: "PASSED" },
+    seal: def.kind === "milestone" ? { top: "FIRST SALE", main: "1st", bottom: "ELITE FBA" } : def.kind === "programme" ? { top: "ELITE FBA", main: "CORE", bottom: "PROGRAMME" } : { top: "MODULE", main: String(number), bottom: "PASSED" },
     issuer: { name: ISSUER.name, role: `${ISSUER.role}, ${ISSUER.org}` },
     qr: opts.qr,
   };

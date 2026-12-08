@@ -1,8 +1,10 @@
 "use client";
 
 import { useId } from "react";
+import { FEES_CHECKED_NOTE } from "../_lib/facts";
 import {
   FLOOR,
+  floorMisses,
   verdictReaction,
   presetNote,
   profitOf,
@@ -77,8 +79,8 @@ function Checklist({ step, value, onChange, disabled }: Props<Extract<Step, { ty
   const done = new Set((value.done as string[]) ?? []);
   return (
     <div>
-      <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-subtle tabular-nums">
-        {done.size} / {step.items.length} ready
+      <p className="mb-3 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-ink-subtle tabular-nums">
+        {done.size} of {step.items.length} ready
       </p>
       <ul className="grid gap-2.5">
         {step.items.map((item) => {
@@ -105,7 +107,7 @@ function Checklist({ step, value, onChange, disabled }: Props<Extract<Step, { ty
                 <span
                   aria-hidden
                   className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-[0.8rem] font-bold transition-all duration-300 ${
-                    on ? "scale-110 border-emerald-500 bg-emerald-500 text-white" : "border-line text-transparent"
+                    on ? "scale-110 border-emerald-700 bg-emerald-700 text-white" : "border-line text-transparent"
                   }`}
                 >
                   ✓
@@ -271,24 +273,31 @@ function Calculator({ step, value, onChange, mission, disabled }: Props) {
   const set = (k: string) => (n: number) => onChange({ ...value, [k]: Math.max(0, Math.round(n * 100) / 100) });
   const p = profitOf(value);
   const face = !p ? "🤔" : p.clears ? (p.margin >= 0.4 ? "🤑" : "🙂") : p.net > 0 ? "😬" : "💀";
+  // Read out after each change, so a screen reader user moving a slider hears the result.
+  const summary = !p
+    ? "Set a price to see your profit."
+    : `Profit ${gbp(p.net)} per bundle, ${(p.margin * 100).toFixed(1)}% margin. ${p.clears ? "Clears the floor." : `Misses ${floorMisses(p)}.`}`;
   return (
     <div>
       <div className="grid gap-6 rounded-2xl border border-line bg-white p-5">
         <Slider label="You sell it for" value={(value.price as number) ?? null} max={60} step={0.5} onChange={set("price")} disabled={disabled} />
         <Slider label="It costs you" value={(value.cost as number) ?? null} max={40} step={0.25} onChange={set("cost")} disabled={disabled} />
-        <Slider label="Amazon's fees" value={(value.fees as number) ?? null} max={30} step={0.25} onChange={set("fees")} disabled={disabled} />
+        <Slider label="Amazon's fees, including VAT" value={(value.fees as number) ?? null} max={30} step={0.25} onChange={set("fees")} disabled={disabled} />
       </div>
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {summary}
+      </p>
       <div
         className={`mt-4 rounded-2xl p-5 transition-colors duration-500 ${
-          !p ? "bg-surface-alt" : p.clears ? "bg-emerald-600 text-white" : "bg-ink text-white"
+          !p ? "bg-surface-alt" : p.clears ? "bg-emerald-800 text-white" : "bg-ink text-white"
         }`}
       >
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className={`font-mono text-[0.65rem] uppercase tracking-[0.14em] ${p ? "text-white/60" : "text-ink-subtle"}`}>Profit per bundle</p>
+            <p className={`font-mono text-[0.75rem] uppercase tracking-[0.14em] ${p ? "text-white" : "text-ink-subtle"}`}>Profit per bundle</p>
             <p className="mt-1 font-display text-[2.5rem] font-semibold leading-none tabular-nums">{p ? gbp(p.net) : "£-"}</p>
-            <p className={`mt-1.5 text-[0.9rem] tabular-nums ${p ? "text-white/75" : "text-ink-muted"}`}>
+            <p className={`mt-1.5 text-[0.9rem] tabular-nums ${p ? "text-white" : "text-ink-muted"}`}>
               {p ? `${(p.margin * 100).toFixed(1)}% margin` : "Set a price to start"}
             </p>
           </div>
@@ -298,15 +307,20 @@ function Calculator({ step, value, onChange, mission, disabled }: Props) {
         </div>
         {p && (
           <div className="mt-4 grid grid-cols-2 gap-2 text-[0.8rem]">
-            <span className={`rounded-full px-3 py-1.5 text-center font-medium ${p.net >= FLOOR.net ? "bg-white/20" : "bg-rose-500/80"}`}>
-              {p.net >= FLOOR.net ? "✓" : "✗"} £5 net floor
+            <span className={`rounded-full px-3 py-1.5 text-center font-medium text-white ${p.net >= FLOOR.net ? "bg-white/20" : "bg-rose-700"}`}>
+              <span aria-hidden>{p.net >= FLOOR.net ? "✓ " : "✗ "}</span>
+              £{FLOOR.net} net floor
+              <span className="sr-only">{p.net >= FLOOR.net ? ": cleared" : ": missed"}</span>
             </span>
-            <span className={`rounded-full px-3 py-1.5 text-center font-medium ${p.margin >= FLOOR.margin ? "bg-white/20" : "bg-rose-500/80"}`}>
-              {p.margin >= FLOOR.margin ? "✓" : "✗"} 30% margin floor
+            <span className={`rounded-full px-3 py-1.5 text-center font-medium text-white ${p.margin >= FLOOR.margin ? "bg-white/20" : "bg-rose-700"}`}>
+              <span aria-hidden>{p.margin >= FLOOR.margin ? "✓ " : "✗ "}</span>
+              {FLOOR.margin * 100}% margin floor
+              <span className="sr-only">{p.margin >= FLOOR.margin ? ": cleared" : ": missed"}</span>
             </span>
           </div>
         )}
       </div>
+      <p className="mt-2 text-[0.8125rem] text-ink-muted">{FEES_CHECKED_NOTE}</p>
       {note && <Tip>{note}</Tip>}
     </div>
   );

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { MISSIONS_OPEN } from "../_lib/features";
 import { lockScroll } from "../_lib/scroll-lock";
 import { COOKIES, WELCOME_NOTE, WELCOME_SIGNOFF, readPrefCookie, setPrefCookie } from "../_lib/welcome";
 import { fireConfetti } from "./confetti";
@@ -126,7 +127,7 @@ export function Welcome({ show, firstName, card, firstLessonHref }: Props) {
             <ol className="mt-5 space-y-3">
               {[
                 ["📘", "Learn", "Short lessons, one module at a time. Mark each one complete as you go."],
-                ["🎯", "Practise", "Missions turn each module into quick, game-style practice."],
+                ...(MISSIONS_OPEN ? [["🎯", "Practise", "Missions turn each module into quick, game-style practice."]] : []),
                 ["🏅", "Get certified", "Pass a module's exam to earn its certificate."],
                 ["💬", "Ask Jakub", "Stuck? Ask from any lesson and it opens on WhatsApp."],
               ].map(([emoji, title, body]) => (

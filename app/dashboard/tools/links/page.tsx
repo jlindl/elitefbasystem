@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { AppShell } from "../../_components/app-shell";
 import { BackToTop } from "../../_components/back-to-top";
 import { LinkDirectory, type DirectoryItem } from "../../_components/link-directory";
 import { PageHeader } from "../../_components/ui/page-header";
@@ -12,19 +11,20 @@ export const metadata: Metadata = {
 };
 
 export default async function LinksPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[1240px] space-y-6 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <PageHeader
           eyebrow={`Toolkit · ${links.length} resources`}
           title="Useful links"
-          description="Every tool and resource referenced throughout the course, in one place. Links open in a new tab."
+          description="Every tool and resource referenced throughout the course, in one place. Links open in a new tab. Prices and rules checked November 2026."
         />
         <LinkDirectory items={links as DirectoryItem[]} noun="resource" placeholder="Search a tool or resource…" />
       </div>
       <BackToTop />
-    </AppShell>
+    </>
   );
 }

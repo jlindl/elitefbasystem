@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Pitfall = {
   id: string;
@@ -12,172 +12,200 @@ type Pitfall = {
   preventable: boolean;
 };
 
+/** Text sizes that follow the member's reading-size setting. */
+const T = {
+  label: "text-[length:calc(0.75rem*var(--lesson-scale,1))]",
+  small: "text-[length:calc(0.85rem*var(--lesson-scale,1))]",
+  body: "text-[length:calc(0.9rem*var(--lesson-scale,1))]",
+  title: "text-[length:calc(1.125rem*var(--lesson-scale,1))]",
+};
+
 const PITFALLS: Pitfall[] = [
   {
     id: "name-mismatch",
     icon: "🪪",
     title: "Name mismatch between ID and bank",
-    symptom:
-      "Verification email reads 'the documents you submitted do not match the account details'.",
+    symptom: "Amazon says the documents you submitted don't match the details you entered.",
     cause:
-      "Common when middle names appear on the passport but not the bank statement, or when the bank holds an abbreviated form. Amazon's matcher is character-strict.",
+      "Often a middle name that's on your passport but not on your bank account, or a shortened first name. Amazon checks that names match exactly.",
     fix:
-      "Update the bank account to your full legal name with your bank first (takes 1 to 3 business days), then resubmit the same document. Do not edit the passport name to match the bank.",
+      "Ask your bank to update the account to your full legal name, then upload a new statement that shows it. Don't change your registration to match a shortened bank name: your ID is the one that counts.",
     preventable: true,
   },
   {
     id: "blurry-doc",
     icon: "📸",
-    title: "Document quality rejection",
-    symptom:
-      "'The image you submitted is not clear enough.' Sometimes accompanied by 'document edges not visible'.",
+    title: "Document photo rejected",
+    symptom: "Amazon says the image isn't clear enough, or that the edges of the document aren't visible.",
     cause:
-      "Phone photo with glare, finger in frame, or shadow across the MRZ (machine-readable zone) on a passport.",
+      "A phone photo with glare, a finger in the frame, a shadow across the machine-readable lines at the bottom of a passport photo page, or a cropped edge.",
     fix:
-      "Retake the photo on a dark flat surface in indirect natural light. Include all four corners of the document, no cropping, no filters. Submit as JPG or PNG, under 5MB.",
+      "Retake the photo on a flat, dark surface in good, even light. Show all four corners, with no cropping and no filters. Use the file types and size limit shown on the upload screen.",
     preventable: true,
   },
   {
-    id: "old-address",
+    id: "address",
     icon: "🏠",
-    title: "Address verification failure",
-    symptom:
-      "The postcard never arrives, or arrives but the PIN does not work when entered.",
+    title: "Address can't be verified",
+    symptom: "Amazon says it couldn't verify your address, or a postcard code doesn't arrive or doesn't work.",
     cause:
-      "The address on file no longer matches where you live, or the postcard was thrown out with junk mail.",
+      "The address you registered doesn't match your proof-of-address document, or it's a PO box or somewhere you can't receive post.",
     fix:
-      "Request a re-send from Account Information. If you have moved, update your address with HMRC and your bank first, then submit the change in Seller Central with a fresh proof of address.",
+      "Upload a bank statement (last 180 days) or a utility bill showing exactly the address you registered. If you're waiting for a postcard, ask for a new one from the Business Address and Phone Number page and use only the newest code.",
     preventable: true,
   },
   {
-    id: "video-noshow",
+    id: "video-call",
     icon: "🎥",
-    title: "Missed video verification",
-    symptom:
-      "Account status shows 'Pending verification' for weeks with no progress.",
+    title: "Video call missed or not passed",
+    symptom: "Amazon asked you for a video call, and your registration hasn't moved on since.",
     cause:
-      "You missed your scheduled video call slot, or the verifier could not match the person on camera to the ID.",
+      "The call was missed, or the agent couldn't match you or your documents to your registration.",
     fix:
-      "Book a new slot from the verification banner at the top of Seller Central. Show up early, sit in good light, have your physical ID ready and the camera at eye level.",
+      "Join an instant call, or book a new one, using the link in Amazon's email or the banner in Seller Central. Use Chrome (Safari on an iPhone or iPad), sit somewhere quiet and well lit, and have your original ID and bank statement ready.",
     preventable: true,
   },
   {
     id: "card-rejected",
     icon: "💳",
-    title: "Charge card rejected",
-    symptom:
-      "'We were unable to charge the card on file' notification on Day 2.",
+    title: "Card rejected",
+    symptom: "Amazon says it couldn't charge the card you added.",
     cause:
-      "Prepaid, virtual, or 3DS-blocked card. Or your bank blocked the £1 authorisation hold as suspicious.",
+      "A prepaid card, a card in someone else's name, or a security check (3D Secure) you didn't approve in your banking app.",
     fix:
-      "Add a different card from a high-street issuer or a major neobank. Call your bank first to whitelist Amazon if you stay with the same card.",
+      "Use a Visa, Mastercard or Amex card in your own name, and approve the check in your banking app when it pops up.",
+    preventable: true,
+  },
+  {
+    id: "bank-unverified",
+    icon: "🏦",
+    title: "Bank account not verified",
+    symptom: "Amazon asks you to upload a bank statement, or says it couldn't verify your bank account.",
+    cause:
+      "Amazon couldn't confirm the account automatically, for example because the name on it doesn't exactly match your registration.",
+    fix:
+      "Upload a bank statement dated within the last 180 days, in the same name as your registration. If the name on the account is different, ask your bank to correct it first.",
+    preventable: true,
+  },
+  {
+    id: "someone-else",
+    icon: "👪",
+    title: "Someone else's card or bank account",
+    symptom: "Amazon says the card or bank account doesn't match the person registering.",
+    cause: "The card or account belongs to a partner, a parent or a friend, not to you.",
+    fix: "Use a card and a bank account in your own name. Amazon pays your sales to the person registering, so both must be yours.",
     preventable: true,
   },
   {
     id: "linked-account",
     icon: "🔗",
-    title: "Suspected linked account",
-    symptom:
-      "Account suspended within 48 hours of registration with reference to Section 3 of the seller agreement.",
+    title: "Linked to another seller account",
+    symptom: "Amazon says your account may be related to another seller account, and stops your registration.",
     cause:
-      "Amazon detected an overlap (browser fingerprint, household IP, payment card, bank account) with an existing seller account that may have been previously suspended.",
+      "Amazon found a connection (the same device, internet connection, card or bank account) to another seller account, often one that was suspended.",
     fix:
-      "Open a Plan of Action case explaining the relationship (e.g. spouse, business partner). Be honest. Hiding linked accounts gets the new one banned too.",
-    preventable: false,
+      "To prevent it, register on your own device and internet connection, with a card and bank account only you use. If someone in your home already sells on Amazon, say so if Amazon asks. If it happens, reply honestly through the link in Amazon's message and explain the connection.",
+    preventable: true,
   },
-] as const;
+];
+
+/** On phones the detail panel sits under the tiles, so bring it into view after a tap. */
+function revealOnPhone(el: HTMLElement | null) {
+  if (!el || !window.matchMedia("(max-width: 767px)").matches) return;
+  const top = el.getBoundingClientRect().top;
+  if (top >= 0 && top < window.innerHeight * 0.6) return;
+  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+}
 
 export function ApprovalPitfalls() {
   const [activeId, setActiveId] = useState<string>(PITFALLS[0].id);
+  const panelRef = useRef<HTMLDivElement>(null);
   const active = PITFALLS.find((p) => p.id === activeId) ?? PITFALLS[0];
+
+  function select(id: string) {
+    setActiveId(id);
+    revealOnPhone(panelRef.current);
+  }
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-rose-50/30 p-5 md:p-6">
-      <p className="text-center font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle mb-1">
-        ⚠️ Common Approval Pitfalls · Tap one
+      <p className={`text-center font-mono ${T.label} tracking-[0.14em] uppercase text-ink-subtle mb-1`}>
+        <span aria-hidden>⚠️ </span>Common Approval Pitfalls
+        <span aria-hidden> · </span>
+        <span className="sr-only">. </span>Tap one
       </p>
-      <p className="text-center text-[0.85rem] text-ink-muted mb-5">
-        The six failure modes that account for almost every rejection during
-        verification. Five are preventable.
+      <p className={`text-center ${T.small} text-ink-muted mb-5`}>
+        Common reasons verification fails, and how to fix each one.
       </p>
 
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 mb-5">
+      <p aria-live="polite" className="sr-only">
+        {`Showing: ${active.title}`}
+      </p>
+
+      <div role="group" aria-label="Approval pitfalls" className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-5">
         {PITFALLS.map((p) => {
           const isActive = activeId === p.id;
           return (
             <button
               key={p.id}
               type="button"
-              onClick={() => setActiveId(p.id)}
+              aria-pressed={isActive}
+              onClick={() => select(p.id)}
               className={`relative rounded-xl border-2 p-3 text-left transition-all duration-200 ${
                 isActive
-                  ? "border-rose-400 bg-rose-50 ring-4 ring-rose-300/30 -translate-y-0.5 shadow-md"
-                  : "border-line bg-surface hover:border-ink/30 hover:-translate-y-0.5"
+                  ? "border-rose-400 bg-rose-50 ring-4 ring-rose-300/30 motion-safe:-translate-y-0.5 shadow-md"
+                  : "border-line bg-surface hover:border-ink/30 motion-safe:hover:-translate-y-0.5"
               }`}
             >
-              <span className="text-2xl leading-none">{p.icon}</span>
-              <p
-                className={`mt-2 font-display text-[0.85rem] font-bold leading-tight ${
+              <span aria-hidden className="block text-2xl leading-none">
+                {p.icon}
+              </span>
+              <span
+                className={`mt-2 block font-display ${T.small} font-bold leading-tight ${
                   isActive ? "text-rose-900" : "text-ink"
                 }`}
               >
                 {p.title}
-              </p>
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-xl border-2 border-rose-300 bg-white p-5 md:p-6">
+      <div ref={panelRef} className="scroll-mt-28 rounded-xl border-2 border-rose-300 bg-white p-5 md:p-6">
         <div className="flex items-start justify-between gap-3 mb-4 pb-4 border-b border-line">
           <div className="flex items-start gap-3 flex-1 min-w-0">
-            <span className="text-3xl leading-none flex-shrink-0">
+            <span aria-hidden className="text-3xl leading-none flex-shrink-0">
               {active.icon}
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700">
-                Failure mode
-              </p>
-              <h4 className="font-display text-lg font-bold text-ink leading-tight mt-1">
-                {active.title}
-              </h4>
+              <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700`}>Pitfall</p>
+              <h4 className={`font-display ${T.title} font-bold text-ink leading-tight mt-1`}>{active.title}</h4>
             </div>
           </div>
           <span
-            className={`flex-shrink-0 inline-flex h-6 px-2 items-center rounded-full font-mono text-[0.55rem] font-bold tracking-[0.1em] uppercase ${
-              active.preventable
-                ? "bg-emerald-100 text-emerald-800"
-                : "bg-amber-100 text-amber-800"
+            className={`flex-shrink-0 inline-flex min-h-6 px-2 items-center rounded-full font-mono ${T.label} font-bold tracking-[0.08em] uppercase ${
+              active.preventable ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"
             }`}
           >
-            {active.preventable ? "✓ Preventable" : "⚠ Out of your control"}
+            <span aria-hidden>{active.preventable ? "✓ " : "! "}</span>
+            {active.preventable ? "Preventable" : "Harder to prevent"}
           </span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700 mb-1.5">
-              Symptom
-            </p>
-            <p className="text-[0.88rem] text-ink leading-relaxed">
-              {active.symptom}
-            </p>
+            <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>What you see</p>
+            <p className={`${T.body} text-ink leading-relaxed`}>{active.symptom}</p>
           </div>
           <div>
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-rose-700 mb-1.5">
-              Root cause
-            </p>
-            <p className="text-[0.88rem] text-ink leading-relaxed">
-              {active.cause}
-            </p>
+            <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-rose-700 mb-1.5`}>Why it happens</p>
+            <p className={`${T.body} text-ink leading-relaxed`}>{active.cause}</p>
           </div>
           <div>
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-emerald-700 mb-1.5">
-              Fix
-            </p>
-            <p className="text-[0.88rem] text-ink leading-relaxed">
-              {active.fix}
-            </p>
+            <p className={`font-mono ${T.label} tracking-[0.14em] uppercase text-emerald-700 mb-1.5`}>The fix</p>
+            <p className={`${T.body} text-ink leading-relaxed`}>{active.fix}</p>
           </div>
         </div>
       </div>

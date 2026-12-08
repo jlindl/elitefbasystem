@@ -151,7 +151,7 @@ export function ModuleExam({ questions, moduleId, moduleName, moduleNumber, pass
               <p className="flex gap-3 font-medium leading-snug text-ink">
                 <span
                   className={`inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg px-1.5 font-mono text-[0.72rem] font-bold ${
-                    submitted ? (choice === q.correctIndex ? "bg-emerald-500 text-white" : "bg-rose-500 text-white") : choice !== undefined ? "bg-ink text-white" : "bg-surface-alt text-ink-subtle"
+                    submitted ? (choice === q.correctIndex ? "bg-emerald-700 text-white" : "bg-rose-700 text-white") : choice !== undefined ? "bg-ink text-white" : "bg-surface-alt text-ink-subtle"
                   }`}
                 >
                   {qi + 1}
@@ -184,7 +184,7 @@ export function ModuleExam({ questions, moduleId, moduleName, moduleNumber, pass
                     >
                       <span
                         className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[0.65rem] font-bold ${
-                          isCorrect ? "border-emerald-500 bg-emerald-500 text-white" : isWrong ? "border-rose-500 bg-rose-500 text-white" : isChoice ? "border-accent bg-accent text-white" : "border-line text-transparent"
+                          isCorrect ? "border-emerald-700 bg-emerald-700 text-white" : isWrong ? "border-rose-700 bg-rose-700 text-white" : isChoice ? "border-accent bg-accent text-white" : "border-line text-transparent"
                         }`}
                       >
                         {isCorrect ? "✓" : isWrong ? "✗" : "●"}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight } from "@/app/components/icons";
-import { AppShell } from "../../_components/app-shell";
 import { AskJakubCard, AskJakubProvider, SelectionAsk } from "../../_components/ask-jakub";
 import { LessonRow } from "../../_components/lesson-row";
 import { MissionCard } from "../../_components/mission-map";
@@ -12,6 +11,7 @@ import { ModuleTabs } from "../../_components/module-tabs";
 import { ProgressBar } from "../../_components/ui/progress-bar";
 import { getCourse, getGameStats, moduleTitle, tabsForModule } from "../../_lib/course";
 import { getCurrentStudent } from "../../_lib/get-student";
+import { MISSIONS_OPEN } from "../../_lib/features";
 import { missionsForModule } from "../../_lib/missions";
 import { MODULE_EXAM_PASS_THRESHOLD, MODULE_QUIZZES } from "../../_lib/module-quizzes";
 import { firstUnfinished, formatDuration, lessonCount, moduleMinutes, moduleStatus } from "../../_lib/module-status";
@@ -44,8 +44,9 @@ export default async function ModulePage({ params }: { params: Params }) {
   const pct = s.key === "passed" ? 100 : total ? Math.round((m.done / total) * 100) : 0;
   const upNext = m.structured ? firstUnfinished(m) : null;
   const quiz = MODULE_QUIZZES[m.id];
-  const missions = missionsForModule(m.id);
-  const videos = m.structured ? splitVideoFromBlocks(modulesData[index].blocks as Block[]).videos : [];
+  const missions = MISSIONS_OPEN ? missionsForModule(m.id) : [];
+  // Only intro videos that actually have a file; empty placeholders are hidden.
+  const videos = m.structured ? splitVideoFromBlocks(modulesData[index].blocks as Block[]).videos.filter((v) => v.src) : [];
 
   // The one obvious next action for this module.
   const cta = m.locked
@@ -91,7 +92,7 @@ export default async function ModulePage({ params }: { params: Params }) {
   }
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[960px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <nav aria-label="Breadcrumb" className="dash-rise" style={{ ["--i" as string]: 0 }}>
           <ol className="flex flex-wrap items-center gap-1.5 text-[0.9375rem]">
@@ -275,6 +276,6 @@ export default async function ModulePage({ params }: { params: Params }) {
           </Link>
         </p>
       </div>
-    </AppShell>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type Requirement = {
   id: string;
@@ -8,6 +8,8 @@ type Requirement = {
   icon: string;
   title: string;
   required: boolean;
+  /** Shown on the badge: when the item is needed. */
+  badge: string;
   what: string;
   where: string;
   watchOut?: string;
@@ -20,11 +22,12 @@ const REQUIREMENTS: Requirement[] = [
     icon: "🏷️",
     title: "FNSKU Label",
     required: true,
-    what: "The barcode-and-text label Amazon generates for your specific SKU. It encodes which seller, which product, and which condition. Every individual sellable unit needs one.",
+    badge: "Required",
+    what: "The barcode-and-text label Amazon creates for your product (SKU). It tells the warehouse which seller, which product and which condition. Every unit you send needs one, and it must be the only barcode on the unit that can be scanned.",
     where:
-      "Stuck to the outside of the polybag on the flattest face, clearly visible and not obscured by folds, tape, or other labels. The barcode must scan flat.",
+      "On the outside of the sealed bag, on its flattest side, where the label lies smooth: at least 6 mm from any edge, and not over a seam, fold, corner or the sealed edge. Never over warnings, ingredients, allergens or dates: move it to another flat spot instead.",
     watchOut:
-      "Do not cover any existing barcode on the product (if one happens to be visible through the bag) with the FNSKU label. Amazon's scanner can pick up the wrong code. Position the FNSKU so it is the only scannable barcode on the package.",
+      "Before you bag the bundle, hide every barcode on the items inside. Either turn each item so its barcode faces inward, or cover it with a blank white label you can't scan through. Then stick the FNSKU on the outside of the bag. Test it: scan the sealed bag from every side. Only the FNSKU should read. Never cover warnings, ingredients, allergens or best-before dates.",
   },
   {
     id: "suffocation",
@@ -32,23 +35,25 @@ const REQUIREMENTS: Requirement[] = [
     icon: "⚠️",
     title: "Suffocation Warning",
     required: true,
-    what: "A printed warning notice required on every polybag with an opening 12.5 cm or wider. The exact wording is mandated by Amazon: 'WARNING: To avoid danger of suffocation, keep this plastic bag away from babies and children. Do not use this bag in cribs, beds, carriages or playpens. This bag is not a toy.'",
+    badge: "Required",
+    what: "A printed warning needed on any polybag with an opening of more than 12 cm, which means every bag big enough for a bundle. Any clear suffocation warning is fine: Amazon gives an example, not a fixed text. A typical wording is: 'Warning: To avoid danger of suffocation, keep this plastic bag away from babies and children.' Pre-printed FBA bags often carry a longer version, which is also fine.",
     where:
-      "Either pre-printed directly onto the polybag (the easiest route, sold this way on most supply stores), or as a separate printed label attached to the bag. Front face, large enough to read at arm's length.",
+      "Printed on the bag (the easiest route: most FBA polybags are sold this way), or as a separate warning label stuck on the bag. Make sure it is easy to read and not covered by another label.",
     watchOut:
-      "Pre-printed bags are about 10p more expensive per bag but save you a label-printing step every time. For a first shipment of 25 to 50 units, pre-printed is the cleaner choice.",
+      "Pre-printed bags cost a little more per bag but save you printing and sticking a warning on every unit. For your first 10 to 12 bundles, pre-printed bags are the simplest choice.",
   },
   {
     id: "do-not-separate",
     num: 3,
     icon: "🔗",
-    title: "Do Not Separate Label",
+    title: "'Sold as Set' Label",
     required: true,
-    what: "A bright label, usually red with bold black text reading 'DO NOT SEPARATE - SOLD AS SET', required on every bundle that contains more than one physical unit sold under a single SKU (a 3-pack, a 2-pack, a complementary pair).",
+    badge: "Required for sets",
+    what: "A clear label (any colour) on the outside of the bag that says 'Sold as set', 'Ready to ship' or 'This is a set. Do not separate.' It tells warehouse staff to keep the items together as one unit. Ready-made rolls are usually bright yellow or red, which is fine but not required.",
     where:
-      "Front of the polybag, clearly visible alongside the FNSKU. Amazon's warehouse staff need to see it at a glance so they pick the whole bundle together.",
+      "On the outside of the bag, next to the FNSKU but not covering it, where warehouse staff can see it at a glance.",
     watchOut:
-      "If your bundle is a single unit (one shampoo bottle, one set of cutlery in one box), this label is not required. It is mandatory for any multi-unit single-SKU bundle, which is most of what we sell in this course.",
+      "If your bundle is a single item (one bottle, one boxed cutlery set), you don't need it. Every bag that holds more than one item does, which is most bundles in this course, so treat it as required.",
   },
   {
     id: "brand-sticker",
@@ -56,37 +61,37 @@ const REQUIREMENTS: Requirement[] = [
     icon: "🎨",
     title: "Brand or Shop Sticker",
     required: false,
-    what: "A small adhesive sticker with your trading name, logo, or shop name. Often a 30 to 50 mm circle or square in a brand colour. Adds a finished feel and signals to the customer that someone actually packed this.",
+    badge: "Optional",
+    what: "An optional small sticker with your shop or brand name. Only use one if your listing's brand name is exactly the name on the sticker.",
     where:
-      "Anywhere visible on the polybag. Front face works well; some sellers put it on the back so it does not compete with the FNSKU label for visual attention.",
+      "Anywhere on the bag where it does not cover the FNSKU, the suffocation warning or the 'Sold as set' label.",
     watchOut:
-      "Optional from Amazon's perspective, but this same sticker doubles as the permanent brand marker that satisfies the GTIN exemption requirement from Module 4 Lesson 2. Worth applying for that reason alone.",
+      "If your listing's brand is 'Generic', leave it off: a product with any visible brand name or logo can't be sold as Generic. A sticker on the bag is also not the permanent branding a GTIN exemption or Brand Registry needs; that has to be on the product or its own packaging (see Module 4).",
   },
 ];
 
 export function PolybagRequirements() {
   const [activeId, setActiveId] = useState<string>(REQUIREMENTS[0].id);
-  const active =
-    REQUIREMENTS.find((r) => r.id === activeId) ?? REQUIREMENTS[0];
+  const active = REQUIREMENTS.find((r) => r.id === activeId) ?? REQUIREMENTS[0];
+  const panelId = useId();
 
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-gradient-to-br from-slate-50 via-surface to-amber-50/30 p-5 md:p-6">
-      <div className="flex items-center justify-between mb-1">
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          🛍️ The Polybag Anatomy
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+        <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle">
+          <span aria-hidden="true">🛍️ </span>The Polybag Anatomy
         </p>
-        <p className="font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          3 required · 1 optional
-        </p>
+        <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-ink-subtle">3 required, 1 optional</p>
       </div>
-      <p className="text-[0.85rem] text-ink-muted mb-5">
-        Every polybagged bundle you send into FBA carries the same set of
-        labels and markings. Three are required by Amazon for the bundle to
-        pass receiving; one is optional but worth doing. Tap a requirement
-        below for what it is, where it goes, and the gotcha to avoid.
+      <p className="text-[length:calc(0.85rem*var(--lesson-scale,1))] text-ink-muted mb-5">
+        These are the labels and markings that go on a bagged bundle. Three
+        are required for the bag to pass receiving (the
+        &lsquo;Sold as set&rsquo; label only when the bag holds more than one
+        item); the fourth is optional, and only for some listings. Tap a tile
+        to see what it is, where it goes and the mistake to avoid.
       </p>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
+      <div role="group" aria-label="Polybag labels and warnings" className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
         {REQUIREMENTS.map((r) => {
           const isActive = activeId === r.id;
           return (
@@ -94,73 +99,66 @@ export function PolybagRequirements() {
               key={r.id}
               type="button"
               onClick={() => setActiveId(r.id)}
-              className={`text-left rounded-xl border-2 px-3 py-3 transition-all duration-150 ${
-                isActive
-                  ? "border-amber-400 bg-amber-50 ring-2 ring-amber-200"
-                  : "border-line bg-surface hover:border-ink/30"
+              aria-pressed={isActive}
+              aria-controls={panelId}
+              className={`min-h-[44px] text-left rounded-xl border-2 px-3 py-3 transition-all duration-150 ${
+                isActive ? "border-amber-500 bg-amber-50 ring-2 ring-amber-200" : "border-line bg-surface hover:border-ink/30"
               }`}
             >
-              <div className="flex items-baseline justify-between gap-1">
-                <span className="text-xl leading-none">{r.icon}</span>
-                <span className="font-mono text-[0.55rem] tracking-[0.1em] uppercase text-ink-subtle">
-                  #{r.num}
+              <span className="flex items-baseline justify-between gap-1">
+                <span aria-hidden="true" className="text-xl leading-none">
+                  {r.icon}
                 </span>
-              </div>
-              <p
-                className={`font-display font-semibold text-[0.8rem] leading-tight mt-1 ${
+                <span className="font-mono text-[0.75rem] tracking-[0.1em] uppercase text-ink-subtle">#{r.num}</span>
+              </span>
+              <span
+                className={`mt-1 block font-display font-semibold text-[length:calc(0.8rem*var(--lesson-scale,1))] leading-tight ${
                   isActive ? "text-amber-900" : "text-ink"
                 }`}
               >
                 {r.title}
-              </p>
+              </span>
+              {isActive && (
+                <span aria-hidden="true" className="mt-1 block text-[0.75rem] font-semibold text-amber-900">
+                  ✓ Showing
+                </span>
+              )}
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-2xl border-2 border-amber-300 bg-white p-5 md:p-6">
+      <div id={panelId} aria-live="polite" className="rounded-2xl border-2 border-amber-300 bg-white p-5 md:p-6">
         <div className="flex items-start gap-3 mb-4 pb-4 border-b border-line">
-          <span className="text-4xl leading-none flex-shrink-0">
+          <span aria-hidden="true" className="text-4xl leading-none flex-shrink-0">
             {active.icon}
           </span>
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-baseline gap-2">
-              <h4 className="font-display text-xl font-bold text-ink leading-tight">
-                {active.title}
-              </h4>
+              <h4 className="font-display text-xl font-bold text-ink leading-tight">{active.title}</h4>
               <span
-                className={`inline-flex h-5 px-2 items-center rounded-full font-mono text-[0.55rem] font-semibold tracking-[0.1em] uppercase ${
-                  active.required
-                    ? "bg-rose-100 text-rose-800"
-                    : "bg-emerald-100 text-emerald-800"
+                className={`inline-flex min-h-5 px-2 items-center rounded-full font-mono text-[0.75rem] font-semibold tracking-[0.06em] uppercase ${
+                  active.required ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"
                 }`}
               >
-                {active.required ? "Required" : "Optional"}
+                {active.badge}
               </span>
             </div>
           </div>
         </div>
 
-        <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-amber-700 mb-1.5">
-          What it is
-        </p>
-        <p className="text-[0.92rem] text-ink leading-relaxed">{active.what}</p>
+        <p className="font-mono text-[0.75rem] tracking-[0.12em] uppercase text-amber-800 mb-1.5">What it is</p>
+        <p className="text-[length:calc(0.92rem*var(--lesson-scale,1))] text-ink leading-relaxed">{active.what}</p>
 
-        <p className="font-mono text-[0.6rem] tracking-[0.12em] uppercase text-amber-700 mt-4 mb-1.5">
-          Where it goes
-        </p>
-        <p className="text-[0.92rem] text-ink leading-relaxed">
-          {active.where}
-        </p>
+        <p className="font-mono text-[0.75rem] tracking-[0.12em] uppercase text-amber-800 mt-4 mb-1.5">Where it goes</p>
+        <p className="text-[length:calc(0.92rem*var(--lesson-scale,1))] text-ink leading-relaxed">{active.where}</p>
 
         {active.watchOut && (
           <div className="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3">
-            <p className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-amber-700 mb-1">
-              ⚠️ Watch out
+            <p className="font-mono text-[0.75rem] tracking-[0.14em] uppercase text-amber-800 mb-1">
+              <span aria-hidden="true">⚠️ </span>Watch out
             </p>
-            <p className="text-[0.85rem] text-amber-900 leading-relaxed">
-              {active.watchOut}
-            </p>
+            <p className="text-[length:calc(0.85rem*var(--lesson-scale,1))] text-amber-900 leading-relaxed">{active.watchOut}</p>
           </div>
         )}
       </div>

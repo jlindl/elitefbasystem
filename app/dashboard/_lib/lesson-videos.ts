@@ -46,7 +46,264 @@ export type LessonVideo = {
   chapters?: [string, string][];
 };
 
-export const LESSON_VIDEOS: Record<string, LessonVideo> = {};
+export const LESSON_VIDEOS: Record<string, LessonVideo> = {
+  // Served from my-app/public/lesson-videos. Source: video-studio/premium/lessons/M1L1.html.
+  "1/basics": {
+    src: "/lesson-videos/m1-l1-the-basics-of-amazon-fba.mp4?v=2",
+    captions: "/lesson-videos/m1-l1-the-basics-of-amazon-fba.vtt?v=2",
+    chapters: [
+      ["0:00", "The myth"],
+      ["0:23", "Strip it back"],
+      ["0:37", "What FBA means"],
+      ["0:52", "Who does what"],
+      ["1:13", "Day to day"],
+      ["1:37", "FBM or FBA"],
+      ["2:04", "After you ship"],
+      ["2:32", "The Prime badge"],
+      ["2:46", "What the badge does"],
+      ["3:16", "How you make money"],
+      ["3:52", "The common mistake"],
+      ["4:23", "One number to remember"],
+      ["4:36", "What the gurus say"],
+      ["4:48", "Lean, Validate, Scale"],
+      ["5:26", "Quick question"],
+      ["5:50", "Check you can sell it"],
+      ["6:14", "Your next steps"],
+      ["6:39", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M1L2.html.
+  "1/infrastructure": {
+    src: "/lesson-videos/m1-l2-how-the-infrastructure-works.mp4",
+    captions: "/lesson-videos/m1-l2-how-the-infrastructure-works.vtt",
+    chapters: [
+      ["0:00", "The whole journey"],
+      ["0:19", "The four steps"],
+      ["0:59", "Prep and label"],
+      ["1:24", "Create your shipment"],
+      ["1:55", "Where your stock lives"],
+      ["2:13", "Four stock statuses"],
+      ["2:47", "The aged stock charge"],
+      ["3:21", "Order to doorstep"],
+      ["3:57", "When things go wrong"],
+      ["4:15", "Customer service"],
+      ["4:41", "What a return costs"],
+      ["5:18", "Quick question"],
+      ["5:42", "Your next steps"],
+      ["6:05", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M1L3.html.
+  "1/prime": {
+    src: "/lesson-videos/m1-l3-the-prime-badge.mp4",
+    captions: "/lesson-videos/m1-l3-the-prime-badge.vtt",
+    chapters: [
+      ["0:00", "One small badge"],
+      ["0:15", "What Prime is"],
+      ["0:37", "What the badge promises"],
+      ["0:59", "The speed is real"],
+      ["1:19", "Why the badge wins sales"],
+      ["1:57", "Not magic"],
+      ["2:10", "Prime or non-Prime"],
+      ["2:39", "Try it now"],
+      ["2:54", "How Prime members shop"],
+      ["3:24", "Get the basics right"],
+      ["3:44", "Two routes to the badge"],
+      ["4:22", "We always use FBA"],
+      ["4:40", "Quick question"],
+      ["5:07", "Your next steps"],
+      ["5:32", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M1L5.html.
+  "1/case_study": {
+    src: "/lesson-videos/m1-l5-case-study-our-blueprint.mp4",
+    captions: "/lesson-videos/m1-l5-case-study-our-blueprint.vtt",
+    chapters: [
+      ["0:00", "It starts on a shelf"],
+      ["0:21", "ASIN and SKU"],
+      ["0:41", "The Buy Box"],
+      ["0:57", "A new product"],
+      ["1:18", "A head start, not a lock"],
+      ["1:42", "Policy watch"],
+      ["2:06", "Three phases"],
+      ["2:25", "Phase 1 · Discovery"],
+      ["2:51", "Phase 2 · Validation"],
+      ["3:29", "Phase 3 · Scale"],
+      ["3:50", "What it teaches"],
+      ["4:17", "What could go wrong"],
+      ["4:45", "Quick question"],
+      ["5:10", "Your next steps"],
+      ["5:33", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M1L6.html.
+  "1/unit_economics": {
+    src: "/lesson-videos/m1-l6-unit-economics.mp4",
+    captions: "/lesson-videos/m1-l6-unit-economics.vtt",
+    chapters: [
+      ["0:00", "Learn to say no"],
+      ["0:18", "One number"],
+      ["0:46", "The full sum"],
+      ["1:07", "The operator mindset"],
+      ["1:24", "A single item"],
+      ["1:47", "The bundle"],
+      ["2:07", "Why bundles win"],
+      ["2:27", "The three levers"],
+      ["3:07", "The four targets"],
+      ["3:40", "Where it goes wrong"],
+      ["4:17", "Stacking bundles"],
+      ["4:39", "The VAT threshold"],
+      ["5:11", "Quick question"],
+      ["5:36", "Your next steps"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M1L4.html.
+  "1/fees": {
+    src: "/lesson-videos/m1-l4-storage-and-fees.mp4",
+    captions: "/lesson-videos/m1-l4-storage-and-fees.vtt",
+    chapters: [
+      ["0:00", "Know every fee"],
+      ["0:21", "The big picture"],
+      ["0:53", "The referral fee"],
+      ["1:31", "The fulfilment fee"],
+      ["2:01", "Dimensional weight"],
+      ["2:35", "Monthly storage"],
+      ["3:12", "Other charges"],
+      ["3:42", "The size traps"],
+      ["4:18", "The price trap"],
+      ["4:57", "Pack it tight"],
+      ["5:25", "Three example bundles"],
+      ["6:12", "When you get paid"],
+      ["6:35", "Quick question"],
+      ["7:06", "Your next steps"],
+      ["7:33", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L1.html.
+  "2/preflight": {
+    src: "/lesson-videos/m2-l1-before-you-begin.mp4",
+    captions: "/lesson-videos/m2-l1-before-you-begin.vtt",
+    chapters: [
+      ["0:00", "Not a quick form"],
+      ["0:21", "This module"],
+      ["0:42", "What you don't need"],
+      ["0:55", "Individual first"],
+      ["1:25", "Why not a company now"],
+      ["1:48", "Preparation beats speed"],
+      ["2:12", "Checklist · documents"],
+      ["2:42", "Checklist · details"],
+      ["3:02", "The shortened name"],
+      ["3:19", "Two more to avoid"],
+      ["3:41", "Tax in two minutes"],
+      ["4:30", "Quick question"],
+      ["4:57", "Your next steps"],
+      ["5:28", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L2.html.
+  "2/plans": {
+    src: "/lesson-videos/m2-l2-choosing-your-selling-plan.mp4",
+    captions: "/lesson-videos/m2-l2-choosing-your-selling-plan.vtt",
+    chapters: [
+      ["0:00", "Two plans, one decision"],
+      ["0:15", "Individual vs Professional"],
+      ["0:37", "34 sales a month"],
+      ["0:55", "What Professional unlocks"],
+      ["1:23", "When we upgrade"],
+      ["1:40", "Why then"],
+      ["2:04", "How to upgrade"],
+      ["2:28", "Your first month in numbers"],
+      ["2:58", "New-seller incentives"],
+      ["3:24", "Quick question"],
+      ["3:48", "Your next steps"],
+      ["4:09", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L3.html.
+  "2/registration": {
+    src: "/lesson-videos/m2-l3-applying-step-by-step.mp4",
+    captions: "/lesson-videos/m2-l3-applying-step-by-step.vtt",
+    chapters: [
+      ["0:00", "Where it becomes real"],
+      ["0:15", "Before you click sign up"],
+      ["0:42", "The eight screens"],
+      ["1:00", "Step 1 · Pick Individual"],
+      ["1:30", "Step 2 · Create your account"],
+      ["1:55", "Step 3 · Choose individual"],
+      ["2:35", "Two different Individuals"],
+      ["2:59", "Step 4 · Your personal details"],
+      ["3:39", "Step 5 · Card details"],
+      ["4:05", "Step 6 · Store and products"],
+      ["4:43", "Step 7 · Bank account"],
+      ["5:10", "Step 8 · Identity check"],
+      ["5:42", "After you submit"],
+      ["6:12", "Spot fake emails"],
+      ["6:30", "Quick question"],
+      ["7:02", "Your next steps"],
+      ["7:30", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L4.html.
+  "2/approval": {
+    src: "/lesson-videos/m2-l4-verification-and-approval.mp4",
+    captions: "/lesson-videos/m2-l4-verification-and-approval.vtt",
+    chapters: [
+      ["0:00", "A matching exercise"],
+      ["0:18", "What it's for"],
+      ["0:39", "The checks, in layers"],
+      ["0:56", "If Amazon asks for a video call"],
+      ["1:18", "Getting ready for the call"],
+      ["1:49", "If you don't know an answer"],
+      ["2:05", "Where things go wrong"],
+      ["2:43", "Where things go wrong, continued"],
+      ["3:21", "If verification fails"],
+      ["3:38", "Never a second account"],
+      ["4:04", "Quick question"],
+      ["4:33", "Your next steps"],
+      ["4:58", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L5.html.
+  "2/tour": {
+    src: "/lesson-videos/m2-l5-seller-central-tour.mp4",
+    captions: "/lesson-videos/m2-l5-seller-central-tour.vtt",
+    chapters: [
+      ["0:00", "One website"],
+      ["0:17", "Learn the jobs, not the menus"],
+      ["0:36", "The eight jobs"],
+      ["0:57", "Products and stock"],
+      ["1:30", "Orders and payouts"],
+      ["1:57", "Account Health"],
+      ["2:26", "Settings, prices and later"],
+      ["2:54", "Practise · missing stock"],
+      ["3:16", "Practise · bank details"],
+      ["3:29", "Your weekly rhythm"],
+      ["4:00", "Quick question"],
+      ["4:27", "Your next steps"],
+      ["4:50", "Up next"],
+    ],
+  },
+  // Source: video-studio/premium/lessons/M2L6.html.
+  "2/hygiene": {
+    src: "/lesson-videos/m2-l6-day-one-account-hygiene.mp4",
+    captions: "/lesson-videos/m2-l6-day-one-account-hygiene.vtt",
+    chapters: [
+      ["0:00", "Three things that catch beginners"],
+      ["0:17", "Your job now"],
+      ["0:38", "Critical 1 · Two-step verification"],
+      ["1:04", "Critical 2 · Tax information"],
+      ["1:34", "Critical 3 · Bank account"],
+      ["2:00", "Critical 4 · Damaged stock"],
+      ["2:37", "Your first week"],
+      ["3:02", "Later in the course"],
+      ["3:26", "A weekly rhythm"],
+      ["3:50", "Prevention beats cure"],
+      ["4:02", "Quick question"],
+      ["4:27", "Your next steps"],
+    ],
+  },
+};
 
 export function lessonVideo(moduleNumber: number, lessonId: string): LessonVideo | null {
   return LESSON_VIDEOS[`${moduleNumber}/${lessonId}`] ?? null;
@@ -98,7 +355,7 @@ export function formatTime(seconds: number): string {
  *   "1/unit_economics"   Lesson 6: Unit Economics
  *   "2/preflight"        Lesson 1: Before You Begin
  *   "2/plans"            Lesson 2: Choosing Your Selling Plan
- *   "2/registration"     Lesson 3: Walking Through the Wizard
+ *   "2/registration"     Lesson 3: Applying, Step by Step
  *   "2/approval"         Lesson 4: Verification & Approval
  *   "2/tour"             Lesson 5: Seller Central Tour
  *   "2/hygiene"          Lesson 6: Day-One Account Hygiene

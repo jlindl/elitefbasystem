@@ -1,100 +1,106 @@
 const comparisons = [
   {
-    category: "Trust Level",
-    prime: "Instant Amazon-backed trust",
-    nonPrime: "Unknown seller, buyer hesitation",
-    primeIcon: "✅",
-    nonPrimeIcon: "❌",
+    category: "Trust",
+    prime: "Amazon-backed delivery and returns",
+    nonPrime: "Unknown seller, more hesitation",
   },
   {
-    category: "Customer Filter Visibility",
-    prime: "Visible to 80%+ of active buyers",
-    nonPrime: 'Hidden from "Prime Only" filters',
-    primeIcon: "👁️",
-    nonPrimeIcon: "🙈",
+    category: "The Prime filter",
+    prime: "Shown to shoppers using the Prime filter",
+    nonPrime: "Hidden when the Prime filter is on",
   },
   {
-    category: "Delivery Speed",
-    prime: "Next-day delivery",
-    nonPrime: "5-14 day delivery",
-    primeIcon: "⚡",
-    nonPrimeIcon: "🐢",
+    category: "Delivery speed",
+    prime: "Usually One-Day for Prime members",
+    nonPrime: "Set by the seller, often slower",
   },
   {
-    category: "Price Flexibility",
-    prime: "Can charge premium prices",
-    nonPrime: "Must compete on price",
-    primeIcon: "💰",
-    nonPrimeIcon: "📉",
+    category: "Price flexibility",
+    prime: "Can often hold a slightly higher price",
+    nonPrime: "Often has to compete on price",
   },
   {
-    category: "Customer Support",
-    prime: "Amazon handles returns & issues",
-    nonPrime: "You handle everything",
-    primeIcon: "🛡️",
-    nonPrimeIcon: "😰",
+    category: "Customer support",
+    prime: "Amazon handles delivery questions and returns",
+    nonPrime: "The seller handles everything",
   },
 ];
+
+const PRIME_HEADER = "Prime (FBA)";
+const NON_PRIME_HEADER = "Non-Prime (FBM)";
 
 export function PrimeComparison() {
   return (
     <div className="my-8 rounded-2xl border-2 border-line bg-surface overflow-hidden">
-      <div className="grid grid-cols-[1.1fr_1fr_1fr] bg-slate-50 border-b-2 border-line">
-        <div className="px-4 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-ink-subtle">
-          Benefit
-        </div>
-        <div className="px-4 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-emerald-700 border-l border-line flex items-center gap-2">
-          <span>⭐</span>
-          <span>Prime (FBA)</span>
-        </div>
-        <div className="px-4 py-3 font-mono text-[0.65rem] tracking-[0.14em] uppercase text-rose-700 border-l border-line flex items-center gap-2">
-          <span>📦</span>
-          <span>Non-Prime (FBM)</span>
-        </div>
-      </div>
+      {/* Wider screens: a real table, so screen readers know which column each cell belongs to. */}
+      <table className="hidden sm:table w-full border-collapse text-left">
+        <caption className="sr-only">Prime (FBA) compared with non-Prime (FBM) offers</caption>
+        <thead className="bg-slate-50 border-b-2 border-line">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-ink-subtle font-semibold">
+              Benefit
+            </th>
+            <th scope="col" className="px-4 py-3 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-emerald-800 font-semibold border-l border-line">
+              <span aria-hidden>⭐ </span>
+              {PRIME_HEADER}
+            </th>
+            <th scope="col" className="px-4 py-3 font-mono text-[0.75rem] tracking-[0.12em] uppercase text-rose-800 font-semibold border-l border-line">
+              <span aria-hidden>📦 </span>
+              {NON_PRIME_HEADER}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparisons.map((row, i) => (
+            <tr key={row.category} className={`${i % 2 === 0 ? "bg-white" : "bg-slate-50/50"} ${i < comparisons.length - 1 ? "border-b border-line" : ""}`}>
+              <th scope="row" className="px-4 py-4 font-semibold text-ink text-[0.875rem] align-top">
+                {row.category}
+              </th>
+              <td className="px-4 py-4 border-l border-line align-top text-[length:calc(0.875rem*var(--lesson-scale,1))] text-emerald-900 leading-snug">
+                <span aria-hidden className="mr-1.5">
+                  ✅
+                </span>
+                {row.prime}
+              </td>
+              <td className="px-4 py-4 border-l border-line align-top text-[length:calc(0.875rem*var(--lesson-scale,1))] text-rose-900 leading-snug">
+                <span aria-hidden className="mr-1.5">
+                  ❌
+                </span>
+                {row.nonPrime}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
-      {comparisons.map((row, i) => (
-        <div
-          key={i}
-          className={`grid grid-cols-[1.1fr_1fr_1fr] ${
-            i % 2 === 0 ? "bg-white" : "bg-slate-50/50"
-          } ${i < comparisons.length - 1 ? "border-b border-line" : ""}`}
-        >
-          <div className="px-4 py-4 font-semibold text-ink text-sm flex items-center">
-            {row.category}
-          </div>
-          <div className="px-4 py-4 border-l border-line flex items-start gap-2.5">
-            <span className="text-lg flex-shrink-0 leading-none mt-0.5">
-              {row.primeIcon}
-            </span>
-            <span className="text-sm text-emerald-900 leading-snug">
+      {/* Phones: one card per benefit, so nothing wraps word by word. */}
+      <ul role="list" className="sm:hidden divide-y divide-line">
+        {comparisons.map((row) => (
+          <li key={row.category} className="px-4 py-4">
+            <p className="font-semibold text-ink text-[0.9375rem]">{row.category}</p>
+            <p className="mt-2 text-[length:calc(0.875rem*var(--lesson-scale,1))] text-emerald-900 leading-snug">
+              <span className="font-semibold">{PRIME_HEADER}: </span>
               {row.prime}
-            </span>
-          </div>
-          <div className="px-4 py-4 border-l border-line flex items-start gap-2.5">
-            <span className="text-lg flex-shrink-0 leading-none mt-0.5">
-              {row.nonPrimeIcon}
-            </span>
-            <span className="text-sm text-rose-900 leading-snug">
+            </p>
+            <p className="mt-1.5 text-[length:calc(0.875rem*var(--lesson-scale,1))] text-rose-900 leading-snug">
+              <span className="font-semibold">{NON_PRIME_HEADER}: </span>
               {row.nonPrime}
-            </span>
-          </div>
-        </div>
-      ))}
+            </p>
+          </li>
+        ))}
+      </ul>
 
       <div className="px-5 py-4 bg-gradient-to-r from-blue-50 to-blue-50/40 border-t-2 border-blue-200">
         <div className="flex items-start gap-3">
-          <span className="text-2xl flex-shrink-0 leading-none">🚀</span>
+          <span aria-hidden className="text-2xl flex-shrink-0 leading-none">
+            🚀
+          </span>
           <div>
-            <h4 className="font-semibold text-ink mb-1 text-[0.95rem]">
-              Why We Only Use Prime (FBA)
-            </h4>
-            <p className="text-sm text-ink-muted leading-relaxed">
-              As a new seller with zero history, the Prime badge is your
-              superpower. It instantly makes your listings compete with
-              established sellers, filters you into the most active buyer
-              segment, and lets you maintain healthy profit margins without a
-              price war.
+            <h4 className="font-semibold text-ink mb-1 text-[0.95rem]">Why We Only Use Prime (FBA)</h4>
+            <p className="text-[length:calc(0.875rem*var(--lesson-scale,1))] text-ink-muted leading-relaxed">
+              As a new seller with no history, the Prime badge levels the field. It puts your listing on the same
+              delivery terms as established sellers, keeps you visible to shoppers using the Prime filter, and gives
+              you room to hold a healthy price.
             </p>
           </div>
         </div>

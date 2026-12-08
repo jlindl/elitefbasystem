@@ -19,6 +19,39 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "2026-12-06-calculator",
+    date: "2026-12-06",
+    tag: "New",
+    emoji: "🧮",
+    title: "Bundle profit calculator",
+    body: "Enter your own bundle's price, size, weight and costs to see its size tier, every Amazon fee, your profit per sale and whether it clears our floor.",
+    href: "/dashboard/tools/calculator",
+    cta: "Open the calculator",
+  },
+  {
+    // The id is kept from before launch so it stays stable; the date is launch day.
+    id: "2026-11-05-wins",
+    date: "2026-12-06",
+    tag: "New",
+    emoji: "🏆",
+    title: "The wins wall",
+    body: "Share your wins, from first product found to first sale, and cheer on other members.",
+    href: "/dashboard/wins",
+    cta: "Visit the wall",
+    // Hidden until the wall's tables exist.
+    requires: "wins",
+  },
+  {
+    id: "2026-11-06-course-refresh",
+    date: "2026-11-06",
+    tag: "Improved",
+    emoji: "✅",
+    title: "Every lesson checked against Amazon’s latest rules",
+    body: "Every lesson has been checked against Amazon UK’s rules and fees as they stand in November 2026, including VAT on Amazon’s fees, the new 75-character titles and the latest packaging and label rules. Each lesson now ends with a five-question quiz and a checklist of next steps.",
+    href: "/dashboard/modules",
+    cta: "Go to your modules",
+  },
+  {
     id: "2026-11-05-certificates",
     date: "2026-11-05",
     tag: "New",
@@ -57,19 +90,6 @@ export const CHANGELOG: ChangelogEntry[] = [
     body: "Every label, bag and box you need for your first shipment, with the rules Amazon checks. Tick items off as you buy them.",
     href: "/dashboard/tools/supplies",
     cta: "Open the checklist",
-  },
-  {
-    id: "2026-11-05-wins",
-    date: "2026-11-05",
-    tag: "New",
-    emoji: "🏆",
-    title: "The wins wall",
-    body: "Share your wins, from first product found to first sale, and cheer on other members.",
-    href: "/dashboard/wins",
-    cta: "Visit the wall",
-    // Hidden until the wall's tables exist. When it goes live, set the date to launch day
-    // and move it to the top, so it shows as new for the next few months.
-    requires: "wins",
   },
   {
     id: "2026-11-04-modules",

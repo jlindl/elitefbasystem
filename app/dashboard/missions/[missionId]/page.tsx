@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { MISSIONS_OPEN } from "../../_lib/features";
 import { MissionPlayer } from "../../_components/mission-player";
 import { QuizPlayer } from "../../_components/quiz-player";
 import { getCurrentStudent } from "../../_lib/get-student";
@@ -18,6 +19,8 @@ export default async function MissionPage({ params }: { params: Promise<Params> 
   const { missionId } = await params;
   const mission = MISSIONS_BY_ID.get(missionId);
   if (!mission) notFound();
+  // Missions are closed for now: the missions page explains.
+  if (!MISSIONS_OPEN) redirect("/dashboard/missions");
 
   // Signs the visitor in or redirects; the player itself is full-screen.
   await getCurrentStudent();

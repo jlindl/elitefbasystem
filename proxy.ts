@@ -26,7 +26,10 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getUser();
+  // Keeps the session cookie fresh: renews the token when it has expired (the only time this
+  // talks to Supabase) and otherwise verifies it locally. This runs before every page, so a
+  // network call here would slow each one down; pages do their own sign-in check.
+  await supabase.auth.getClaims();
 
   return response;
 }

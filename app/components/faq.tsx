@@ -11,10 +11,13 @@ const faqs = [
       <p>
         Less than most people think. The lean model starts with a small
         test batch - in one of the course case studies, the first batch
-        cost £60-100 - and you only scale the products that sell. On top
-        of stock, you&rsquo;ll need an Amazon Professional seller account
-        (£25 + VAT a month). I&rsquo;ll talk you through the mentorship
-        itself when we chat.
+        cost £60-100 - and you only scale the products that sell. You can
+        open your Amazon seller account for free. Before you send your
+        first stock to Amazon, we switch to the Professional plan (£25 a
+        month plus VAT, about £30 if you&rsquo;re not VAT-registered): it
+        removes the 75p fee on every sale and unlocks advertising and the
+        other Professional tools we use. I&rsquo;ll talk you through the
+        mentorship itself when we chat.
       </p>
     ),
   },
@@ -37,8 +40,8 @@ const faqs = [
       <p>
         That&rsquo;s exactly how I did it. I built the business on the side
         of my 9-5 and only left once the income was steady enough to
-        replace my salary. Amazon handles storage, delivery and customer
-        service, which is what makes it possible to run around a job.
+        replace my salary. Amazon handles storage, delivery and most
+        customer service, which is what makes it possible to run around a job.
       </p>
     ),
   },
@@ -96,7 +99,7 @@ const faqs = [
     body: (
       <p>
         Because I can&rsquo;t mentor 800 people personally and tell you
-        the truth about it. The cap is the entire point of the program.
+        the truth about it. The cap is the entire point of the programme.
         When spots are full, you go on a waiting list, not a call with
         a closer.
       </p>

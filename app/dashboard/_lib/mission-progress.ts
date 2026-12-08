@@ -3,6 +3,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getAuthClaims, getAuthUser } from "@/lib/supabase/auth-user";
 import {
   MISSIONS_BY_ID,
   isStepComplete,
@@ -37,10 +38,7 @@ async function loadProgress(userId: string): Promise<Progress | null> {
 
 /** The signed-in student's progress. Empty if signed out or not migrated. */
 export async function getMyProgress(): Promise<Progress> {
-  const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthClaims();
   if (!user) return { steps: {} };
   return (await loadProgress(user.id)) ?? { steps: {} };
 }
@@ -55,9 +53,7 @@ export async function saveStep(
   if (!mission || !step) return { ok: false, error: "Unknown step." };
 
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthUser();
   if (!user) return { ok: false, error: "Not signed in." };
 
   const progress = await loadProgress(user.id);
@@ -88,7 +84,6 @@ export async function saveStep(
   );
   if (error) return { ok: false, error: error.message };
 
-  revalidatePath("/dashboard/missions");
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   return { ok: true, complete };
 }

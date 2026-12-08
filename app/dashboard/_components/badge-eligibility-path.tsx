@@ -7,27 +7,27 @@ const PATHS = [
     recommended: true,
     color: "emerald",
     steps: [
-      "Send a single box of stock to an Amazon fulfilment centre.",
-      "Amazon scans the units in and adds them to your active inventory.",
-      "The Prime badge appears on your listing automatically, within hours.",
+      "Send a box of stock to an Amazon fulfilment centre.",
+      "Amazon receives the units and adds them to your available stock.",
+      "Once your units are received and available, your offer normally shows the Prime badge.",
     ],
     summary:
-      "No application form, no performance criteria, no ongoing upkeep. This is the route the Elite FBA System uses every single time.",
+      "No application and no delivery targets to hit, but you must follow Amazon's prep and labelling rules. This is the route the Elite FBA System uses.",
   },
   {
     id: "sfp",
     icon: "🏠",
-    title: "Seller-Fulfilled Prime (SFP)",
+    title: "Seller Fulfilled Prime (SFP)",
     subtitle: "The hard path",
     recommended: false,
     color: "amber",
     steps: [
-      "Apply and pass Amazon's strict performance audit (often closed to new applicants).",
-      "Maintain near-perfect on-time delivery from your own warehouse, every week.",
-      "Pass continuous performance checks every month or lose the badge instantly.",
+      "Apply and pass a trial with same-day dispatch.",
+      "Ship over 99% of orders on time from your own home or unit, using Amazon's approved carriers.",
+      "Keep cancellations under 0.5% and keep hitting the targets, or lose the badge.",
     ],
     summary:
-      "Possible but exhausting. Most sellers who try SFP fail the metrics within months, and Amazon has frozen new applications for years at a time to keep quality high.",
+      "Possible, but it turns you into the warehouse, the packer and the delivery planner, every single day.",
   },
 ] as const;
 
@@ -36,13 +36,13 @@ const COLORS = {
     border: "border-emerald-300",
     bg: "bg-emerald-50",
     chip: "bg-emerald-200 text-emerald-900",
-    subtitleColor: "text-emerald-700",
+    subtitleColor: "text-emerald-800",
   },
   amber: {
     border: "border-amber-300",
     bg: "bg-amber-50",
     chip: "bg-amber-200 text-amber-900",
-    subtitleColor: "text-amber-700",
+    subtitleColor: "text-amber-800",
   },
 } as const;
 
@@ -52,36 +52,30 @@ export function BadgeEligibilityPath() {
       {PATHS.map((path) => {
         const c = COLORS[path.color];
         return (
-          <div
-            key={path.id}
-            className={`relative rounded-2xl border-2 ${c.border} ${c.bg} p-5`}
-          >
+          <section key={path.id} aria-label={path.title} className={`relative rounded-2xl border-2 ${c.border} ${c.bg} p-5`}>
             {path.recommended && (
-              <span className="absolute -top-2.5 right-4 inline-flex h-6 px-2.5 items-center rounded-full bg-emerald-500 text-white font-mono text-[0.6rem] font-bold tracking-[0.12em] uppercase shadow-sm">
-                ✓ Recommended
+              <span className="absolute -top-2.5 right-4 inline-flex min-h-6 px-2.5 items-center rounded-full bg-emerald-700 text-white font-mono text-[0.75rem] font-bold tracking-[0.1em] uppercase shadow-sm">
+                <span aria-hidden>✓&nbsp;</span>Recommended
               </span>
             )}
             <div className="flex items-center gap-3 mb-4">
-              <span className="text-3xl">{path.icon}</span>
+              <span aria-hidden className="text-3xl">
+                {path.icon}
+              </span>
               <div>
-                <p
-                  className={`font-mono text-[0.6rem] tracking-[0.12em] uppercase ${c.subtitleColor}`}
-                >
-                  {path.subtitle}
-                </p>
-                <h4 className="font-display text-[1.05rem] font-bold text-ink mt-0.5 leading-tight">
-                  {path.title}
-                </h4>
+                <p className={`font-mono text-[0.75rem] tracking-[0.12em] uppercase ${c.subtitleColor}`}>{path.subtitle}</p>
+                <h4 className="font-display text-[1.05rem] font-bold text-ink mt-0.5 leading-tight">{path.title}</h4>
               </div>
             </div>
             <ol className="space-y-2.5 mb-4">
               {path.steps.map((step, i) => (
                 <li
-                  key={i}
-                  className="flex items-start gap-2.5 text-[0.85rem] text-ink leading-snug"
+                  key={step}
+                  className="flex items-start gap-2.5 text-[length:calc(0.875rem*var(--lesson-scale,1))] text-ink leading-snug"
                 >
                   <span
-                    className={`flex-shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full ${c.chip} font-mono text-[0.7rem] font-bold`}
+                    aria-hidden
+                    className={`flex-shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-full ${c.chip} font-mono text-[0.75rem] font-bold`}
                   >
                     {i + 1}
                   </span>
@@ -89,10 +83,10 @@ export function BadgeEligibilityPath() {
                 </li>
               ))}
             </ol>
-            <p className="text-[0.8rem] text-ink-muted italic leading-relaxed border-t border-line pt-3">
+            <p className="text-[length:calc(0.8125rem*var(--lesson-scale,1))] text-ink-muted italic leading-relaxed border-t border-line pt-3">
               {path.summary}
             </p>
-          </div>
+          </section>
         );
       })}
     </div>

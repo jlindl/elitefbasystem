@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LogOut } from "@/app/components/icons";
-import { AppShell } from "../_components/app-shell";
 import { MemberCard } from "../_components/member-card";
 import { NameForm } from "../_components/name-form";
 import { PageHeader } from "../_components/ui/page-header";
@@ -12,6 +11,7 @@ import { getCourse, getGameStats } from "../_lib/course";
 import { getCurrentStudent } from "../_lib/get-student";
 import { memberNumber, memberSinceLabel } from "../_lib/member";
 import { CERTIFICATE_DEFS, MODULE_CERTIFICATES } from "../_lib/certificate-defs";
+import { MISSIONS_OPEN } from "../_lib/features";
 import { MISSIONS, missionState } from "../_lib/missions";
 
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export default async function AccountPage() {
   const certificates = course.modulesPassed + (course.modulesPassed >= MODULE_CERTIFICATES.length ? 1 : 0);
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[920px] space-y-6 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <PageHeader eyebrow="Account" title="Your membership" description="Your details, your progress and the badges you've earned so far." />
 
@@ -77,12 +77,17 @@ export default async function AccountPage() {
           </div>
         </section>
 
-        <section className="dash-rise grid gap-3 sm:grid-cols-4" style={{ ["--i" as string]: 3 }} aria-label="Your stats">
+        <section className={`dash-rise grid gap-3 ${MISSIONS_OPEN ? "sm:grid-cols-4" : "sm:grid-cols-2"}`} style={{ ["--i" as string]: 3 }} aria-label="Your stats">
           {[
             { emoji: "📘", value: `${course.lessonsDone}/${course.lessonsTotal}`, label: "Lessons done" },
             { emoji: "🎓", value: String(course.modulesPassed), label: "Exams passed" },
-            { emoji: game.level.emoji, value: game.level.name, label: `⚡ ${game.xp} XP` },
-            { emoji: game.streak.days ? "🔥" : "🪵", value: `${game.streak.days} days`, label: "Current streak" },
+            // Level, XP and streak come from missions.
+            ...(MISSIONS_OPEN
+              ? [
+                  { emoji: game.level.emoji, value: game.level.name, label: `⚡ ${game.xp} XP` },
+                  { emoji: game.streak.days ? "🔥" : "🪵", value: `${game.streak.days} days`, label: "Current streak" },
+                ]
+              : []),
           ].map((s) => (
             <div key={s.label} className="spot rounded-3xl border border-line bg-surface p-5">
               <p className="text-[1.35rem]" aria-hidden>
@@ -94,7 +99,7 @@ export default async function AccountPage() {
           ))}
         </section>
 
-        <section className="dash-rise rounded-3xl border border-line bg-surface p-6" style={{ ["--i" as string]: 3 }} aria-labelledby="badges">
+        {MISSIONS_OPEN && <section className="dash-rise rounded-3xl border border-line bg-surface p-6" style={{ ["--i" as string]: 3 }} aria-labelledby="badges">
           <div className="flex items-center justify-between">
             <h2 id="badges" className="font-display text-[1.2rem] font-semibold text-ink">
               Badges
@@ -117,7 +122,7 @@ export default async function AccountPage() {
               );
             })}
           </ul>
-        </section>
+        </section>}
 
         <section className="dash-rise rounded-3xl border border-line bg-surface p-6" style={{ ["--i" as string]: 4 }} aria-labelledby="certificates">
           <div className="flex items-center justify-between gap-3">
@@ -155,6 +160,6 @@ export default async function AccountPage() {
           </form>
         </section>
       </div>
-    </AppShell>
+    </>
   );
 }

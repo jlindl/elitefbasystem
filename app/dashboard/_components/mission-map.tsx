@@ -118,7 +118,7 @@ function Node({ mission, progress, current }: { mission: Mission; progress: Prog
   const body = (
     <>
       {current && unlocked && (
-        <span className="bob absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-line bg-white px-3 py-1.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.06em] text-accent shadow-sm">
+        <span className="bob absolute -top-11 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-xl border-2 border-line bg-white px-3 py-1.5 font-display text-[0.8rem] font-bold uppercase tracking-[0.06em] text-orange-700 shadow-sm">
           {s.started ? "Continue" : "Start"}
           <span aria-hidden className="absolute -bottom-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b-2 border-r-2 border-line bg-white" />
         </span>
@@ -130,7 +130,7 @@ function Node({ mission, progress, current }: { mission: Mission; progress: Prog
           {unlocked ? mission.badge.emoji : "🔒"}
         </span>
         {s.complete && (
-          <span aria-hidden className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-emerald-500 text-[0.8rem] font-bold text-white">
+          <span aria-hidden className="absolute -right-1 -top-1 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-emerald-700 text-[0.8rem] font-bold text-white">
             ✓
           </span>
         )}
@@ -189,7 +189,7 @@ export function MissionCard({ mission, progress, label = "Mission" }: { mission:
         {unlocked ? mission.badge.emoji : "🔒"}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-accent font-bold">
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.14em] text-orange-800 font-bold">
           {label} · up to +{maxMissionXp(mission)} XP
         </span>
         <span className="mt-0.5 block font-display text-[1.05rem] font-semibold text-ink leading-snug">{mission.title}</span>
@@ -206,7 +206,7 @@ export function MissionCard({ mission, progress, label = "Mission" }: { mission:
       </span>
       <span
         className={`hidden sm:inline-flex h-11 shrink-0 items-center rounded-xl px-4 font-display text-[0.8rem] font-bold uppercase tracking-[0.06em] ${
-          !unlocked ? "bg-surface-alt text-ink-subtle" : s.complete ? "bg-white text-ink border-2 border-line" : "bg-accent text-white shadow-[0_4px_0_0_#c2410c]"
+          !unlocked ? "bg-surface-alt text-ink-subtle" : s.complete ? "bg-white text-ink border-2 border-line" : "bg-orange-700 text-white shadow-[0_4px_0_0_#7c2d12]"
         }`}
       >
         {cta}

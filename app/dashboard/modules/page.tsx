@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChevronRight, Clock } from "@/app/components/icons";
-import { AppShell } from "../_components/app-shell";
 import { ProgressBar } from "../_components/ui/progress-bar";
 import { getCourse, type ModuleInfo } from "../_lib/course";
 import { getCurrentStudent } from "../_lib/get-student";
@@ -81,7 +80,8 @@ function ModuleRow({ m, current }: { m: ModuleInfo; current: boolean }) {
 }
 
 export default async function ModulesPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
   const course = await getCourse();
   const next = course.next;
 
@@ -90,7 +90,7 @@ export default async function ModulesPage() {
   const exams = course.modules.filter((m) => m.hasExam).length;
 
   return (
-    <AppShell student={student}>
+    <>
       <div className="mx-auto max-w-[960px] space-y-10 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <header className="dash-rise" style={{ ["--i" as string]: 0 }}>
           <p className="text-[0.9375rem] font-semibold text-orange-800">The course</p>
@@ -99,7 +99,7 @@ export default async function ModulesPage() {
           </h1>
           <p className="mt-3 max-w-[60ch] text-[1.0625rem] leading-relaxed text-ink-muted">
             Nine modules, from how Amazon FBA works to running a brand long-term. Work through them in order. Pick a module to see its
-            lessons, exam and practice missions.
+            lessons and exam.
           </p>
         </header>
 
@@ -183,6 +183,6 @@ export default async function ModulesPage() {
           </section>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

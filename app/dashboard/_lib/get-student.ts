@@ -2,7 +2,9 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getCourse, getGameStats } from "./course";
 import { validatePersonName } from "./person-name";
+import { getAuthClaims, getAuthUser } from "@/lib/supabase/auth-user";
 
 export type Student = {
   /** Supabase auth user id. */
@@ -32,18 +34,23 @@ function deriveDisplay(fullName: string | null, email: string) {
 
 /** The signed-in student (redirects home if signed out). Shared by everything in one request. */
 export const getCurrentStudent = cache(async (): Promise<Student> => {
+  // Verified on this server, so the lookups below can all start at once.
+  const claims = await getAuthClaims();
+  if (!claims) redirect("/");
+
+  // Every dashboard page shows course progress: start loading it now, alongside the profile,
+  // so it's ready by the time the page asks (the results are shared within the request).
+  void getCourse().catch(() => {});
+  void getGameStats().catch(() => {});
+
   const supabase = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const [user, { data: profile }] = await Promise.all([
+    // Also confirms with Supabase Auth that the session hasn't been revoked.
+    getAuthUser(),
+    supabase.from("profiles").select("full_name, has_access").eq("id", claims.id).single(),
+  ]);
 
   if (!user) redirect("/");
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("full_name, has_access")
-    .eq("id", user.id)
-    .single();
 
   // Names saved before validation existed (e.g. at sign-up) only count if they pass it.
   const checked = profile?.full_name ? validatePersonName(profile.full_name) : null;

@@ -151,7 +151,7 @@ PPC isn't a "set it and forget it" channel. It's a slow optimisation game.
 | **Manual - Broad** | Your keywords, loose match | Once you have data |
 | **Manual - Exact** | Your keywords, exact match only | For your top 5–10 winners |
 
-### The PoundMart PPC structure
+### The Elite FBA PPC structure
 
 We run **3 campaigns from launch:**
 
@@ -226,7 +226,7 @@ A+ Content is the rich, image-heavy section of your product page below the bulle
 | Standard Single Image with Text | Quick statement | Sometimes |
 | Standard Four Images & Text | Spec breakdown | Yes |
 
-### The PoundMart A+ template
+### The Elite FBA A+ template
 
 A 4-section structure that works for almost every product:
 

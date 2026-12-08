@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight } from "@/app/components/icons";
-import { AppShell } from "../_components/app-shell";
 import { MarkNewsSeen } from "../_components/mark-news-seen";
 import { formatIssued, ukDay } from "../_lib/certificate-defs";
 import { liveEntries, unseenIds } from "../_lib/changelog";
@@ -16,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function WhatsNewPage() {
-  const student = await getCurrentStudent();
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
   const seen = (await cookies()).get(COOKIES.newsSeen)?.value;
   const entries = liveEntries({ winsReady: (await getWinsTotal()) !== null });
   const unseen = unseenIds(seen, ukDay(new Date()), entries);
@@ -29,7 +29,7 @@ export default async function WhatsNewPage() {
   }
 
   return (
-    <AppShell student={student}>
+    <>
       <MarkNewsSeen ids={entries.map((e) => e.id)} />
       <div className="mx-auto max-w-[880px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <header className="dash-rise" style={{ ["--i" as string]: 0 }}>
@@ -88,6 +88,6 @@ export default async function WhatsNewPage() {
           ))}
         </div>
       </div>
-    </AppShell>
+    </>
   );
 }

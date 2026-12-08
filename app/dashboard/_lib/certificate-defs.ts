@@ -10,7 +10,7 @@ export type QrPath = { size: number; d: string };
 export type CertificateDef = {
   /** URL slug, e.g. "module-3" or "core-programme". */
   slug: string;
-  kind: "module" | "programme";
+  kind: "module" | "programme" | "milestone";
   /** Short code used in certificate IDs, e.g. "M3" or "CP". */
   code: string;
   moduleId: string | null;
@@ -76,6 +76,25 @@ export const PROGRAMME_CERTIFICATE: CertificateDef = {
   tail: "and passed every final exam along the way",
 };
 
+/**
+ * Awarded by Jakub when a member makes their first sale on Amazon (not earned automatically:
+ * he issues it from /dashboard/certificates/issue and sends it to the member's phone).
+ */
+export const FIRST_SALE_CERTIFICATE: CertificateDef = {
+  slug: "first-sale",
+  kind: "milestone",
+  code: "FS",
+  moduleId: null,
+  number: null,
+  title: "First Sale on Amazon",
+  label: "First Sale certificate",
+  headline: "of Achievement",
+  lead: "has made their",
+  focus: "First Sale on Amazon",
+  tail: "as a member of the Elite FBA System",
+};
+
+/** Certificates members earn in the course (module exams and the programme). */
 export const CERTIFICATE_DEFS: CertificateDef[] = [...MODULE_CERTIFICATES, PROGRAMME_CERTIFICATE];
 export const CERTIFICATES_BY_SLUG = new Map(CERTIFICATE_DEFS.map((d) => [d.slug, d]));
 

@@ -16,7 +16,7 @@ const modules = [
           <li>Split the work: how Amazon’s FBA infrastructure actually operates.</li>
           <li>The Prime badge advantage and how you really make money.</li>
           <li>The Lean Model: validate small before you scale.</li>
-          <li>The 24-hour fulfilment machine and hands-off customer service.</li>
+          <li>How Amazon’s fulfilment network and customer service work for you.</li>
         </ul>
       </>
     ),
@@ -30,9 +30,9 @@ const modules = [
     body: (
       <>
         <ul className="list-disc pl-5 space-y-2">
-          <li>Individual vs Professional: the cost trade-off and Buy Box rule.</li>
+          <li>Individual vs Professional: the costs, and when to switch.</li>
           <li>The eight-step signup wizard, broken down screen by screen.</li>
-          <li>Verification, the video call, and how to avoid suspension.</li>
+          <li>Identity verification, and how to avoid suspension.</li>
           <li>A Seller Central tour and day-one account hygiene.</li>
         </ul>
       </>
@@ -65,9 +65,9 @@ const modules = [
       <>
         <ul className="list-disc pl-5 space-y-2">
           <li>The anatomy of a listing and the job each part does.</li>
-          <li>Generic brand and the GTIN exemption: listing without a barcode.</li>
+          <li>Brand, barcodes and GTIN exemptions: what your bundle needs.</li>
           <li>Writing titles, bullets, and descriptions (with AI as a start).</li>
-          <li>Listing images, HTML formatting, and going live.</li>
+          <li>Listing images, Item Highlights and the description, and going live.</li>
         </ul>
       </>
     ),
@@ -94,14 +94,14 @@ const modules = [
     numeral: "06",
     title: "Launching a Brand",
     meta: "Transition from reseller to protected brand owner.",
-    lessons: 7,
+    lessons: 6,
     body: (
       <>
         <ul className="list-disc pl-5 space-y-2">
-          <li>Knowing when you are ready to build a brand.</li>
-          <li>Forming a limited company and business banking.</li>
-          <li>Registering your trademark and applying for Brand Registry.</li>
-          <li>Creating your brand identity and upgrading your account.</li>
+          <li>Knowing when you’re ready, and choosing a brand name you can protect.</li>
+          <li>Forming a limited company and moving your Amazon account across.</li>
+          <li>Registering your UK trade mark.</li>
+          <li>Branded packaging and Amazon Brand Registry.</li>
         </ul>
       </>
     ),
@@ -110,15 +110,15 @@ const modules = [
     id: "m7",
     numeral: "07",
     title: "Marketing",
-    meta: "Visibility, keywords, and the tools that scale a brand.",
-    lessons: 5,
+    meta: "Search, ads, A+ Content and reviews that grow a brand.",
+    lessons: 6,
     body: (
       <>
         <ul className="list-disc pl-5 space-y-2">
-          <li>Visibility vs conversion: the two levers that matter.</li>
-          <li>Keywords: the core of Amazon’s search algorithm.</li>
-          <li>Helium 10 (Cerebro) for beginner-friendly keyword research.</li>
-          <li>A+ Content and PPC advertising that drives sales.</li>
+          <li>Found, clicked, bought: how buyers find you on Amazon.</li>
+          <li>Finding the words buyers type.</li>
+          <li>A+ Content, Brand Story and your first ad campaign, week by week.</li>
+          <li>Getting reviews the legal way.</li>
         </ul>
       </>
     ),
@@ -128,14 +128,14 @@ const modules = [
     numeral: "08",
     title: "Expansion",
     meta: "Take your products beyond a single Amazon listing.",
-    lessons: 4,
+    lessons: 5,
     body: (
       <>
         <ul className="list-disc pl-5 space-y-2">
-          <li>Why and when to expand beyond Amazon.</li>
-          <li>The three expansion channels to consider.</li>
-          <li>Launching on eBay, step by step (beginner-friendly).</li>
-          <li>Launching on TikTok Shop for visual, impulse products.</li>
+          <li>Knowing when you’re ready to expand beyond Amazon.</li>
+          <li>Selling your bundles on eBay.</li>
+          <li>Selling on TikTok Shop.</li>
+          <li>Your own website, and selling into Europe with Amazon.</li>
         </ul>
       </>
     ),
@@ -145,14 +145,14 @@ const modules = [
     numeral: "09",
     title: "Long-Term Maintenance",
     meta: "Protect your asset and keep the machine running.",
-    lessons: 3,
+    lessons: 6,
     body: (
       <>
         <ul className="list-disc pl-5 space-y-2">
-          <li>What long-term maintenance actually means.</li>
-          <li>The weekly maintenance checklist.</li>
-          <li>The monthly maintenance routine.</li>
+          <li>Your daily, weekly and monthly operator routine.</li>
           <li>Keeping your account healthy and avoiding suspensions.</li>
+          <li>Stock, storage and reordering.</li>
+          <li>Profit, records and tax, then optimising and scaling.</li>
         </ul>
       </>
     ),

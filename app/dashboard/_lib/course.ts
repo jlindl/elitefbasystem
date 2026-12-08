@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { MISSIONS_OPEN } from "./features";
 import { getMyProgress } from "./mission-progress";
 import { levelFor, streakDays, totalXp } from "./missions";
 import modulesData from "./modules_content.json";
@@ -123,7 +124,8 @@ export type Course = Awaited<ReturnType<typeof loadCourse>>;
 
 /** Mission progress + derived XP, level and streak, shared within one request. */
 export const getGameStats = cache(async () => {
-  const progress = await getMyProgress();
+  // While missions are closed nothing shows their progress, so don't ask the database for it.
+  const progress = MISSIONS_OPEN ? await getMyProgress() : { steps: {} };
   const xp = totalXp(progress);
   return { progress, xp, level: levelFor(xp), streak: streakDays(progress) };
 });
@@ -143,12 +145,13 @@ export type SearchItem = {
 const PAGES: SearchItem[] = [
   { kind: "page", title: "Dashboard", href: "/dashboard" },
   { kind: "page", title: "Modules", href: "/dashboard/modules" },
-  { kind: "page", title: "Missions", href: "/dashboard/missions" },
+  ...(MISSIONS_OPEN ? [{ kind: "page" as const, title: "Missions", href: "/dashboard/missions" }] : []),
   { kind: "page", title: "Certificates", href: "/dashboard/certificates" },
   { kind: "page", title: "Wins wall", href: "/dashboard/wins" },
   { kind: "page", title: "What's new", href: "/dashboard/whats-new" },
   { kind: "page", title: "Supplies checklist", href: "/dashboard/tools/supplies" },
   { kind: "page", title: "My Tools", href: "/dashboard/tools" },
+  { kind: "page", title: "Bundle profit calculator", href: "/dashboard/tools/calculator" },
   { kind: "page", title: "Jargon Dictionary", href: "/dashboard/tools/dictionary" },
   { kind: "page", title: "Wholesale Suppliers", href: "/dashboard/tools/suppliers" },
   { kind: "page", title: "Useful Links", href: "/dashboard/tools/links" },
