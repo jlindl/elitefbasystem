@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CookieSettingsLink } from "./analytics/cookie-banner";
 import { Instagram, TikTok } from "./icons";
 import { PreferredSourceButton } from "./preferred-source-button";
 import { SignInModal } from "./sign-in-modal";
@@ -99,6 +100,9 @@ export function Footer() {
                     </a>
                   </li>
                 ))}
+                <li>
+                  <CookieSettingsLink className="text-left text-[0.95rem] transition-colors hover:text-white" />
+                </li>
               </ul>
             </div>
 

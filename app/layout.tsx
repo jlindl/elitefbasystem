@@ -6,6 +6,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import { CookieBanner } from "./components/analytics/cookie-banner";
+import { GoogleAnalytics } from "./components/analytics/google-analytics";
 
 const interTight = Inter_Tight({
   variable: "--font-display",
@@ -75,7 +77,12 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${interTight.variable} ${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} antialiased`}
     >
-      <body className="min-h-screen bg-bg text-ink">{children}</body>
+      <body className="min-h-screen bg-bg text-ink">
+        {children}
+        {/* Google Analytics 4: Consent Mode v2, cookies only after "Accept" in the banner. */}
+        <GoogleAnalytics />
+        <CookieBanner />
+      </body>
     </html>
   );
 }
