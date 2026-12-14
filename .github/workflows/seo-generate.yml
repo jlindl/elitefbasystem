@@ -2,8 +2,8 @@ name: SEO generate
 
 # Writes blog posts with the SEO engine (seo-engine/). Articles only.
 #
-# Schedule: Monday, Wednesday and Friday at 05:00 UTC (06:00 UK in summer,
-# 05:00 in winter), so 3 posts a week (Jack, 12 Nov 2026). GitHub cron runs in UTC. Re-running on the same day is safe: post types
+# Schedule: once a week, Friday 05:00 UTC.
+# GitHub cron runs in UTC. Re-running on the same day is safe: post types
 # already generated that day are skipped.
 #
 # PUBLISH_MODE (repository variable, default "auto" for this site):
@@ -16,7 +16,9 @@ name: SEO generate
 
 on:
   schedule:
-    - cron: "0 5 * * 1,3,5"
+    # One post a week (Friday). The pace was cut on 7 Dec 2026: publishing faster than Google
+    # indexes spreads a site thin. Raise it only when most recent posts are getting impressions.
+    - cron: "0 5 * * 5"
   workflow_dispatch:
     inputs:
       only:
@@ -43,6 +45,9 @@ env:
 
 jobs:
   generate:
+    # Set the repository variable SEO_ENGINE to "paused" to stop scheduled runs (the weekly SEO
+    # check does this when Google is not keeping up with recent posts). Manual runs still work.
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.SEO_ENGINE != 'paused' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
