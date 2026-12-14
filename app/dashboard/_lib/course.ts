@@ -88,6 +88,18 @@ const STRUCTURE = modulesData.map((mod, index) => {
   };
 });
 
+/** The course outline (no progress), for HQ's student tracking. */
+export function courseOutline() {
+  return STRUCTURE.map((m) => ({
+    id: m.id,
+    number: m.number,
+    title: m.title,
+    locked: m.locked,
+    hasExam: m.hasExam,
+    lessons: m.lessons.map((l) => ({ id: l.id, label: l.label })),
+  }));
+}
+
 async function loadCourse() {
   const [completed, passed] = await Promise.all([getCompletedTabs(), getPassedModules()]);
 

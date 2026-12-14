@@ -1,53 +1,58 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MISSIONS_OPEN } from "../_lib/features";
 import { MissionHud, MissionMap } from "../_components/mission-map";
 import { PageHeader } from "../_components/ui/page-header";
 import { getCurrentStudent } from "../_lib/get-student";
 import { getMyProgress } from "../_lib/mission-progress";
+import { getCourse, type Course } from "../_lib/course";
+import { getMyMentorMissions } from "../_lib/mentor-missions";
+import { MentorMissionList, type ModuleProgress } from "../_components/mentor-missions";
 
 export const metadata: Metadata = {
   title: "Missions - EliteFBA",
-  description: "Real-world missions that turn the course into a business.",
+  description: "The missions your mentor has set for you.",
 };
 
+/** Progress per module for the mentor's missions, keyed by module id. */
+function progressByModule(course: Course): Record<string, ModuleProgress> {
+  return Object.fromEntries(
+    course.modules.map((m) => [m.id, { id: m.id, number: m.number, title: m.title, done: m.done, total: m.total, passed: m.passed, locked: m.locked }]),
+  );
+}
+
 export default async function MissionsPage() {
+  // Signed-in members only (redirects otherwise).
+  await getCurrentStudent();
+  const [missions, course] = await Promise.all([getMyMentorMissions(), getCourse()]);
+  const mentor = (
+    <div className="dash-rise mt-8" style={{ ["--i" as string]: 1 }}>
+      <MentorMissionList missions={missions} progress={progressByModule(course)} />
+    </div>
+  );
+
   if (!MISSIONS_OPEN) {
-    // Signed-in members only (redirects otherwise).
-    await getCurrentStudent();
     return (
-      <>
-        <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
-          <PageHeader eyebrow="Missions" title="Missions are locked for now." description="Real-world missions that turn each module into practice in your own business." />
-          <div className="dash-rise dash-grid relative mt-8 flex flex-col items-center overflow-hidden rounded-3xl border border-dashed border-line bg-surface-alt/40 px-4 py-14 text-center" style={{ ["--i" as string]: 1 }}>
-            <span aria-hidden className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-surface text-[1.75rem] shadow-sm">
-              🔒
-            </span>
-            <h2 className="mt-4 font-display text-[1.25rem] font-semibold tracking-[-0.01em] text-ink">Not open yet</h2>
-            <p className="mt-2 max-w-[420px] text-[0.9375rem] leading-relaxed text-ink-muted">
-              Jakub is still working on missions and will open them soon. For now, keep going with your lessons and module exams.
-            </p>
-            <Link href="/dashboard/modules" className="btn btn-primary mt-6">
-              Go to your modules
-            </Link>
-          </div>
-        </div>
-      </>
+      <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
+        <PageHeader eyebrow="Missions" title="Your missions." description="The modules your mentor has set for you, and when they're due. Tick each one off once you've done it." />
+        {mentor}
+      </div>
     );
   }
 
-  const [, progress] = await Promise.all([getCurrentStudent(), getMyProgress()]);
+  const progress = await getMyProgress();
 
   return (
     <>
       <div className="mx-auto max-w-[1040px] px-4 py-6 sm:px-6 md:px-10 md:py-10">
-        <PageHeader
-          eyebrow="Missions"
-          title="Learn it. Then do it for real."
-          description="Each mission is a few quick steps in your own business. Earn XP, keep your streak alive, and collect a badge for every milestone - from your first numbers to your first sale."
-        />
+        <PageHeader eyebrow="Missions" title="Your missions." description="The modules your mentor has set for you, then real-world missions that turn the course into a business." />
+        {mentor}
 
-        <div className="dash-rise mt-8" style={{ ["--i" as string]: 1 }}>
+        <h2 className="mt-12 font-display text-[1.5rem] font-semibold tracking-[-0.02em] text-ink">Learn it. Then do it for real.</h2>
+        <p className="mt-2 max-w-[620px] text-ink-muted">
+          Each mission is a few quick steps in your own business. Earn XP, keep your streak alive, and collect a badge for every milestone - from your first numbers to your first sale.
+        </p>
+
+        <div className="dash-rise mt-6" style={{ ["--i" as string]: 2 }}>
           <MissionHud progress={progress} />
         </div>
 

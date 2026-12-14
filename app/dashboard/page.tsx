@@ -12,6 +12,8 @@ import {
   ToolsGrid,
 } from "./_components/home";
 import { Welcome } from "./_components/welcome";
+import { MentorMissionsCard } from "./_components/mentor-missions";
+import { getMyMentorMissions } from "./_lib/mentor-missions";
 import { WhatsNewStrip } from "./_components/whats-new";
 import { formatIssued, ukDay } from "./_lib/certificate-defs";
 import { liveEntries, recentEntries, unseenIds } from "./_lib/changelog";
@@ -33,7 +35,7 @@ const rise = (i: number) => ({ ["--i" as string]: i });
 
 export default async function DashboardPage() {
   const student = await getCurrentStudent();
-  const [course, game, myWins, winsTotal, jar] = await Promise.all([getCourse(), getGameStats(), getMyWinCount(), getWinsTotal(), cookies()]);
+  const [course, game, myWins, winsTotal, jar, mentorMissions] = await Promise.all([getCourse(), getGameStats(), getMyWinCount(), getWinsTotal(), cookies(), getMyMentorMissions()]);
   // The wins wall is live once its database objects exist.
   const winsReady = winsTotal !== null;
 
@@ -83,6 +85,12 @@ export default async function DashboardPage() {
       />
       <div className="mx-auto max-w-[1240px] space-y-10 px-4 py-6 sm:px-6 md:px-10 md:py-10">
         <DashHero student={student} course={course} game={game} />
+
+        {mentorMissions.some((m) => !m.completedAt) && (
+          <div className="dash-rise" style={rise(1)}>
+            <MentorMissionsCard missions={mentorMissions} />
+          </div>
+        )}
 
         {showSteps && (
           <div className="dash-rise" style={rise(1)}>
