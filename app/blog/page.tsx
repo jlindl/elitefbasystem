@@ -4,7 +4,7 @@ import { PostCard } from "../components/blog/post-card";
 import { Footer } from "../components/footer";
 import { Nav } from "../components/nav";
 import { getAllPosts, headingId } from "../lib/blog";
-import { BLOG_CATEGORIES, BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, OG_LOCALE, SITE_NAME } from "../lib/blog-config";
+import { BLOG_CATEGORIES, BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, OG_IMAGE, OG_LOCALE, SITE_NAME, TWITTER_IMAGE } from "../lib/blog-config";
 import "./blog.css";
 
 export function generateMetadata(): Metadata {
@@ -15,7 +15,8 @@ export function generateMetadata(): Metadata {
     alternates: { canonical: BLOG_PATH },
     // An empty index is thin content; it opens to search engines with the first post.
     robots: hasPosts ? undefined : { index: false, follow: true },
-    openGraph: { type: "website", title: BLOG_TITLE, description: BLOG_DESCRIPTION, url: BLOG_PATH, siteName: SITE_NAME, locale: OG_LOCALE },
+    openGraph: { type: "website", title: BLOG_TITLE, description: BLOG_DESCRIPTION, url: BLOG_PATH, siteName: SITE_NAME, locale: OG_LOCALE, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: BLOG_TITLE, description: BLOG_DESCRIPTION, images: [TWITTER_IMAGE] },
   };
 }
 

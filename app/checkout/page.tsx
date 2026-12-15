@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Enroll - EliteFBA",
   description:
     "Every spot on the Elite FBA mentorship starts with a conversation. Message Jakub directly on WhatsApp.",
+  // A step towards applying, not a page to land on from search. Crawlable (robots.ts) so the
+  // noindex is seen; the home page links here from every "Enroll Now" button.
+  robots: { index: false, follow: true },
 };
 
 const WHATSAPP_NUMBER = "447765977085";

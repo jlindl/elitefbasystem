@@ -8,7 +8,7 @@ export function PostJsonLd({ post }: { post: Post }) {
   const org = { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL };
   const graph: Record<string, unknown>[] = [
     {
-      "@type": "Article",
+      "@type": "BlogPosting",
       "@id": `${url}#article`,
       headline: post.title,
       description: post.description,

@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
+
+// The members' area is never for search (robots.ts blocks it too).
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 import { AppShell } from "./_components/app-shell";
 import { getCurrentStudent } from "./_lib/get-student";
 
