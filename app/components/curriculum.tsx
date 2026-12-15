@@ -3,7 +3,8 @@ import { ArrowRight } from "./icons";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 
-const modules = [
+// Exported for the home page's Course structured data (home-json-ld.tsx).
+export const modules = [
   {
     id: "m1",
     numeral: "01",

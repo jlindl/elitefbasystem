@@ -9,8 +9,8 @@ import { PostCard } from "../../components/blog/post-card";
 import { PostJsonLd } from "../../components/blog/post-json-ld";
 import { Footer } from "../../components/footer";
 import { Nav } from "../../components/nav";
-import { getAllPosts, getPost, getRelatedPosts, headingId } from "../../lib/blog";
-import { BLOG_PATH, OG_LOCALE, SITE_NAME } from "../../lib/blog-config";
+import { dateLabel, getAllPosts, getPost, getRelatedPosts, headingId } from "../../lib/blog";
+import { BLOG_PATH, OG_IMAGE, OG_LOCALE, SITE_NAME, TWITTER_IMAGE } from "../../lib/blog-config";
 import "../blog.css";
 
 type Params = { slug: string };
@@ -42,8 +42,10 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       section: post.category,
+      // A page that sets its own openGraph loses the root share image, so it is named again.
+      images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description },
+    twitter: { card: "summary_large_image", title: post.title, description: post.description, images: [TWITTER_IMAGE] },
   };
 }
 
@@ -71,6 +73,11 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[0.9rem] text-ink-subtle">
             <span>By {post.author}</span>
             <time dateTime={post.date}>{post.dateLabel}</time>
+            {post.updated && post.updated > post.date ? (
+              <span>
+                Updated <time dateTime={post.updated}>{dateLabel(post.updated)}</time>
+              </span>
+            ) : null}
             <span>{post.readMinutes} min read</span>
           </p>
 

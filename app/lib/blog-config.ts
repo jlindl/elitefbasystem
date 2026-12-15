@@ -18,6 +18,10 @@ export const BLOG_DESCRIPTION =
   "Straight answers on starting Amazon FBA in the UK: seller accounts, product research, bundles, listings, sending stock in and building a brand.";
 
 export const SITE_LANG = "en-GB";
+
+/** The share cards (app/opengraph-image.jpg, app/twitter-image.jpg), named by pages that set their own openGraph. */
+export const OG_IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "The Elite FBA System: 1-to-1 mentorship with Jakub" };
+export const TWITTER_IMAGE = { url: "/twitter-image.jpg", width: 1200, height: 630, alt: "The Elite FBA System: 1-to-1 mentorship with Jakub" };
 export const OG_LOCALE = "en_GB";
 
 /** The index's sections, in order. A post's category comes from its topic in seo-engine/data/services.json. */

@@ -48,7 +48,7 @@ function str(data: Record<string, unknown>, key: string, file: string, required 
   return v;
 }
 
-function dateLabel(iso: string): string {
+export function dateLabel(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString(SITE_LANG, {
     day: "numeric",
     month: "long",
