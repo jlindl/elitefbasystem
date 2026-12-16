@@ -28,7 +28,10 @@ export async function GET(req: Request) {
   const users: Array<{ id: string; email?: string; created_at: string; last_sign_in_at?: string | null }> = [];
   for (let page = 1; page <= 20; page++) {
     const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 200 });
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    if (error) {
+      console.error("[hq/students] listUsers", error.message);
+      return NextResponse.json({ error: `listUsers: ${error.message}` }, { status: 500 });
+    }
     users.push(...data.users);
     if (data.users.length < 200) break;
   }
@@ -38,8 +41,13 @@ export async function GET(req: Request) {
     admin.from("tab_completions").select("user_id, module_id, tab_id, completed_at"),
     admin.from("module_exam_passes").select("user_id, module_id, score_percent, passed_at"),
   ]);
-  const err = profiles.error ?? tabs.error ?? exams.error;
-  if (err) return NextResponse.json({ error: err.message }, { status: 500 });
+  // A failed read is reported, not fatal, so HQ still gets everyone.
+  const warnings = [
+    profiles.error && `profiles: ${profiles.error.message}`,
+    tabs.error && `tab_completions: ${tabs.error.message}`,
+    exams.error && `module_exam_passes: ${exams.error.message}`,
+  ].filter(Boolean) as string[];
+  if (warnings.length) console.error("[hq/students]", warnings.join(" | "));
 
   const byUser = <T extends Row>(rows: T[] | null) => {
     const map = new Map<string, T[]>();
@@ -67,5 +75,5 @@ export async function GET(req: Request) {
     };
   });
 
-  return NextResponse.json({ course: courseOutline(), students }, { headers: { "cache-control": "no-store" } });
+  return NextResponse.json({ course: courseOutline(), students, warnings }, { headers: { "cache-control": "no-store" } });
 }
